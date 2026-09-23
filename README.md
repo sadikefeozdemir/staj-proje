@@ -1,1 +1,1 @@
-# Staj Projesi
+# Etkinlik Duyuru Portalı Projesi
