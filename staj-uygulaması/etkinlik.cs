@@ -33,10 +33,6 @@ switch (etkinlik_kategorisi)
         Console.WriteLine("Sosyal faaliyetler kategorisindeki etkinlik seçilmiştir.");
         break;
 
-    case "kültür":
-        Console.WriteLine("Kültürel faaliyetler kategorisindeki etkinlik seçilmiştir.");
-        break;
-
     default:
         Console.WriteLine("Geçerli bir kategori seçilmemiştir.");
         break;
