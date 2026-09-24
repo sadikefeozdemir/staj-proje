@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EgitimPortali.API/EgitimPortali.API.csproj" />
+  <Project Path="EgitimPortali.Core/EgitimPortali.Core.csproj" />
+</Solution>
