@@ -9,24 +9,29 @@ namespace EtkinlikProjesi
         static void Main(string[] args)
         {
             const int kontenjan = 45;
-            if (kontenjan <= 0)
+
+            List<Category> kategoriListesi = new List<Category>()
             {
-                Console.WriteLine("\n  [-] Kontenjan değeri geçersizdir.\n");
-            }
+                new Category { Id = 1, Name = "Eğitim", IsActive = true, IsDeleted = false },
+                new Category { Id = 2, Name = "Sosyal", IsActive = true, IsDeleted = false },
+                new Category { Id = 3, Name = "Kültür", IsActive = false, IsDeleted = false }
+            };
+
+            List<Announcement> duyuruListesi = new List<Announcement>();
 
             Console.WriteLine("\n========== ETKİNLİK YÖNETİM SİSTEMİ ==========\n");
 
             Console.Write("> Etkinlik başlığını giriniz: ");
-            var etkinlikBasligi = Console.ReadLine();
+            var etkinlikBasligi = Console.ReadLine() ?? string.Empty;
 
             Console.Write("> Etkinlik tipini giriniz (Online / Yüz Yüze): ");
-            var etkinlikTipi = Console.ReadLine();
+            var etkinlikTipi = Console.ReadLine() ?? string.Empty;
 
             Console.Write("> Adres veya Bağlantı Linkini giriniz: ");
-            var etkinlikKonumDetayi = Console.ReadLine();
+            var etkinlikKonumDetayi = Console.ReadLine() ?? string.Empty;
 
             Console.Write("> Etkinlik kategorisini seçiniz (Eğitim, Sosyal, Kültür vb.): ");
-            var etkinlikKategorisi = Console.ReadLine()?.ToLower();
+            var etkinlikKategorisi = Console.ReadLine()?.ToLower() ?? string.Empty;
 
             var mevcutKatilimci = 40;
             Console.WriteLine($"\n  [ Kategori: {etkinlikKategorisi} | Mevcut Durum: {mevcutKatilimci}/{kontenjan} ]\n");
@@ -65,31 +70,51 @@ namespace EtkinlikProjesi
             Console.WriteLine(BaslikKontrol(etkinlikBasligi) ? "\n  [+] Etkinlik başlığı geçerlidir." : "\n  [-] Hata: Etkinlik başlığı boş bırakılamaz.");
             Console.WriteLine(KonumKontrol(etkinlikTipi, etkinlikKonumDetayi) ? "  [+] Etkinlik konumu geçerlidir.\n" : "  [-] Hata: Etkinlik konumu eksik veya hatalıdır.\n");
 
-            Category secilenKategori = new Category { Id = 1, Name = "Eğitim", IsActive = true, IsDeleted = false };
-            Console.WriteLine(secilenKategori.IsActive
-                ? $"  [*] {secilenKategori.Name} kategorisi şu anda aktif durumdadır."
-                : $"  [*] {secilenKategori.Name} kategorisi pasif durumdadır.");
+            // KATEGORİ SORGUSU (FirstOrDefault )
+            var secilenKategori = kategoriListesi.FirstOrDefault(k => k.Name.ToLower() == etkinlikKategorisi && !k.IsDeleted);
+
+            if (secilenKategori != null)
+            {
+                Console.WriteLine(secilenKategori.IsActive
+                    ? $"  [*] {secilenKategori.Name} kategorisi şu anda aktif durumdadır."
+                    : $"  [*] {secilenKategori.Name} kategorisi pasif durumdadır.");
+            }
+            else
+            {
+                Console.WriteLine("  [-] Geçerli veya aktif bir kategori bulunamadı.");
+            }
 
             Console.WriteLine("\n========== YENİ DUYURU OLUŞTUR ==========\n");
             Console.Write("> Duyuru başlığını giriniz: ");
-            var duyuruBaslik = Console.ReadLine();
+            var duyuruBaslik = Console.ReadLine() ?? string.Empty;
 
             Console.Write("> Duyuru içeriğini giriniz: ");
-            var duyuruIcerik = Console.ReadLine();
+            var duyuruIcerik = Console.ReadLine() ?? string.Empty;
 
-            try
+            // DUYURU SORGUSU (Any)
+            bool baslikKullanimdaMi = duyuruListesi.Any(d => d.Title.ToLower() == duyuruBaslik.ToLower() && !d.IsDeleted);
+
+            if (baslikKullanimdaMi)
             {
-                Announcement duyuru = new Announcement(101)
-                {
-                    Title = duyuruBaslik,
-                    Content = duyuruIcerik,
-                    PriorityLevel = "Acil"
-                };
-                Console.WriteLine($"\n  [+] Başarılı! Duyuru eklendi: {duyuru.Title} | Öncelik: {duyuru.PriorityLevel}");
+                Console.WriteLine("  [-] Hata: Bu başlıkta bir duyuru zaten mevcut!");
             }
-            catch (ArgumentException ex)
+            else
             {
-                Console.WriteLine($"\n  [-] Duyuru Eklenemedi! Hata: {ex.Message}");
+                try
+                {
+                    Announcement duyuru = new Announcement(101)
+                    {
+                        Title = duyuruBaslik,
+                        Content = duyuruIcerik,
+                        PriorityLevel = "Acil"
+                    };
+                    duyuruListesi.Add(duyuru);
+                    Console.WriteLine($"\n  [+] Başarılı! Duyuru eklendi: {duyuru.Title} | Öncelik: {duyuru.PriorityLevel}");
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine($"\n  [-] Duyuru Eklenemedi! Hata: {ex.Message}");
+                }
             }
 
             Console.WriteLine("\n========== ETKİNLİK LİSTESİ YÖNETİMİ ==========\n");
@@ -101,11 +126,11 @@ namespace EtkinlikProjesi
             };
 
             Console.Write("> Filtrelemek istediğiniz kategoriyi yazın (örn: eğitim, sosyal, kültür): ");
-            string filtreKategori = Console.ReadLine()?.ToLower();
+            string filtreKategori = Console.ReadLine()?.ToLower() ?? string.Empty;
 
             var filtrelenmisListe = etkinlikListesi.Where(e => e.CategoryName == filtreKategori).ToList();
 
-            Console.WriteLine($"\n========== {filtreKategori?.ToUpper()} KATEGORİSİNDEKİ ETKİNLİKLER ==========\n");
+            Console.WriteLine($"\n========== {filtreKategori.ToUpper()} KATEGORİSİNDEKİ ETKİNLİKLER ==========\n");
 
             if (filtrelenmisListe.Any())
             {
@@ -121,6 +146,7 @@ namespace EtkinlikProjesi
 
             Console.Write("\n========== ETKİNLİK SİLME ==========\n\n> Silmek istediğiniz etkinliğin ID'sini girin: ");
 
+            // ETKİNLİK SİLME İŞLEMİ (FirstOrDefault )
             if (int.TryParse(Console.ReadLine(), out int silinecekId))
             {
                 var silinecekEtkinlik = etkinlikListesi.FirstOrDefault(e => e.Id == silinecekId);
@@ -142,6 +168,26 @@ namespace EtkinlikProjesi
                 Console.WriteLine($"  - ID: {e.Id} | Başlık: {e.Title} | Kategori: {e.CategoryName}");
             }
 
+            Console.WriteLine("\n========== GÜNCEL DUYURU BAŞLIKLARI ==========\n");
+
+            // DUYURU SORGUSU (Select Kalıbı)
+            var sadeceBasliklar = duyuruListesi
+                .Where(d => !d.IsDeleted)
+                .Select(d => d.Title)
+                .ToList();
+
+            if (sadeceBasliklar.Any())
+            {
+                foreach (var baslik in sadeceBasliklar)
+                {
+                    Console.WriteLine($"  - {baslik}");
+                }
+            }
+            else
+            {
+                Console.WriteLine("  [-] Sistemde hiç duyuru bulunmamaktadır.");
+            }
+
             Console.ReadLine();
         }
 
@@ -153,14 +199,14 @@ namespace EtkinlikProjesi
     public class Event
     {
         public int Id { get; set; }
-        public string Title { get; set; }
-        public string CategoryName { get; set; }
+        public string Title { get; set; } = string.Empty;
+        public string CategoryName { get; set; } = string.Empty;
     }
 
     public class Category
     {
         public int Id { get; set; }
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
         public bool IsActive { get; set; }
         public bool IsDeleted { get; set; }
 
@@ -173,12 +219,12 @@ namespace EtkinlikProjesi
 
     public class Announcement
     {
-        private string _title;
-        private string _content;
+        private string _title = string.Empty;
+        private string _content = string.Empty;
         private DateTime _publishDate;
 
         public int Id { get; private set; }
-        public string PriorityLevel { get; set; }
+        public string PriorityLevel { get; set; } = string.Empty;
         public bool IsDeleted { get; set; }
 
         public string Title
