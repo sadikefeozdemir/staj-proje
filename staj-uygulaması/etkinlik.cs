@@ -1,126 +1,231 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace EtkinlikProjesi
 {
-    class Program
+    internal class Program
     {
         static void Main(string[] args)
         {
             const int kontenjan = 45;
-            Console.Write("Etkinlik başlığını giriniz: ");
-            var etkinlik_basligi = Console.ReadLine();
-            Console.Write("Etkinlik tipini giriniz (Online / Yüz Yüze): ");
-            var etkinlik_tipi = Console.ReadLine();
-            Console.Write("Adres veya Bağlantı Linkini giriniz: ");
-            var etkinlik_konum_detayi = Console.ReadLine();
-
-            Console.Write("Etkinlik kategorisini seçiniz: ");
-            var etkinlik_kategorisi = Console.ReadLine()?.ToLower();
-            var mevcut_katılımcı = 40;
-            Console.WriteLine("---- ETKİNLİK YÖNETİM SİSTEMİ ----");
-            Console.WriteLine($"Kategori: {etkinlik_kategorisi}");
-            Console.WriteLine($"Mevcut Durum: {mevcut_katılımcı}/{kontenjan}");
-
-            if (mevcut_katılımcı >= kontenjan)
+            if (kontenjan <= 0)
             {
-                Console.WriteLine("Etkinlik için kontenjan tamamen dolmuştur.");
+                Console.WriteLine("\n  [-] Kontenjan değeri geçersizdir.\n");
             }
-            else if (kontenjan - mevcut_katılımcı <= 5)
+
+            Console.WriteLine("\n========== ETKİNLİK YÖNETİM SİSTEMİ ==========\n");
+
+            Console.Write("> Etkinlik başlığını giriniz: ");
+            var etkinlikBasligi = Console.ReadLine();
+
+            Console.Write("> Etkinlik tipini giriniz (Online / Yüz Yüze): ");
+            var etkinlikTipi = Console.ReadLine();
+
+            Console.Write("> Adres veya Bağlantı Linkini giriniz: ");
+            var etkinlikKonumDetayi = Console.ReadLine();
+
+            Console.Write("> Etkinlik kategorisini seçiniz (Eğitim, Sosyal, Kültür vb.): ");
+            var etkinlikKategorisi = Console.ReadLine()?.ToLower();
+
+            var mevcutKatilimci = 40;
+            Console.WriteLine($"\n  [ Kategori: {etkinlikKategorisi} | Mevcut Durum: {mevcutKatilimci}/{kontenjan} ]\n");
+
+            if (mevcutKatilimci >= kontenjan)
             {
-                int kalan_kontenjan = kontenjan - mevcut_katılımcı;
-                Console.WriteLine($"Uyarı: Etkinlik için {kalan_kontenjan} kişilik yer kaldı!");
+                Console.WriteLine("  -> Etkinlik için kontenjan tamamen dolmuştur.");
+            }
+            else if (kontenjan - mevcutKatilimci <= 5)
+            {
+                Console.WriteLine($"  -> Uyarı: Etkinlik için {kontenjan - mevcutKatilimci} kişilik yer kaldı!");
             }
             else
             {
-                Console.WriteLine("Kayıtlar devam ediyor.");
+                Console.WriteLine("  -> Etkinlik için yeterli kontenjan bulunmaktadır.");
             }
-            switch (etkinlik_kategorisi)
+
+            Console.WriteLine();
+
+            switch (etkinlikKategorisi)
             {
                 case "eğitim":
-                    Console.WriteLine("Eğitim kategorisindeki etkinlik seçilmiştir.");
+                    Console.WriteLine("  => Eğitim kategorisindeki etkinlik seçilmiştir.");
                     break;
                 case "sosyal":
-                    Console.WriteLine("Sosyal faaliyetler kategorisindeki etkinlik seçilmiştir.");
+                    Console.WriteLine("  => Sosyal faaliyetler kategorisindeki etkinlik seçilmiştir.");
                     break;
                 case "kültür":
-                    Console.WriteLine("Kültürel faaliyetler kategorisindeki etkinlik seçilmiştir.");
+                    Console.WriteLine("  => Kültürel faaliyetler kategorisindeki etkinlik seçilmiştir.");
                     break;
                 default:
-                    Console.WriteLine("Geçerli bir kategori seçilmemiştir.");
+                    Console.WriteLine("  => Geçerli veya bilinen bir kategori seçilmemiştir.");
                     break;
             }
-            if (BaslikKontrol(etkinlik_basligi))
+
+            Console.WriteLine(BaslikKontrol(etkinlikBasligi) ? "\n  [+] Etkinlik başlığı geçerlidir." : "\n  [-] Hata: Etkinlik başlığı boş bırakılamaz.");
+            Console.WriteLine(KonumKontrol(etkinlikTipi, etkinlikKonumDetayi) ? "  [+] Etkinlik konumu geçerlidir.\n" : "  [-] Hata: Etkinlik konumu eksik veya hatalıdır.\n");
+
+            Category secilenKategori = new Category { Id = 1, Name = "Eğitim", IsActive = true, IsDeleted = false };
+            Console.WriteLine(secilenKategori.IsActive
+                ? $"  [*] {secilenKategori.Name} kategorisi şu anda aktif durumdadır."
+                : $"  [*] {secilenKategori.Name} kategorisi pasif durumdadır.");
+
+            Console.WriteLine("\n========== YENİ DUYURU OLUŞTUR ==========\n");
+            Console.Write("> Duyuru başlığını giriniz: ");
+            var duyuruBaslik = Console.ReadLine();
+
+            Console.Write("> Duyuru içeriğini giriniz: ");
+            var duyuruIcerik = Console.ReadLine();
+
+            try
             {
-                Console.WriteLine("Etkinlik başlığı geçerlidir.");
+                Announcement duyuru = new Announcement(101)
+                {
+                    Title = duyuruBaslik,
+                    Content = duyuruIcerik,
+                    PriorityLevel = "Acil"
+                };
+                Console.WriteLine($"\n  [+] Başarılı! Duyuru eklendi: {duyuru.Title} | Öncelik: {duyuru.PriorityLevel}");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine($"\n  [-] Duyuru Eklenemedi! Hata: {ex.Message}");
+            }
+
+            Console.WriteLine("\n========== ETKİNLİK LİSTESİ YÖNETİMİ ==========\n");
+            List<Event> etkinlikListesi = new List<Event>()
+            {
+                new Event { Id = 1, Title = "C# eğitimi", CategoryName = "eğitim" },
+                new Event { Id = 2, Title = "Yaz kursu", CategoryName = "sosyal" },
+                new Event { Id = 3, Title = "Veritabanı Eğitimi", CategoryName = "eğitim" },
+            };
+
+            Console.Write("> Filtrelemek istediğiniz kategoriyi yazın (örn: eğitim, sosyal, kültür): ");
+            string filtreKategori = Console.ReadLine()?.ToLower();
+
+            var filtrelenmisListe = etkinlikListesi.Where(e => e.CategoryName == filtreKategori).ToList();
+
+            Console.WriteLine($"\n========== {filtreKategori?.ToUpper()} KATEGORİSİNDEKİ ETKİNLİKLER ==========\n");
+
+            if (filtrelenmisListe.Any())
+            {
+                foreach (var e in filtrelenmisListe)
+                {
+                    Console.WriteLine($"  - ID: {e.Id} | Başlık: {e.Title}");
+                }
             }
             else
             {
-                Console.WriteLine("Etkinlik başlığı boş bırakılamaz.");
+                Console.WriteLine("  [-] Bu kategoriye ait etkinlik bulunamadı.");
             }
 
-            if (KonumKontrol(etkinlik_tipi, etkinlik_konum_detayi))
-            {
-                Console.WriteLine("Etkinlik konumu geçerlidir.");
-            }
-            else
-            {
-                Console.WriteLine("Etkinlik konumu eksik veya hatalıdır.");
-            }
-            Category secilenKategori = new Category();
-            secilenKategori.Id = 1;
-            secilenKategori.Name = "eğitim";
-            secilenKategori.IsActive = true;
-            secilenKategori.IsDeleted = false;
+            Console.Write("\n========== ETKİNLİK SİLME ==========\n\n> Silmek istediğiniz etkinliğin ID'sini girin: ");
 
-            if (secilenKategori.IsActive)
+            if (int.TryParse(Console.ReadLine(), out int silinecekId))
             {
-                Console.WriteLine($"{secilenKategori.Name} kategorisi şu anda aktiftir ve kullanıma açıktır.");
-            }
-            else
-            {
-                Console.WriteLine($"{secilenKategori.Name} kategorisi pasif durumdadır.");
+                var silinecekEtkinlik = etkinlikListesi.FirstOrDefault(e => e.Id == silinecekId);
+
+                if (silinecekEtkinlik != null)
+                {
+                    etkinlikListesi.Remove(silinecekEtkinlik);
+                    Console.WriteLine($"\n  [+] Başarılı: '{silinecekEtkinlik.Title}' sistemden silindi!");
+                }
+                else
+                {
+                    Console.WriteLine("\n  [-] Hata: Belirtilen ID'ye sahip bir etkinlik bulunamadı.");
+                }
             }
 
-            Announcement duyuru = new Announcement();
-            duyuru.Id = 101;
-            duyuru.Title = "Yeni Etkinlik Duyurusu";
-            duyuru.Content = "Backend ve Frontend eğitimleri için kayıtlar başlamıştır.";
-            duyuru.PriorityLevel = "Acil";
-            duyuru.IsDeleted = false;
+            Console.WriteLine("\n========== GÜNCEL ETKİNLİK LİSTESİ ==========\n");
+            foreach (var e in etkinlikListesi)
+            {
+                Console.WriteLine($"  - ID: {e.Id} | Başlık: {e.Title} | Kategori: {e.CategoryName}");
+            }
 
-            Console.WriteLine($"Duyuru: {duyuru.Title} - Öncelik: {duyuru.PriorityLevel}");
+            Console.ReadLine();
         }
-        static bool BaslikKontrol(string baslik)
-        {
-            return !string.IsNullOrWhiteSpace(baslik);
-        }
-        static bool KonumKontrol(string tip, string detay)
-        {
-            return !string.IsNullOrWhiteSpace(tip) && !string.IsNullOrWhiteSpace(detay);
-        }
+
+        static bool BaslikKontrol(string baslik) => !string.IsNullOrWhiteSpace(baslik);
+
+        static bool KonumKontrol(string tip, string detay) => !string.IsNullOrWhiteSpace(tip) && !string.IsNullOrWhiteSpace(detay);
     }
+
+    public class Event
+    {
+        public int Id { get; set; }
+        public string Title { get; set; }
+        public string CategoryName { get; set; }
+    }
+
     public class Category
     {
         public int Id { get; set; }
         public string Name { get; set; }
         public bool IsActive { get; set; }
         public bool IsDeleted { get; set; }
+
         public Category()
         {
             IsActive = true;
             IsDeleted = false;
         }
     }
+
     public class Announcement
     {
-        public int Id { get; set; }
-        public string Title { get; set; }
-        public string Content { get; set; }
-        public DateTime PublishDate { get; set; }
+        private string _title;
+        private string _content;
+        private DateTime _publishDate;
+
+        public int Id { get; private set; }
         public string PriorityLevel { get; set; }
         public bool IsDeleted { get; set; }
-        public Announcement()
+
+        public string Title
         {
+            get => _title;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("Duyuru başlığı boş bırakılamaz.");
+
+                if (value.Length > 100)
+                    throw new ArgumentException("Duyuru başlığı 100 karakterden uzun olamaz.");
+
+                _title = value;
+            }
+        }
+
+        public string Content
+        {
+            get => _content;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("Duyuru içeriği boş bırakılamaz.");
+
+                if (value.Length < 10)
+                    throw new ArgumentException("Duyuru içeriği en az 10 karakter olmalıdır.");
+
+                _content = value;
+            }
+        }
+
+        public DateTime PublishDate
+        {
+            get => _publishDate;
+            set
+            {
+                if (value.Date < DateTime.Now.Date)
+                    throw new ArgumentException("Yayınlanma tarihi geçmiş bir tarih olamaz.");
+
+                _publishDate = value;
+            }
+        }
+
+        public Announcement(int id)
+        {
+            Id = id;
             PublishDate = DateTime.Now;
             IsDeleted = false;
         }
