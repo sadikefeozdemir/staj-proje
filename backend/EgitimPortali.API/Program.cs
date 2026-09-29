@@ -20,88 +20,115 @@ etkinlik2.Kontenjan = 25;
 
 etkinlikListesi.Add(etkinlik2);
 
-Console.WriteLine($"=== Sistemde Kayıtlı Etkinlikler (Toplam: {etkinlikListesi.Count}) ===");
+bool uygulamaCalisiyor = true;
 
-foreach (Etkinlik siradakiEtkinlik in etkinlikListesi)
+while (uygulamaCalisiyor)
 {
-    Console.WriteLine($"- [{siradakiEtkinlik.Id}] {siradakiEtkinlik.Baslik}");
-    Console.WriteLine($"  Tarih: {EtkinlikDurumYardımcısı.TarihiBicimlendir(siradakiEtkinlik.Tarih)} | Kontenjan: {siradakiEtkinlik.Kontenjan}");
-    Console.WriteLine(); 
-}
+    Console.Clear(); // Her menüye dönüşte ekranı temizle
+    Console.WriteLine("=== ETKİNLİK KATALOĞU ANA MENÜ ===");
+    Console.WriteLine("1. Tüm Etkinlikleri Listele");
+    Console.WriteLine("2. Yaklaşan Etkinlikleri Listele");
+    Console.WriteLine("3. Etkinlik Ara (ID'ye göre)");
+    Console.WriteLine("4. Etkinlik Ara (Ada göre)");
+    Console.WriteLine("0. Çıkış");
+    Console.Write("\nLütfen yapmak istediğiniz işlemi seçin: ");
 
-Dictionary<int, Etkinlik> etkinlikSozlugu = new Dictionary<int, Etkinlik>();
+    string secim = Console.ReadLine();
 
-etkinlikSozlugu.Add(etkinlik1.Id, etkinlik1);
-etkinlikSozlugu.Add(etkinlik2.Id, etkinlik2);
+    switch (secim)
+    {
+        case "1":
+            Console.WriteLine("\n--- Sistemdeki Tüm Etkinlikler ---");
+            foreach (Etkinlik e in etkinlikListesi)
+            {
+                Console.WriteLine($"- [{e.Id}] {e.Baslik} | {EtkinlikDurumYardımcısı.TarihiBicimlendir(e.Tarih)} | Kontenjan: {e.Kontenjan}");
+            }
+            break;
+        case "2":
+            Console.WriteLine("\n--- Yaklaşan Etkinlikler ---");
+            // Dün yazdığımız LINQ sorgusunun aynısı:
+            var yaklasanlar = etkinlikListesi
+                .Where(e => e.Tarih > DateTime.UtcNow)
+                .OrderBy(e => e.Tarih)
+                .ToList();
 
-Etkinlik arananEtkinlik = etkinlikSozlugu[2];
-Console.WriteLine($"\n--- Sözlük Araması ---");
-Console.WriteLine($"2 ID'li Etkinlik Bulundu: {arananEtkinlik.Baslik}");
-Console.WriteLine("\n=== Yaklaşan Etkinlikler ===");
+            if (yaklasanlar.Count == 0)
+            {
+                Console.WriteLine("Şu anda planlanmış yaklaşan bir etkinlik yok.");
+            }
+            else
+            {
+                foreach (Etkinlik e in yaklasanlar)
+                {
+                    Console.WriteLine($"- {e.Baslik} | {EtkinlikDurumYardımcısı.TarihiBicimlendir(e.Tarih)} | Kontenjan: {e.Kontenjan}");
+                }
+            }
+            break;
+        case "3":
+            Console.WriteLine("\n--- ID'ye Göre Arama ---");
+            Console.Write("Aramak istediğiniz etkinliğin ID numarasını girin: ");
 
-var yaklasanEtkinlikler = etkinlikListesi
-    .Where(e => e.Tarih > DateTime.UtcNow)
-    .OrderBy(e => e.Tarih)
-    .ToList();
+            // Kullanıcının girdiği metni sayıya (int) çevirmeyi deniyoruz
+            if (int.TryParse(Console.ReadLine(), out int arananId))
+            {
+                var bulunan = etkinlikListesi.FirstOrDefault(e => e.Id == arananId);
 
-foreach (Etkinlik siradaki in yaklasanEtkinlikler)
-{
-    Console.WriteLine($"- {siradaki.Baslik} | Kontenjan: {siradaki.Kontenjan}");
-}
+                if (bulunan != null)
+                {
+                    Console.WriteLine($"\nBulundu: {bulunan.Baslik} | {EtkinlikDurumYardımcısı.TarihiBicimlendir(bulunan.Tarih)} | Kontenjan: {bulunan.Kontenjan}");
+                }
+                else
+                {
+                    Console.WriteLine("\nUyarı: Bu ID numarasına sahip bir etkinlik sistemde bulunamadı.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("\nHata: Lütfen geçerli bir tam sayı girin.");
+            }
+            break;
+        case "4":
+            Console.WriteLine("\n--- Ada Göre Arama ---");
+            Console.Write("Aramak istediğiniz kelimeyi girin: ");
+            string arananKelime = Console.ReadLine();
 
-Console.WriteLine("\n=== Kontenjanı 30'dan Büyük Olan Etkinlikler ===");
+            if (string.IsNullOrWhiteSpace(arananKelime))
+            {
+                Console.WriteLine("\nHata: Boş bir arama yapamazsınız.");
+            }
+            else
+            {
+                // Buyuk/kucuk harf duyarliligini kaldirmak icin her iki tarafi da kucuk harfe ceviriyoruz (ToLower)
+                var bulunanEtkinlikler = etkinlikListesi
+                    .Where(e => e.Baslik.ToLower().Contains(arananKelime.ToLower()))
+                    .ToList();
 
-var kalabalikEtkinlikler = etkinlikListesi.Where(e => e.Kontenjan > 30).ToList();
+                if (bulunanEtkinlikler.Count > 0)
+                {
+                    Console.WriteLine($"\n'{arananKelime}' kelimesini içeren {bulunanEtkinlikler.Count} sonuç bulundu:");
+                    foreach (Etkinlik e in bulunanEtkinlikler)
+                    {
+                        Console.WriteLine($"- [{e.Id}] {e.Baslik} | {EtkinlikDurumYardımcısı.TarihiBicimlendir(e.Tarih)}");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine($"\nSistemde '{arananKelime}' kelimesini içeren hiçbir etkinlik bulunamadı.");
+                }
+            }
+            break;
+        case "0":
+            Console.WriteLine("Çıkış yapılıyor. İyi günler!");
+            uygulamaCalisiyor = false;
+            break;
+        default:
+            Console.WriteLine("Hatalı seçim yaptınız, lütfen geçerli bir numara girin.");
+            break;
+    }
 
-foreach (Etkinlik e in kalabalikEtkinlikler)
-{
-    Console.WriteLine($"- {e.Baslik} | Kapasite: {e.Kontenjan} kişi");
-}
-
-Console.WriteLine("\n=== ID'si 2 Olan Etkinlikler ===");
-
-var arananEtkinlik1 = etkinlikListesi.FirstOrDefault(e => e.Id == 2);
-
-if (arananEtkinlik1 != null)
-{
-    Console.WriteLine($"Nokta Atışı Bulunan: {arananEtkinlik1.Baslik}");
-}
-else
-{
-    Console.WriteLine("Sistemde 2 ID numarasına sahip bir etkinlik bulunamadı.");
-}
-
-Console.WriteLine("\n=== Boş yeri kalmayan etkinlikler ===");
-
-bool doluEtkinlikVarMi = etkinlikListesi.Any(e => e.Kontenjan <= 0);
-
-if (doluEtkinlikVarMi)
-{
-    Console.WriteLine("Dikkat: Sistemde kontenjanı dolmuş etkinlikler var.");
-}
-else
-{
-    Console.WriteLine("Tüm etkinliklerde boş yer bulunuyor.");
-}
-
-Console.WriteLine("\n=== Sadece etkinlik isimleri ===");
-
-List<string> sadeceBasliklar = etkinlikListesi.Select(e => e.Baslik).ToList();
-
-foreach (string baslik in sadeceBasliklar)
-{
-    Console.WriteLine($"- İsim: {baslik}");
-}
-
-Console.WriteLine("\n=== Özel Filtreli Liste ===");
-
-List<string> ozelFiltreliListe = etkinlikListesi
-    .Where(e => e.Kontenjan > 20)
-    .OrderBy(e => e.Baslik)
-    .Select(e => e.Baslik)
-    .ToList();
-
-foreach (string isim in ozelFiltreliListe)
-{
-    Console.WriteLine($"- İsim: {isim}");
+    if (uygulamaCalisiyor)
+    {
+        Console.WriteLine("\nAna menüye dönmek için bir tuşa basın...");
+        Console.ReadKey();
+    }
 }
