@@ -1,7 +1,5 @@
 ﻿# Etkinlik Kataloğu (Console App)
 
-Bu proje, Diyanet BİM Staj Programı (2. Hafta) kapsamında geliştirilmiş, C# ve Nesne Tabanlı Programlama temellerini kullanan bir konsol uygulamasıdır.
-
 ## Özellikler
 - **Tüm Etkinlikleri Listeleme:** Sistemde kayıtlı tüm etkinlikleri ID, Başlık, Tarih ve Kontenjan bilgileriyle listeler.
 - **Yaklaşan Etkinlikler:** Tarihi bugünden (UTC) daha ileri olan etkinlikleri kronolojik sıraya göre listeler (LINQ `Where` ve `OrderBy` kullanılmıştır).
