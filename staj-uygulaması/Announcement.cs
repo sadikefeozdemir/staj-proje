@@ -1,68 +1,72 @@
 ﻿using System;
 
-public class Announcement
+namespace EtkinlikProjesi
 {
-    private string title = string.Empty;
-    private string content = string.Empty;
-    private DateTime publishDate;
-
-    public int Id { get; private set; }
-
-    public string Title
+    public class Announcement
     {
-        get { return title; }
-        set
+        private string title = string.Empty;
+        private string content = string.Empty;
+        private DateTime publishDate;
+
+        public string PriorityLevel { get; set; } = string.Empty;
+        public int Id { get; private set; }
+
+        public string Title
         {
-            if (string.IsNullOrWhiteSpace(value))
+            get { return title; }
+            set
             {
-                throw new ArgumentException("Duyuru başlığı boş bırakılamaz.");
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Duyuru başlığı boş bırakılamaz.");
+                }
+                if (value.Length > 100)
+                {
+                    throw new ArgumentException("Duyuru başlığı 100 karakterden uzun olamaz.");
+                }
+                title = value;
             }
-            if (value.Length > 100)
-            {
-                throw new ArgumentException("Duyuru başlığı 100 karakterden uzun olamaz.");
-            }
-            title = value;
         }
-    }
 
-    public string Content
-    {
-        get { return content; }
-        set
+        public string Content
         {
-            if (string.IsNullOrWhiteSpace(value))
+            get { return content; }
+            set
             {
-                throw new ArgumentException("Duyuru içeriği boş bırakılamaz.");
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Duyuru içeriği boş bırakılamaz.");
+                }
+                if (value.Length < 10)
+                {
+                    throw new ArgumentException("Duyuru içeriği en az 10 karakter olmalıdır.");
+                }
+                content = value;
             }
-            if (value.Length < 10)
-            {
-                throw new ArgumentException("Duyuru içeriği en az 10 karakter olmalıdır.");
-            }
-            content = value;
         }
-    }
 
-    public DateTime PublishDate
-    {
-        get { return publishDate; }
-        set
+        public DateTime PublishDate
         {
-            if (value.Date < DateTime.Now.Date)
+            get { return publishDate; }
+            set
             {
-                throw new ArgumentException("Yayınlanma tarihi geçmiş bir tarih olamaz.");
+                if (value.Date < DateTime.Now.Date)
+                {
+                    throw new ArgumentException("Yayınlanma tarihi geçmiş bir tarih olamaz.");
+                }
+                publishDate = value;
             }
-            publishDate = value;
         }
-    }
 
-    public bool IsActive { get; private set; }
-    public bool IsDeleted { get; private set; }
+        public bool IsActive { get; private set; }
+        public bool IsDeleted { get; private set; }
 
-    public Announcement(int id)
-    {
-        Id = id;
-        PublishDate = DateTime.Now;
-        IsActive = true;
-        IsDeleted = false;
+        public Announcement(int id)
+        {
+            Id = id;
+            PublishDate = DateTime.Now;
+            IsActive = true;
+            IsDeleted = false;
+        }
     }
 }

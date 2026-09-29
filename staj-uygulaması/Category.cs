@@ -1,13 +1,16 @@
-﻿public class Category
+﻿namespace EtkinlikProjesi
 {
-    public int Id { get; set; }
-    public string Name { get; set; } = string.Empty;
-    public bool IsActive { get; set; }
-    public bool IsDeleted { get; set; }
-
-    public Category()
+    public class Category
     {
-        IsActive = true;
-        IsDeleted = false;
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public bool IsActive { get; set; }
+        public bool IsDeleted { get; set; }
+
+        public Category()
+        {
+            IsActive = true;
+            IsDeleted = false;
+        }
     }
 }
