@@ -66,9 +66,8 @@ while (uygulamaCalisiyor)
             break;
         case "3":
             Console.WriteLine("\n--- ID'ye Göre Arama ---");
-            Console.Write("Aramak istediğiniz etkinliğin ID numarasını girin: ");
+            Console.Write("Aramak istediğiniz etkinliğin ID numarasını giriniz: ");
 
-            // Kullanıcının girdiği metni sayıya (int) çevirmeyi deniyoruz
             if (int.TryParse(Console.ReadLine(), out int arananId))
             {
                 var bulunan = etkinlikListesi.FirstOrDefault(e => e.Id == arananId);
@@ -84,21 +83,20 @@ while (uygulamaCalisiyor)
             }
             else
             {
-                Console.WriteLine("\nHata: Lütfen geçerli bir tam sayı girin.");
+                Console.WriteLine("\nHata: Lütfen geçerli bir tam sayı giriniz.");
             }
             break;
         case "4":
             Console.WriteLine("\n--- Ada Göre Arama ---");
-            Console.Write("Aramak istediğiniz kelimeyi girin: ");
+            Console.Write("Aramak istediğiniz kelimeyi giriniz: ");
             string arananKelime = Console.ReadLine();
 
             if (string.IsNullOrWhiteSpace(arananKelime))
             {
-                Console.WriteLine("\nHata: Boş bir arama yapamazsınız.");
+                Console.WriteLine("\nHata: Arama kısmı boş bırakılamaz.");
             }
             else
             {
-                // Buyuk/kucuk harf duyarliligini kaldirmak icin her iki tarafi da kucuk harfe ceviriyoruz (ToLower)
                 var bulunanEtkinlikler = etkinlikListesi
                     .Where(e => e.Baslik.ToLower().Contains(arananKelime.ToLower()))
                     .ToList();
@@ -118,17 +116,17 @@ while (uygulamaCalisiyor)
             }
             break;
         case "0":
-            Console.WriteLine("Çıkış yapılıyor. İyi günler!");
+            Console.WriteLine("Çıkış yapılıyor. Hayırlı günler!");
             uygulamaCalisiyor = false;
             break;
         default:
-            Console.WriteLine("Hatalı seçim yaptınız, lütfen geçerli bir numara girin.");
+            Console.WriteLine("Hatalı seçim yaptınız, lütfen geçerli bir numara giriniz.");
             break;
     }
 
     if (uygulamaCalisiyor)
     {
-        Console.WriteLine("\nAna menüye dönmek için bir tuşa basın...");
+        Console.WriteLine("\nAna menüye dönmek için bir tuşa basınız...");
         Console.ReadKey();
     }
 }
