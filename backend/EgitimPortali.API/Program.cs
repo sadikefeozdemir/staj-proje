@@ -1,13 +1,9 @@
 using EgitimPortali.Core;
 using System;
 using System.Linq;
-
-// İŞTE INTERFACE MANTIĞI BURADA DEVREYE GİRİYOR:
-// Değişkenin tipi IEventRepository (Menü). İçine koyduğumuz nesne EventRepository (Aşçı).
 IEventRepository repository = new EventRepository();
 
 bool uygulamaCalisiyor = true;
-// ... while döngüsü ve menü kodların aynı şekilde kalacak ...
 while (uygulamaCalisiyor)
 {
     Console.Clear();
@@ -26,10 +22,10 @@ while (uygulamaCalisiyor)
     switch (secim)
     {
         case "1":
+            Console.Clear();
             Console.WriteLine("\n╔════════════════════════════════╗");
             Console.WriteLine("║   Sistemdeki Tüm Etkinlikler   ║");
             Console.WriteLine("╚════════════════════════════════╝");
-            // GÜNCELLEME: etkinlikListesi yerine repository.TumEtkinlikleriGetir()
             foreach (Etkinlik e in repository.TumEtkinlikleriGetir())
             {
                 Console.WriteLine($"- [{e.Id}] {e.Baslik} | {EtkinlikDurumYardımcısı.TarihiBicimlendir(e.Tarih)} | Kontenjan: {e.Kontenjan}");
@@ -40,7 +36,6 @@ while (uygulamaCalisiyor)
             Console.WriteLine("\n╔════════════════════════════════╗");
             Console.WriteLine("║      Yaklaşan Etkinlikler      ║");
             Console.WriteLine("╚════════════════════════════════╝");
-            // GÜNCELLEME: etkinlikListesi yerine repository.TumEtkinlikleriGetir()
             var yaklasanlar = repository.TumEtkinlikleriGetir()
                 .Where(e => e.Tarih > DateTime.UtcNow)
                 .OrderBy(e => e.Tarih)
@@ -67,16 +62,19 @@ while (uygulamaCalisiyor)
 
             if (int.TryParse(Console.ReadLine(), out int arananId))
             {
-                // GÜNCELLEME: Uzun LINQ yerine doğrudan repository içindeki özel metodumuzu çağırıyoruz
-                var bulunan = repository.IdIleGetir(arananId);
-
-                if (bulunan != null)
+                try
                 {
+                    var bulunan = repository.IdIleGetir(arananId);
+
                     Console.WriteLine($"\nBulundu: {bulunan.Baslik} | {EtkinlikDurumYardımcısı.TarihiBicimlendir(bulunan.Tarih)} | Kontenjan: {bulunan.Kontenjan}");
                 }
-                else
+                catch (Exception ex)
                 {
-                    Console.WriteLine("\nUyarı: Bu ID numarasına sahip bir etkinlik sistemde bulunamadı.");
+                    Console.WriteLine($"\n[HATA YAKALANDI] {ex.Message}");
+                }
+                finally
+                {
+                    Console.WriteLine("\n-> Arama işlemi sonlandırıldı.");
                 }
             }
             else
@@ -84,7 +82,6 @@ while (uygulamaCalisiyor)
                 Console.WriteLine("\nHata: Lütfen geçerli bir tam sayı giriniz.");
             }
             break;
-
         case "4":
             Console.WriteLine("\n╔════════════════════════════════╗");
             Console.WriteLine("║         Ada Göre Arama         ║");
@@ -98,7 +95,6 @@ while (uygulamaCalisiyor)
             }
             else
             {
-                // GÜNCELLEME: etkinlikListesi yerine repository.TumEtkinlikleriGetir()
                 var bulunanEtkinlikler = repository.TumEtkinlikleriGetir()
                     .Where(e => e.Baslik.ToLower().Contains(arananKelime.ToLower()))
                     .ToList();
