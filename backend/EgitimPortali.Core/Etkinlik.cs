@@ -1,56 +1,62 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace EgitimPortali.Core;
-
-public class Etkinlik
+namespace EgitimPortali.Core
 {
-    // Id için özel bir kurala gerek yok, otomatik property kalabilir.
-    public int Id { get; set; }
-
-    // 1. Başlık Kuralı: Boş geçilemez
-    private string _baslik;
-    public string Baslik
+    public class Etkinlik
     {
-        get { return _baslik; }
-        set
+        public int Id { get; set; }
+
+        private string _title;
+        public string Title
         {
-            if (string.IsNullOrWhiteSpace(value))
+            get { return _title; }
+            set
             {
-                throw new ArgumentException("Hata: Etkinlik başlığı boş bırakılmamalıdır.");
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Hata: Etkinlik başlığı boş bırakılmamalıdır.");
+                }
+                _title = value;
             }
-            _baslik = value;
         }
-    }
 
-    // 2. Tarih Kuralı: Geçmiş bir tarih girilemez
-    private DateTime _tarih;
-    public DateTime Tarih
-    {
-        get { return _tarih; }
-        set
+        public string Slug { get; set; }
+        public string Description { get; set; }
+
+        private DateTime _startDate;
+        public DateTime StartDate
         {
-            if (value < DateTime.UtcNow)
+            get { return _startDate; }
+            set
             {
-                throw new ArgumentException("Hata: Etkinlik tarihi geçmiş bir zaman olmamalıdır.");
+                if (value < DateTime.UtcNow)
+                {
+                    throw new ArgumentException("Hata: Etkinlik tarihi geçmiş bir zaman olmamalıdır.");
+                }
+                _startDate = value;
             }
-            _tarih = value;
         }
-    }
 
-    // 3. Kontenjan Kuralı: 0 veya eksi olamaz
-    private int _kontenjan;
-    public int Kontenjan
-    {
-        get { return _kontenjan; }
-        set
+        public DateTime EndDate { get; set; }
+        public string LocationType { get; set; }
+        public int CategoryId { get; set; }
+        public int OrganizerUnitId { get; set; }
+
+        public string? PhysicalAddress { get; set; }
+        public string? OnlineMeetingUrl { get; set; }
+
+        private int? _quota;
+        public int? Quota
         {
-            if (value <= 0)
+            get { return _quota; }
+            set
             {
-                throw new ArgumentException("Hata: Kontenjan 0 veya daha küçük olmamalıdır.");
+                 if (value.HasValue && value.Value <= 0)
+                {
+                    throw new ArgumentException("Hata: Kontenjan belirtilecekse 0'dan büyük olmalıdır. Sınırsız ise boş (null) bırakın.");
+                }
+                _quota = value;
             }
-            _kontenjan = value;
         }
     }
 }
