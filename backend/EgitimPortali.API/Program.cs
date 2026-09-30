@@ -1,9 +1,10 @@
 using EgitimPortali.Core;
 using System;
 using System.Linq;
-IEventRepository repository = new EventRepository();
 
+IEventRepository repository = new EventRepository();
 bool uygulamaCalisiyor = true;
+
 while (uygulamaCalisiyor)
 {
     Console.Clear();
@@ -28,7 +29,8 @@ while (uygulamaCalisiyor)
             Console.WriteLine("╚════════════════════════════════╝");
             foreach (Etkinlik e in repository.TumEtkinlikleriGetir())
             {
-                Console.WriteLine($"- [{e.Id}] {e.Baslik} | {EtkinlikDurumYardımcısı.TarihiBicimlendir(e.Tarih)} | Kontenjan: {e.Kontenjan}");
+                string kontenjanMetni = e.Quota.HasValue ? e.Quota.ToString() : "Sınırsız";
+                Console.WriteLine($"- [{e.Id}] {e.Title} | {EtkinlikDurumYardımcısı.TarihiBicimlendir(e.StartDate)} | Kontenjan: {kontenjanMetni}");
             }
             break;
 
@@ -37,8 +39,8 @@ while (uygulamaCalisiyor)
             Console.WriteLine("║      Yaklaşan Etkinlikler      ║");
             Console.WriteLine("╚════════════════════════════════╝");
             var yaklasanlar = repository.TumEtkinlikleriGetir()
-                .Where(e => e.Tarih > DateTime.UtcNow)
-                .OrderBy(e => e.Tarih)
+                .Where(e => e.StartDate > DateTime.UtcNow)
+                .OrderBy(e => e.StartDate)
                 .ToList();
 
             if (yaklasanlar.Count == 0)
@@ -49,7 +51,8 @@ while (uygulamaCalisiyor)
             {
                 foreach (Etkinlik e in yaklasanlar)
                 {
-                    Console.WriteLine($"- {e.Baslik} | {EtkinlikDurumYardımcısı.TarihiBicimlendir(e.Tarih)} | Kontenjan: {e.Kontenjan}");
+                    string kontenjanMetni = e.Quota.HasValue ? e.Quota.ToString() : "Sınırsız";
+                    Console.WriteLine($"- {e.Title} | {EtkinlikDurumYardımcısı.TarihiBicimlendir(e.StartDate)} | Kontenjan: {kontenjanMetni}");
                 }
             }
             break;
@@ -66,7 +69,8 @@ while (uygulamaCalisiyor)
                 {
                     var bulunan = repository.IdIleGetir(arananId);
 
-                    Console.WriteLine($"\nBulundu: {bulunan.Baslik} | {EtkinlikDurumYardımcısı.TarihiBicimlendir(bulunan.Tarih)} | Kontenjan: {bulunan.Kontenjan}");
+                    string kontenjanMetni = bulunan.Quota.HasValue ? bulunan.Quota.ToString() : "Sınırsız";
+                    Console.WriteLine($"\nBulundu: {bulunan.Title} | {EtkinlikDurumYardımcısı.TarihiBicimlendir(bulunan.StartDate)} | Kontenjan: {kontenjanMetni}");
                 }
                 catch (Exception ex)
                 {
@@ -82,6 +86,7 @@ while (uygulamaCalisiyor)
                 Console.WriteLine("\nHata: Lütfen geçerli bir tam sayı giriniz.");
             }
             break;
+
         case "4":
             Console.WriteLine("\n╔════════════════════════════════╗");
             Console.WriteLine("║         Ada Göre Arama         ║");
@@ -96,7 +101,7 @@ while (uygulamaCalisiyor)
             else
             {
                 var bulunanEtkinlikler = repository.TumEtkinlikleriGetir()
-                    .Where(e => e.Baslik.ToLower().Contains(arananKelime.ToLower()))
+                    .Where(e => e.Title.ToLower().Contains(arananKelime.ToLower()))
                     .ToList();
 
                 if (bulunanEtkinlikler.Count > 0)
@@ -105,7 +110,7 @@ while (uygulamaCalisiyor)
 
                     foreach (Etkinlik e in bulunanEtkinlikler)
                     {
-                        Console.WriteLine($"- [{e.Id}] {e.Baslik} | {EtkinlikDurumYardımcısı.TarihiBicimlendir(e.Tarih)}");
+                        Console.WriteLine($"- [{e.Id}] {e.Title} | {EtkinlikDurumYardımcısı.TarihiBicimlendir(e.StartDate)}");
                     }
                 }
                 else
@@ -124,9 +129,10 @@ while (uygulamaCalisiyor)
             Console.WriteLine("Hatalı seçim yaptınız, lütfen geçerli bir numara giriniz.");
             break;
     }
+
     if (uygulamaCalisiyor)
     {
         Console.WriteLine("\nAna menüye dönmek için bir tuşa basınız...");
         Console.ReadKey();
     }
-} 
+}
