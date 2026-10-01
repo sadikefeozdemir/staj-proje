@@ -21,23 +21,76 @@ namespace EtkinlikProjesi
         }
         public Category? GetByName(string name)
         {
-            return KategoriListesi.FirstOrDefault(c => c.Name.ToLower() == name.ToLower() && !c.IsDeleted); // İsme göre büyük/küçük harf duyarsız arama yapılır
+            try
+            {
+                if(String.IsNullOrWhiteSpace(name))
+                {
+                    throw new ArgumentException("Kategori adı boş olamaz."); // Boş veya null isim kontrolü
+                }
+                    return KategoriListesi.FirstOrDefault(c => c.Name.ToLower() == name.ToLower() && !c.IsDeleted); // İsme göre büyük/küçük harf duyarsız arama yapılır
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            
+           
         }
         public Category? GetById(int id)
         {
-            return KategoriListesi.FirstOrDefault(c => c.Id == id && !c.IsDeleted); // ID'ye göre kayıt getirilir
+            try
+            {
+                if (id <= 0)
+                {
+                    throw new ArgumentException("Kategori ID'si 0 veya negatif olamaz."); // Geçersiz ID kontrolü
+                }
+                return KategoriListesi.FirstOrDefault(c => c.Id == id && !c.IsDeleted); // ID'ye göre kayıt getirilir
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            
         }
         public void Add(Category category)
         {
-            category.Id = KategoriListesi.Count > 0 ? KategoriListesi.Max(c => c.Id) + 1 : 1; // Otomatik artan ID 
-            KategoriListesi.Add(category);
+            try
+            {
+                if (category == null)
+                {
+                    throw new ArgumentNullException(nameof(category));
+                }
+                if (string.IsNullOrWhiteSpace(category.Name))
+                {
+                    throw new ArgumentException("Kategori adı boş olamaz.");
+                }
+                category.Id = KategoriListesi.Count > 0 ? KategoriListesi.Max(c => c.Id) + 1 : 1; // Otomatik artan ID 
+                KategoriListesi.Add(category);
+
+            }
+            catch (Exception)
+            {   
+                throw;
+            }
+
         }
         public void Delete(int id)
         {
-            var kategori = GetById(id);
-            if (kategori != null)
+            try
             {
+                var kategori = GetById(id);
+                if (kategori == null)
+
+                {
+                    throw new InvalidOperationException("Silinmek istenen kategori bulunamadı.");
+                }
                 kategori.IsDeleted = true;
+            }
+            catch (Exception)
+            {
+                throw;
+
+
             }
         }
     }

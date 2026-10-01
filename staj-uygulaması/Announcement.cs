@@ -20,6 +20,11 @@ namespace EtkinlikProjesi
                 {
                     throw new ArgumentException("Duyuru başlığı boş bırakılamaz.");
                 }
+                if (value.Length < 5)
+                {
+                    throw new ArgumentException("Duyuru başlığı en az 5 karakter olmalıdır.");
+                }
+                
                 if (value.Length > 100)
                 {
                     throw new ArgumentException("Duyuru başlığı 100 karakterden uzun olamaz.");
