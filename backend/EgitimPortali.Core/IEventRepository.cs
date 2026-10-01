@@ -1,12 +1,12 @@
 ﻿using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace EgitimPortali.Core
 {
     public interface IEventRepository
     {
-        // Sadece vaatler var, süslü parantez (kod) yok!
-        List<Etkinlik> TumEtkinlikleriGetir();
-        Etkinlik IdIleGetir(int id);
-        void EtkinlikEkle(Etkinlik yeniEtkinlik);
+        Task<List<Etkinlik>> TumEtkinlikleriGetirAsync();
+        Task<Etkinlik> IdIleGetirAsync(int id);
+        Task EtkinlikEkleAsync(Etkinlik yeniEtkinlik);
     }
 }

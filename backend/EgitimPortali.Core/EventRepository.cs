@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks; 
 
 namespace EgitimPortali.Core
 {
@@ -35,17 +36,21 @@ namespace EgitimPortali.Core
             etkinlik2.PhysicalAddress = "Teknokent Konferans Salonu, Ankara";
             etkinlik2.CategoryId = 2;
             etkinlik2.OrganizerUnitId = 2;
-            etkinlik2.Quota = null; 
+            etkinlik2.Quota = null;
             _etkinlikListesi.Add(etkinlik2);
         }
 
-        public List<Etkinlik> TumEtkinlikleriGetir()
+        public async Task<List<Etkinlik>> TumEtkinlikleriGetirAsync()
         {
+            await Task.Delay(2000);
+
             return _etkinlikListesi;
         }
 
-        public Etkinlik IdIleGetir(int id)
+        public async Task<Etkinlik> IdIleGetirAsync(int id)
         {
+            await Task.Delay(1000);
+
             var etkinlik = _etkinlikListesi.FirstOrDefault(e => e.Id == id);
 
             if (etkinlik == null)
@@ -56,8 +61,10 @@ namespace EgitimPortali.Core
             return etkinlik;
         }
 
-        public void EtkinlikEkle(Etkinlik yeniEtkinlik)
+        public async Task EtkinlikEkleAsync(Etkinlik yeniEtkinlik)
         {
+            await Task.Delay(500);
+
             _etkinlikListesi.Add(yeniEtkinlik);
         }
     }
