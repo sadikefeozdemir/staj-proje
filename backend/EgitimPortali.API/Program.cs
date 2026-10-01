@@ -1,6 +1,7 @@
 using EgitimPortali.Core;
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 
 IEventRepository repository = new EventRepository();
 bool uygulamaCalisiyor = true;
@@ -27,7 +28,12 @@ while (uygulamaCalisiyor)
             Console.WriteLine("\n╔════════════════════════════════╗");
             Console.WriteLine("║   Sistemdeki Tüm Etkinlikler   ║");
             Console.WriteLine("╚════════════════════════════════╝");
-            foreach (Etkinlik e in repository.TumEtkinlikleriGetir())
+
+            Console.WriteLine("\nVeritabanına bağlanılıyor... Lütfen bekleyiniz.");
+
+            var tumEtkinlikler = await repository.TumEtkinlikleriGetirAsync();
+
+            foreach (Etkinlik e in tumEtkinlikler)
             {
                 string kontenjanMetni = e.Quota.HasValue ? e.Quota.ToString() : "Sınırsız";
                 Console.WriteLine($"- [{e.Id}] {e.Title} | {EtkinlikDurumYardımcısı.TarihiBicimlendir(e.StartDate)} | Kontenjan: {kontenjanMetni}");
@@ -35,10 +41,16 @@ while (uygulamaCalisiyor)
             break;
 
         case "2":
+            Console.Clear();
             Console.WriteLine("\n╔════════════════════════════════╗");
             Console.WriteLine("║      Yaklaşan Etkinlikler      ║");
             Console.WriteLine("╚════════════════════════════════╝");
-            var yaklasanlar = repository.TumEtkinlikleriGetir()
+
+            Console.WriteLine("\nVeritabanına bağlanılıyor... Lütfen bekleyiniz.");
+
+                var tumEtkinliklerYaklasanIcin = await repository.TumEtkinlikleriGetirAsync();
+
+            var yaklasanlar = tumEtkinliklerYaklasanIcin
                 .Where(e => e.StartDate > DateTime.UtcNow)
                 .OrderBy(e => e.StartDate)
                 .ToList();
@@ -58,6 +70,7 @@ while (uygulamaCalisiyor)
             break;
 
         case "3":
+            Console.Clear();
             Console.WriteLine("\n╔════════════════════════════════╗");
             Console.WriteLine("║        ID'ye Göre Arama        ║");
             Console.WriteLine("╚════════════════════════════════╝");
@@ -67,7 +80,9 @@ while (uygulamaCalisiyor)
             {
                 try
                 {
-                    var bulunan = repository.IdIleGetir(arananId);
+                    Console.WriteLine("\nKayıtlar aranıyor... Lütfen bekleyiniz.");
+
+                    var bulunan = await repository.IdIleGetirAsync(arananId);
 
                     string kontenjanMetni = bulunan.Quota.HasValue ? bulunan.Quota.ToString() : "Sınırsız";
                     Console.WriteLine($"\nBulundu: {bulunan.Title} | {EtkinlikDurumYardımcısı.TarihiBicimlendir(bulunan.StartDate)} | Kontenjan: {kontenjanMetni}");
@@ -88,6 +103,7 @@ while (uygulamaCalisiyor)
             break;
 
         case "4":
+            Console.Clear();
             Console.WriteLine("\n╔════════════════════════════════╗");
             Console.WriteLine("║         Ada Göre Arama         ║");
             Console.WriteLine("╚════════════════════════════════╝");
@@ -100,7 +116,11 @@ while (uygulamaCalisiyor)
             }
             else
             {
-                var bulunanEtkinlikler = repository.TumEtkinlikleriGetir()
+                Console.WriteLine("\nVeritabanında aranıyor... Lütfen bekleyiniz.");
+
+                var tumEtkinliklerAramaIcin = await repository.TumEtkinlikleriGetirAsync();
+
+                var bulunanEtkinlikler = tumEtkinliklerAramaIcin
                     .Where(e => e.Title.ToLower().Contains(arananKelime.ToLower()))
                     .ToList();
 
@@ -121,6 +141,7 @@ while (uygulamaCalisiyor)
             break;
 
         case "0":
+
             Console.WriteLine("Çıkış yapılıyor. Hayırlı günler!");
             uygulamaCalisiyor = false;
             break;
