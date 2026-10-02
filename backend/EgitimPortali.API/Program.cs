@@ -1,4 +1,4 @@
-using EgitimPortali.Core;
+/*using EgitimPortali.Core;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -182,3 +182,26 @@ void YazdirEtkinlikDetayi(Etkinlik e, bool idGoster)
 
     Console.WriteLine($"- {idMetni}{e.Title} | {tarihMetni} | Kontenjan: {kontenjanMetni}");
 }
+*/
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.AspNetCore.Http;
+
+// 1. UYGULAMA İNŞASI (Builder)
+var builder = WebApplication.CreateBuilder(args);
+
+// İleride buraya Controller'ları, Veritabanı bağlantılarını ekleyeceğiz (Dependency Injection).
+builder.Services.AddControllers();
+
+// 2. UYGULAMANIN OLUŞTURULMASI (Build)
+var app = builder.Build();
+
+// 3. İSTEK AKIŞI YÖNETİMİ (Routing & Middleware)
+app.MapControllers(); // Controller'ları sisteme tanıtıyoruz.
+
+// STAJ GÖREVİ: Basit bir Health (Sağlık) Endpoint'i
+// Kullanıcı tarayıcıdan kök dizine ("/") girdiğinde bu metin dönecek.
+app.MapGet("/", () => "Egitim Portali Web API Ayakta ve Sorunsuz Calisiyor! (Status: 200 OK)");
+
+// 4. UYGULAMAYI AYAĞA KALDIR
+app.Run();
