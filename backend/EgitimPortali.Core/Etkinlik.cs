@@ -51,7 +51,7 @@ namespace EgitimPortali.Core
             get { return _quota; }
             set
             {
-                 if (value.HasValue && value.Value <= 0)
+                if (value.HasValue && value.Value <= 0)
                 {
                     throw new ArgumentException("Hata: Kontenjan belirtilecekse 0'dan büyük olmalıdır. Sınırsız ise boş (null) bırakın.");
                 }
