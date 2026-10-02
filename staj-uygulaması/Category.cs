@@ -1,16 +1,10 @@
-﻿namespace EtkinlikProjesi
+﻿namespace staj_uygulamasi
 {
     public class Category
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
-        public bool IsActive { get; set; }
-        public bool IsDeleted { get; set; }
-
-        public Category()
-        {
-            IsActive = true;
-            IsDeleted = false;
-        }
+        public bool IsActive { get; set; } = true;
+        public bool IsDeleted { get; set; } = false;
     }
 }
