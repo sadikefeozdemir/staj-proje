@@ -1,0 +1,38 @@
+# HTTP İstek ve Yanıt Parçaları (Query String, Header, Body)
+
+--------------------------------------------------------------------
+1. QUERY STRING (SORGU PARAMETRELERİ)
+--------------------------------------------------------------------
+URL'nin sonuna "?" ile eklenen filtreleme, arama ve sayfalama parametreleridir. Birden fazla parametre "&" ile ayrılır. (Gizli bilgiler burada taşınmaz).
+
+Örnek: https://localhost:5001/api/announcements?search=staj&page=1
+* search=staj -> İçinde "staj" geçen duyuruları filtreler.
+* page=1      -> Sonuçların 1. sayfasını getirir.
+
+--------------------------------------------------------------------
+2. HTTP HEADER (BAŞLIK BİLGİLERİ)
+--------------------------------------------------------------------
+İstek ve yanıtın format, kimlik ve ayar bilgilerini taşır.
+
+* Content-Type: application/json -> Gönderilen verinin JSON formatında olduğunu belirtir.
+* Accept: application/json       -> İstemcinin JSON formatında yanıt beklediğini belirtir.
+* Authorization: Bearer <token>  -> Kullanıcının yetki/oturum bilgisini doğrular.
+
+--------------------------------------------------------------------
+3. HTTP BODY (GÖVDE / JSON)
+--------------------------------------------------------------------
+POST/PUT gibi işlemlerde sunucuya gönderilen veya sunucudan dönen asıl JSON verisidir. (GET isteklerinde Body bulunmaz).
+
+Örnek İstek Gövdesi (Request Body - POST):
+{
+  "title": "C# ve Backend Eğitimi",
+  "category": "Yazılım",
+  "eventDate": "2026-11-15"
+}
+
+Örnek Yanıt Gövdesi (Response Body - 201 Created):
+{
+  "id": 1,
+  "title": "C# ve Backend Eğitimi",
+  "message": "Etkinlik başarıyla oluşturuldu."
+}
