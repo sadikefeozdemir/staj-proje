@@ -9,5 +9,6 @@ namespace staj_uygulamasi
         Task<List<Category>> GetAllAsync();
         Category? GetByName(string name);
         void Add(Category category);
+        Task AddAsync(Category category);
     }
 }

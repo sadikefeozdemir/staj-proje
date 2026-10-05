@@ -27,5 +27,6 @@ namespace staj_uygulamasi
             PriorityLevel = priorityLevel;
             PublishDate = DateTime.Now;
         }
+        
     }
 }
