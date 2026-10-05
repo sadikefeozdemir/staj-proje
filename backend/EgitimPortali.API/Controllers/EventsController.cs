@@ -36,5 +36,26 @@ namespace EgitimPortali.API.Controllers
                 return NotFound(new { mesaj = ex.Message });
             }
         }
+
+        [HttpPost]
+        public async Task<ActionResult> EtkinlikOlustur([FromBody] Etkinlik yeniEtkinlik)
+        {
+            await _repository.EtkinlikEkleAsync(yeniEtkinlik);
+
+            return CreatedAtAction(nameof(GetEtkinlikById), new { id = yeniEtkinlik.Id }, yeniEtkinlik);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult> EtkinlikGuncelle(int id, [FromBody] Etkinlik guncelVeri)
+        {
+
+            if (id != guncelVeri.Id)
+            {
+                return BadRequest("URL'deki ID ile gönderilen verinin ID'si eşleşmiyor!"); 
+            }
+
+
+            return NoContent(); 
+        }
     }
 }

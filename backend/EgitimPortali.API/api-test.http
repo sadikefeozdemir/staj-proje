@@ -1,0 +1,32 @@
+@HostAddress = https://localhost:7217
+
+### (GET)
+GET {{HostAddress}}/api/events
+Accept: application/json
+
+### (POST)
+POST {{HostAddress}}/api/events
+Content-Type: application/json
+
+{
+  "id": 3,
+  "title": "VS HTTP Dosyasi ile Test",
+  "slug": "vs-http-dosyasi-ile-test",
+  "description": "Postman olmadan, VS icinden basariyla eklendi!",
+  "startDate": "2026-11-20T10:00:00",
+  "locationType": "Online",
+  "categoryId": 1
+}
+### (PUT)
+PUT {{HostAddress}}/api/events/3
+Content-Type: application/json
+
+{
+  "id": 3,
+  "title": "VS HTTP Dosyasi ile Test (GÜNCELLENDİ)",
+  "slug": "vs-http-dosyasi-ile-test-guncellendi",
+  "description": "PUT metodu ile basariyla guncellendi!",
+  "startDate": "2026-11-20T15:00:00",
+  "locationType": "Yüz Yüze",
+  "categoryId": 2
+}
