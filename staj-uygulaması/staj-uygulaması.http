@@ -1,0 +1,26 @@
+﻿@baseUrl = https://localhost:49891
+
+### 1. Tüm Kategorileri Listele (GET) -> Çıktıda "isDeleted" GÖRÜNMEMELİ!
+GET {{baseUrl}}/api/categories
+Accept: application/json
+
+### 2. Yeni Kategori Ekle (POST) -> 201 Created dönmeli
+POST {{baseUrl}}/api/categories
+Content-Type: application/json
+
+{
+  "name": "Teknoloji",
+  "isActive": true
+}
+
+### 3. Aynı Kategoriyi Tekrar Ekle (POST) -> 409 Conflict dönmeli
+POST {{baseUrl}}/api/categories
+Content-Type: application/json
+
+{
+  "name": "Teknoloji",
+  "isActive": true
+}
+
+### 4. Kategori Sil (DELETE) -> 204 NoContent dönmeli
+DELETE {{baseUrl}}/api/categories/1
