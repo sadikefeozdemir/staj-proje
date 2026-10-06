@@ -24,3 +24,25 @@ Content-Type: application/json
 
 ### 4. Kategori Sil (DELETE) -> 204 NoContent dönmeli
 DELETE {{baseUrl}}/api/categories/1
+
+### 5. İletişim Mesajı Gönder - HATALI TEST (POST) -> 400 Bad Request dönmeli
+POST {{baseUrl}}/api/contact-messages
+Content-Type: application/json
+
+{
+  "fullName": "",
+  "email": "gecersiz-mail",
+  "subject": "Deneme",
+  "message": "Kısa"
+}
+
+### 6. İletişim Mesajı Gönder - BAŞARILI TEST (POST) -> 201 Created dönmeli
+POST {{baseUrl}}/api/contact-messages
+Content-Type: application/json
+
+{
+  "fullName": "Ahmet Yılmaz",
+  "email": "ahmet@ornek.com",
+  "subject": "Etkinlik Başvurusu",
+  "message": "Yarınki yazılım etkinliğine katılmak istiyorum."
+}

@@ -1,18 +1,28 @@
 ﻿using staj_uygulamasi;
 
-var builder = WebApplication.CreateBuilder(args); // Web API sunucusu oluşturucusunu başlatır.
+var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSingleton<ICategoryRepository, InMemoryCategoryRepository>(); // Uygulama kapanana kadar aynı listeyi tutar.
-builder.Services.AddScoped<ICategoryService, CategoryService>(); // Her HTTP isteğinde CategoryService nesnesini oluşturur.
+// Uygulama kapanana kadar aynı listeyi tutar.
+builder.Services.AddSingleton<ICategoryRepository, InMemoryCategoryRepository>();
 
-builder.Services.AddControllers() // Proje kontrol sınıflarının kullanılmasını sağlar.
+// Her HTTP isteğinde CategoryService nesnesini oluşturur.
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+
+// Proje kontrol sınıflarının kullanılmasını sağlar.
+builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
-        options.JsonSerializerOptions.WriteIndented = true; // JSON çıktılarını alt alta okunabilir olmasını sağlar.
+        // JSON çıktılarının alt alta okunabilir olmasını sağlar.
+        options.JsonSerializerOptions.WriteIndented = true;
     });
 
-var app = builder.Build(); // Web uygulamasını inşa eder.
+// OpenAPI (Swagger) desteğini ekler (.NET 9 / .NET 10 standart yapısı)
+builder.Services.AddEndpointsApiExplorer();
 
-app.MapControllers(); // URL adreslerini controller sınıfına iletir.
+var app = builder.Build();
 
-app.Run(); // Sunucuyu başlatır ve gelen istekleri dinler.
+// URL adreslerini controller sınıfına iletir.
+app.MapControllers();
+
+// Sunucuyu başlatır ve gelen istekleri dinler.
+app.Run();
