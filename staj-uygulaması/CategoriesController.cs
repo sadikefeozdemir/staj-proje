@@ -57,5 +57,8 @@ namespace staj_uygulamasi.Controllers
 
             return NoContent();
         }
+
+       
     }
+    
 }
