@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using EgitimPortali.Core;
+using EgitimPortali.API.Services;
+using EgitimPortali.API.DTOs;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 
@@ -9,18 +11,18 @@ namespace EgitimPortali.API.Controllers
     [Route("api/[controller]")]
     public class EventsController : ControllerBase
     {
-        private readonly IEventRepository _repository;
+        private readonly IEventService _eventService;
 
-        public EventsController(IEventRepository repository)
+        public EventsController(IEventService eventService)
         {
-            _repository = repository;
+            _eventService = eventService;
         }
 
         [HttpGet]
         public async Task<ActionResult<List<Etkinlik>>> GetTumEtkinlikler()
         {
-            var etkinlikler = await _repository.TumEtkinlikleriGetirAsync();
-            return Ok(etkinlikler); 
+            var etkinlikler = await _eventService.TumEtkinlikleriGetirAsync();
+            return Ok(etkinlikler);
         }
 
         [HttpGet("{id}")]
@@ -28,8 +30,8 @@ namespace EgitimPortali.API.Controllers
         {
             try
             {
-                var etkinlik = await _repository.IdIleGetirAsync(id);
-                return Ok(etkinlik); 
+                var etkinlik = await _eventService.IdIleGetirAsync(id);
+                return Ok(etkinlik);
             }
             catch (System.Exception ex)
             {
@@ -38,24 +40,30 @@ namespace EgitimPortali.API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> EtkinlikOlustur([FromBody] Etkinlik yeniEtkinlik)
+        public async Task<ActionResult> EtkinlikOlustur([FromBody] EventCreateDto yeniEtkinlikDto)
         {
-            await _repository.EtkinlikEkleAsync(yeniEtkinlik);
+            var gercekEtkinlik = new Etkinlik
+            {
+                Title = yeniEtkinlikDto.Title,
+                Slug = yeniEtkinlikDto.Slug,
+                Description = yeniEtkinlikDto.Description,
+                StartDate = yeniEtkinlikDto.StartDate,
+                LocationType = yeniEtkinlikDto.LocationType,
+                CategoryId = yeniEtkinlikDto.CategoryId
+            };
 
-            return CreatedAtAction(nameof(GetEtkinlikById), new { id = yeniEtkinlik.Id }, yeniEtkinlik);
+            await _eventService.EtkinlikEkleAsync(gercekEtkinlik);
+
+            return CreatedAtAction(nameof(GetEtkinlikById), new { id = gercekEtkinlik.Id }, gercekEtkinlik);
         }
-
         [HttpPut("{id}")]
         public async Task<ActionResult> EtkinlikGuncelle(int id, [FromBody] Etkinlik guncelVeri)
         {
-
             if (id != guncelVeri.Id)
             {
-                return BadRequest("URL'deki ID ile gönderilen verinin ID'si eşleşmiyor!"); 
+                return BadRequest("URL'deki ID ile gönderilen verinin ID'si eşleşmiyor!");
             }
-
-
-            return NoContent(); 
+            return NoContent();
         }
     }
 }
