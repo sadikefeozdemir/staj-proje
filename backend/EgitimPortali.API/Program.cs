@@ -184,22 +184,20 @@ void YazdirEtkinlikDetayi(Etkinlik e, bool idGoster)
 }
 */
 using EgitimPortali.Core;
+using EgitimPortali.API.Services; 
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
-
-builder.Services.AddControllers();
+builder.Services.AddControllers(); 
 builder.Services.AddScoped<IEventRepository, EventRepository>();
-
+builder.Services.AddScoped<IEventService, EventService>();
 
 var app = builder.Build();
 
-app.MapControllers(); 
-
+app.MapControllers();
 app.MapGet("/", () => "Egitim Portali Web API Ayakta ve Sorunsuz Calisiyor! (Status: 200 OK)");
 
 app.Run();
