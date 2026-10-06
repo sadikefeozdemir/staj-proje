@@ -1,5 +1,4 @@
-﻿using System;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace staj_uygulamasi
 {
@@ -31,7 +30,7 @@ namespace staj_uygulamasi
     public class CreateAnnouncementDto
     {
         [Required(ErrorMessage = "Duyuru başlığı zorunludur.")]
-        [StringLength(150, MinimumLength = 5, ErrorMessage = "Duyuru başlığı 5 ile 150 karakter arasında olmalıdır.")]
+        [StringLength(150, MinimumLength = 3, ErrorMessage = "Başlık 3 ile 150 karakter arasında olmalıdır.")]
         public string Title { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Duyuru içeriği zorunludur.")]
@@ -39,6 +38,16 @@ namespace staj_uygulamasi
         public string Content { get; set; } = string.Empty;
 
         public bool IsActive { get; set; } = true;
+    }
+
+    public class ContactMessageDto
+    {
+        public int Id { get; set; }
+        public string FullName { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string Subject { get; set; } = string.Empty;
+        public string Message { get; set; } = string.Empty;
+        public DateTime CreatedAt { get; set; }
     }
 
     public class CreateContactMessageDto
@@ -57,7 +66,7 @@ namespace staj_uygulamasi
 
         [Required(ErrorMessage = "Mesaj alanı zorunludur.")]
         [MinLength(10, ErrorMessage = "Mesaj alanı en az 10 karakter olmalıdır.")]
-        [MaxLength(1000, ErrorMessage = "Mesaj en fazla 1000 karakter olabilir.")]
+        [MaxLength(1000, ErrorMessage = "Mesaj alanı en fazla 1000 karakter olabilir.")]
         public string Message { get; set; } = string.Empty;
     }
 }
