@@ -8,7 +8,6 @@ namespace EgitimPortali.API.Services
     {
         private readonly IEventRepository _repository;
 
-        // Repository artık Service katmanının emrinde
         public EventService(IEventRepository repository)
         {
             _repository = repository;
@@ -21,8 +20,6 @@ namespace EgitimPortali.API.Services
 
         public async Task<Etkinlik> IdIleGetirAsync(int id)
         {
-            // Gelecekte yetki kontrolü, loglama veya veri formatlama gibi
-            // tüm "iş kuralları" tam olarak bu katmana yazılacak.
             return await _repository.IdIleGetirAsync(id);
         }
 
