@@ -14,7 +14,7 @@ namespace staj_uygulamasi
             _categoryRepository = categoryRepository;
         }
 
-        // 1. LİSTELEME VE FİLTRELEME (Geriye List<CategoryDto> döner)
+        // 1. LİSTELEME VE FİLTRELEME 
         public async Task<List<CategoryDto>> KategorileriListeleAsync(string? filtreKategori, bool? aktifMi)
         {
             var kategoriListesi = await _categoryRepository.GetAllAsync();
@@ -30,7 +30,7 @@ namespace staj_uygulamasi
                 filtrelenmis = filtrelenmis.Where(c => c.IsActive == aktifMi.Value);
             }
 
-            // Category nesnelerini CategoryDto'ya çevirip döndürüyoruz (IsDeleted gizlendi):
+            // Category nesnelerini CategoryDto'ya çevirip döndürüyoruz
             return filtrelenmis.Select(c => new CategoryDto
             {
                 Id = c.Id,
@@ -39,7 +39,7 @@ namespace staj_uygulamasi
             }).ToList();
         }
 
-        // 2. KATEGORİ EKLEME (CreateCategoryDto alır, CategoryDto döner)
+        // 2. KATEGORİ EKLEME 
         public async Task<(bool Basarili, int DurumKodu, string? HataMesaji, CategoryDto? EklenenKategori)> KategoriEkleAsync(CreateCategoryDto yeniKategoriDto)
         {
             if (yeniKategoriDto == null || string.IsNullOrWhiteSpace(yeniKategoriDto.Name))
@@ -53,7 +53,7 @@ namespace staj_uygulamasi
                 return (false, 409, "Bu isimde bir kategori zaten mevcut.", null);
             }
 
-            // Kullanıcının gönderdiği DTO'yu gerçek Category nesnesine çevirip kaydediyoruz:
+            // Kullanıcının gönderdiği DTO'yu gerçek Category nesnesine çevirip kaydetme:
             var yeniKategori = new Category
             {
                 Name = yeniKategoriDto.Name.Trim(),
@@ -63,7 +63,7 @@ namespace staj_uygulamasi
 
             await _categoryRepository.AddAsync(yeniKategori);
 
-            // Kaydedilen kategoriyi kullanıcıya göstermek için CategoryDto'ya çeviriyoruz:
+            // Kaydedilen kategoriyi kullanıcıya göstermek için CategoryDto'ya çevirme:
             var sonucDto = new CategoryDto
             {
                 Id = yeniKategori.Id,
