@@ -1,0 +1,28 @@
+﻿namespace staj_uygulamasi
+{
+    public class ContactMessageService : IContactMessageService
+    {
+        private static readonly List<ContactMessageDto> _messages = new();
+        private static int _nextId = 1;
+
+        public List<ContactMessageDto> GetAll()
+        {
+            return _messages;
+        }
+
+        public void Add(CreateContactMessageDto createDto)
+        {
+            var message = new ContactMessageDto
+            {
+                Id = _nextId++,
+                FullName = createDto.FullName,
+                Email = createDto.Email,
+                Subject = createDto.Subject,
+                Message = createDto.Message,
+                CreatedAt = DateTime.Now
+            };
+
+            _messages.Add(message);
+        }
+    }
+}
