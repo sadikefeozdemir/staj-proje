@@ -3,12 +3,12 @@ using System;
 
 namespace staj_uygulamasi.Controllers
 {
-    [ApiController]//http isteklerini karşılayan bir web apı controller olduğunu belirtir.
-    [Route("api/health")]//Taraıcıdan api/health adresine gelen istekleri bu sınıfa gelmesini sağlar.
-    public class HealthController : ControllerBase//yanıt metotlarını kullanmamzı sağlar.
+    [ApiController]
+    [Route("api/health")]
+    public class HealthController : ControllerBase
     {
        
-        [HttpGet]//tarayıcıdan gelen GET isteklerini karşılar.
+        [HttpGet]
         public IActionResult GetHealth()
         {
             return Ok(new
@@ -20,7 +20,7 @@ namespace staj_uygulamasi.Controllers
         }
 
       
-        [HttpGet("hello")]//adresin sonuna hello eklenince bu methodun çalışmasını sağlar.
+        [HttpGet("hello")]
         public IActionResult GetHello()
         {
             return Ok(new
