@@ -11,13 +11,9 @@ builder.Services.AddControllers()
     });
 builder.Services.AddScoped<IAnnouncementService, AnnouncementService>();
 builder.Services.AddScoped<IContactMessageService, ContactMessageService>();
-
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(); // EKSİK OLAN 1. KISIM: Swagger servisi eklendi
-
+builder.Services.AddSwaggerGen(); 
 var app = builder.Build();
-
-// EKSİK OLAN 2. KISIM: Swagger arayüzü aktif edildi
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
