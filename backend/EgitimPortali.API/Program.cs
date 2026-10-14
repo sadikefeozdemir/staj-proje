@@ -24,6 +24,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapControllers();
-app.MapGet("/", () => "Egitim Portali Web API Ayakta ve Sorunsuz Calisiyor! (Status: 200 OK)");
+app.MapGet("/", () => "Egitim Portali Web API Ayakta ve Sorunsuz Calisiyor!");
 
 app.Run();
