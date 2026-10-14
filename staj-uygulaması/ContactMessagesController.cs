@@ -3,16 +3,16 @@ using Microsoft.AspNetCore.Http;
 
 namespace staj_uygulamasi
 {
-    [ApiController]//gelen veriyi otomatik doğrular.
-    [Route("api/contact-messages")]//hangi url üzerinden erişileceğini belirler.
+    [ApiController]
+    [Route("api/contact-messages")]
     public class ContactMessagesController:ControllerBase
     {
-        [HttpPost]//bu method sadece post isteklerinde çalışır.
+        [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public IActionResult mesajgonder([FromBody] CreateContactMessageDto yeniMesajDto)//gelen json versini alır ve CreateContactMessageDto nesnesinin içne aktarır
+        public IActionResult mesajgonder([FromBody] CreateContactMessageDto yeniMesajDto)
         {
-            return StatusCode(StatusCodes.Status201Created, new//doğrulamadan geçen işlem sonucuna 201 Created status kodu ile birlikte mesaj gönderir.
+            return StatusCode(StatusCodes.Status201Created, new
             {
                 mesaj = "Mesajınız başarıyla gönderildi.",
                 veri = yeniMesajDto
