@@ -1,4 +1,5 @@
 CREATE DATABASE IF NOT EXISTS etkinlik;
+
 USE etkinlik;
 
 CREATE TABLE announcements (
