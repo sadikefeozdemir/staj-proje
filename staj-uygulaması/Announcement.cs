@@ -11,9 +11,14 @@ namespace staj_uygulamasi
         public DateTime PublishDate { get; set; } = DateTime.Now;
         public bool IsDeleted { get; set; } = false;
 
+      
+        public int CategoryId { get; set; }
+        public Category? Category { get; set; }
+
+
         public Announcement() { }
 
-        public Announcement(int id, string title, string content, string priorityLevel = "Normal")
+        public Announcement(int id, string title, string content, int categoryId, string priorityLevel = "Normal")
         {
             if (string.IsNullOrWhiteSpace(title) || title.Trim().Length < 5)
                 throw new ArgumentException("Duyuru başlığı en az 5 karakter olmalıdır.");
@@ -24,9 +29,9 @@ namespace staj_uygulamasi
             Id = id;
             Title = title.Trim();
             Content = content.Trim();
+            CategoryId = categoryId; 
             PriorityLevel = priorityLevel;
             PublishDate = DateTime.Now;
         }
-        
     }
 }

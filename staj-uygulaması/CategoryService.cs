@@ -29,7 +29,6 @@ namespace staj_uygulamasi
                 filtrelenmis = filtrelenmis.Where(c => c.IsActive == aktifMi.Value);
             }
 
-            
             return filtrelenmis.Select(c => new CategoryDto
             {
                 Id = c.Id,
@@ -51,7 +50,6 @@ namespace staj_uygulamasi
                 return (false, 409, "Bu isimde bir kategori zaten mevcut.", null);
             }
 
-            
             var yeniKategori = new Category
             {
                 Name = yeniKategoriDto.Name.Trim(),
@@ -61,7 +59,6 @@ namespace staj_uygulamasi
 
             await _categoryRepository.AddAsync(yeniKategori);
 
-           
             var sonucDto = new CategoryDto
             {
                 Id = yeniKategori.Id,
@@ -72,7 +69,6 @@ namespace staj_uygulamasi
             return (true, 201, null, sonucDto);
         }
 
-  
         public async Task<bool> KategoriSilAsync(int id)
         {
             var kategoriListesi = await _categoryRepository.GetAllAsync();

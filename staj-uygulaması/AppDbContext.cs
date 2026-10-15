@@ -1,10 +1,37 @@
 using Microsoft.EntityFrameworkCore;
-using staj_uygulamasi;
 
-public class AppDbContext : DbContext
+namespace staj_uygulamasi
 {
-    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+    public class AppDbContext : DbContext
+    {
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
-    public DbSet<Announcement> Announcements { get; set; }
-    public DbSet<ContactMessage> ContactMessages { get; set; }
+      
+        public DbSet<Event> Events { get; set; }
+
+        
+        public DbSet<Category> Categories { get; set; }
+        public DbSet<Announcement> Announcements { get; set; }
+        public DbSet<ContactMessage> ContactMessages { get; set; }
+
+       
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+           
+            modelBuilder.Entity<Category>(entity =>
+            {
+             
+                entity.Property(c => c.Name)
+                      .IsRequired()
+                      .HasMaxLength(50);
+
+               
+                entity.HasMany(c => c.Events)
+                      .WithOne(e => e.Category) 
+                      .HasForeignKey(e => e.CategoryId); 
+            });
+        }
+    }
 }
