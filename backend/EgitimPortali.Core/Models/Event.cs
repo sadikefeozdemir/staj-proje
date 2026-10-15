@@ -1,15 +1,15 @@
 ﻿using System;
 
-namespace EgitimPortali.Core
+namespace EgitimPortali.Core.Models
 {
-    public class Etkinlik
+    public class Event
     {
         public int Id { get; set; }
 
-        private string _title;
+        private string _title = string.Empty;
         public string Title
         {
-            get { return _title; }
+            get => _title;
             set
             {
                 if (string.IsNullOrWhiteSpace(value))
@@ -20,13 +20,13 @@ namespace EgitimPortali.Core
             }
         }
 
-        public string Slug { get; set; }
-        public string Description { get; set; }
+        public string Slug { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
 
         private DateTime _startDate;
         public DateTime StartDate
         {
-            get { return _startDate; }
+            get => _startDate;
             set
             {
                 if (value < DateTime.UtcNow)
@@ -38,7 +38,7 @@ namespace EgitimPortali.Core
         }
 
         public DateTime EndDate { get; set; }
-        public string LocationType { get; set; }
+        public string LocationType { get; set; } = string.Empty;
         public int CategoryId { get; set; }
         public int OrganizerUnitId { get; set; }
 
@@ -48,7 +48,7 @@ namespace EgitimPortali.Core
         private int? _quota;
         public int? Quota
         {
-            get { return _quota; }
+            get => _quota;
             set
             {
                 if (value.HasValue && value.Value <= 0)
@@ -58,5 +58,10 @@ namespace EgitimPortali.Core
                 _quota = value;
             }
         }
+
+        // Soft Delete ve İlişki Alanları
+        public bool IsDeleted { get; set; } = false;
+        public DateTime? DeletedAt { get; set; }
+        public Category? Category { get; set; }
     }
 }
