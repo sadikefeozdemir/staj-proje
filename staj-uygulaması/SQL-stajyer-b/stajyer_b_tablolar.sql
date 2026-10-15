@@ -6,7 +6,7 @@ CREATE TABLE announcements (
     title VARCHAR(255) NOT NULL,
     content TEXT NOT NULL,
     publish_date DATETIME DEFAULT CURRENT_TIMESTAMP,
-    priority_level ENUM('Düşük', 'Normal', 'Acil') DEFAULT 'Normal',
+    priority_level ENUM('Normal', 'Acil') DEFAULT 'Normal',
     is_deleted BOOLEAN DEFAULT FALSE
 );
 
