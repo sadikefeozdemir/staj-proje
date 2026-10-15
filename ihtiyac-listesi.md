@@ -2,81 +2,85 @@
 
 **Hazırlayan:** Kerem Tonyalı  
 **Tarih:** 25.09.2026  
-**Durum:** Güncellenmiş Taslak  
+**Durum:** Güncellenmiş Taslak (Veri Sınırları ve Yönetim Kontrolleri Eklenmiş)  
 
 ---
 
-## 1. Veri Modelleri (Entities)
+## 1. Çöp Kutusu (Soft Delete) Yapısı ve Kuralları
 
-*Not: Tüm veri modellerinde silinen verileri veritabanından yok etmek yerine çöp kutusunda tutmak için `IsDeleted` (true/false) alanı varsayılan olarak kabul edilmiştir.*
+Veriler veritabanından kalıcı olarak silinmez (`DELETE` komutu kullanılmaz). Bunun yerine projede standart bir "Soft Delete" yapısı kurulacaktır:
+* **IsDeleted (`bool`):** Kaydın çöp kutusunda olup olmadığını belirtir. Varsayılan değeri `false`'tur. Kullanıcı silme işlemi yaptığında bu değer `true`'ya çekilir.
+* **DeletedAt (`DateTime?`):** Kaydın ne zaman silindiğinin (çöp kutusuna atıldığının) zaman damgasıdır. Sadece `IsDeleted = true` olduğunda değer alır, aksi halde `null` kalır.
+* **Sistem Kuralı:** EF Core seviyesinde "Global Query Filter" yazılarak, API üzerinden listeleme (GET) yapılırken sadece `IsDeleted == false` olan kayıtların otomatik gelmesi sağlanacaktır. Çöp kutusundaki veriler sadece özel yetkili bir uç nokta (Örn: `/api/events/trash`) üzerinden görüntülenebilir.
+
+---
+
+## 2. Veri Modelleri ve Karakter Sınırlandırmaları (Entities)
 
 ### Event (Etkinlik)
-* Id: Benzersiz kimlik
-* Title: Etkinlik başlığı (zorunlu)
-* Slug: URL adresi (örn: dotnet-egitimi)
-* Description: Etkinlik detaylı açıklaması
-* StartDate: Etkinlik başlangıç tarih ve saati
-* EndDate: Etkinlik bitiş tarih ve saati
-* LocationType: Etkinlik tipi (Online / Yüz Yüze)
-* PhysicalAddress: Yüz yüze ise açık adres
-* OnlineMeetingUrl: Online ise katılım linki
-* Quota: Katılımcı kontenjan sayısı
-* CategoryId: Bağlı olduğu kategori referansı
-* OrganizerUnitId: Düzenleyen birim referansı
-* IsDeleted: Çöp kutusu durumu
+* **Id:** `int` (Primary Key, Auto Increment)
+* **Title:** `string` (Maksimum 150 karakter, Zorunlu)
+* **Slug:** `string` (Maksimum 160 karakter, Sadece İngilizce karakter/tire, Unique/Benzersiz, Zorunlu)
+* **Description:** `string` (`TEXT` veri tipi, Uzun metin, Boş bırakılabilir)
+* **StartDate:** `DateTime` (Zorunlu)
+* **EndDate:** `DateTime` (Zorunlu)
+* **LocationType:** `string` (Maksimum 50 karakter, Örn: 'Online', 'Yüz Yüze')
+* **PhysicalAddress:** `string` (Maksimum 500 karakter, Yüz yüze ise zorunlu)
+* **OnlineMeetingUrl:** `string` (Maksimum 255 karakter, Geçerli URL formatı, Online ise zorunlu)
+* **Quota:** `int` (Katılımcı sayısı, 0'dan küçük olamaz)
+* **CategoryId:** `int` (Foreign Key, Zorunlu)
+* **OrganizerUnitId:** `int` (Foreign Key, Zorunlu)
+* **IsDeleted:** `bool` (Varsayılan: false)
+* **DeletedAt:** `DateTime?` (Boş bırakılabilir)
 
 ### Category (Kategori)
-* Id: Benzersiz kimlik
-* Name: Kategori adı (örn: Seminer, Atölye, Konferans)
-* IsActive: Kategorinin aktiflik durumu (true/false)
-* IsDeleted: Çöp kutusu durumu
+* **Id:** `int` (Primary Key)
+* **Name:** `string` (Maksimum 100 karakter, Zorunlu)
+* **IsActive:** `bool` (Kategorinin anasayfada listelenme durumu, Varsayılan: true)
+* **IsDeleted:** `bool` (Varsayılan: false)
+* **DeletedAt:** `DateTime?` (Boş bırakılabilir)
 
 ### Announcement (Duyuru)
-* Id: Benzersiz kimlik
-* Title: Duyuru başlığı
-* Content: Duyuru içeriği
-* PublishDate: Yayınlanma zamanı
-* PriorityLevel: Önem derecesi (Düşük / Normal / Acil)
-* IsDeleted: Çöp kutusu durumu
+* **Id:** `int` (Primary Key)
+* **Title:** `string` (Maksimum 200 karakter, Zorunlu)
+* **Content:** `string` (`TEXT` veri tipi, Karakter sınırı yok, Zorunlu)
+* **PublishDate:** `DateTime` (Yayınlanma zamanı, Gelecek bir tarih girilirse o tarihe kadar API'de listelenmez)
+* **PriorityLevel:** `string` (Maksimum 20 karakter, Sadece 'Normal' veya 'Acil' değerlerini alabilir)
+* **IsPinned:** `bool` (Vitrin kontrolü: `true` ise anasayfa duyurular listesinde tarihine bakılmaksızın en üste sabitlenir. Varsayılan: false)
+* **IsSilent:** `bool` (Bildirim kontrolü: `true` ise eklendiğinde kimseye bildirim gitmez ve anasayfa vitrinine çıkmaz, sadece arşive eklenir. Varsayılan: false)
+* **IsDeleted:** `bool` (Varsayılan: false)
+* **DeletedAt:** `DateTime?` (Boş bırakılabilir)
 
 ### OrganizerUnit (Düzenleyen Birim)
-* Id: Benzersiz kimlik
-* Name: Birim veya kulüp adı
-* ContactEmail: İletişim e-posta adresi
-* IsDeleted: Çöp kutusu durumu
+* **Id:** `int` (Primary Key)
+* **Name:** `string` (Maksimum 150 karakter, Zorunlu)
+* **ContactEmail:** `string` (Maksimum 100 karakter, Geçerli Email formatı)
+* **IsDeleted:** `bool` (Varsayılan: false)
+* **DeletedAt:** `DateTime?` (Boş bırakılabilir)
 
 ### ContactMessage (İletişim Formu)
-* Id: Benzersiz kimlik
-* SenderName: Mesajı gönderenin adı soyadı
-* SenderEmail: Gönderenin e-posta adresi
-* Subject: Konu
-* Message: Mesaj içeriği
-* CreatedAt: Gönderilme zamanı
-* IsRead: Mesajın okunma durumu (true/false)
-* IsDeleted: Çöp kutusu durumu
+* **Id:** `int` (Primary Key)
+* **SenderName:** `string` (Maksimum 100 karakter, Zorunlu)
+* **SenderEmail:** `string` (Maksimum 100 karakter, Geçerli Email formatı, Zorunlu)
+* **Subject:** `string` (Maksimum 150 karakter, Zorunlu)
+* **Message:** `string` (Maksimum 2000 karakter, Zorunlu)
+* **CreatedAt:** `DateTime` (Otomatik sistem saati, Değiştirilemez)
+* **IsRead:** `bool` (Mesajın yönetim panelinde okunma durumu, Varsayılan: false)
+* **IsDeleted:** `bool` (Varsayılan: false)
+* **DeletedAt:** `DateTime?` (Boş bırakılabilir)
 
 ---
 
-## 2. Temel Backend Operasyonları (CRUD & API)
+## 3. Temel Backend Operasyonları (CRUD & API)
 
+* **Sayfalama (Pagination):** Tüm liste endpoint'leri (Events, Announcements) `page` ve `pageSize` parametreleri alacak (Örn: Varsayılan pageSize = 20).
 * **Etkinlik Operasyonları:**
-  - Tüm etkinlikleri listeleme (arama, kategori ve tarihe göre filtreleme)
-  - Etkinlik detayını getirme (/events/{slug})
-  - Yeni etkinlik oluşturma, güncelleme ve silme (IsDeleted bayrağını true yapma)
+  * Tüm etkinlikleri listeleme (Arama, kategori, tarih ve lokasyona göre filtreleme yeteneği).
+  * Etkinlik detayını Id yerine SEO uyumlu Slug üzerinden getirme (`GET /events/{slug}`).
 * **Kategori Operasyonları:**
-  - Aktif kategorileri listeleme
-  - Yeni kategori ekleme, güncelleme ve silme
-* **Duyuru Operasyonları:**
-  - Güncel ve öne çıkan duyuruları listeleme
-  - Duyuru detayı görüntüleme, ekleme ve silme
-* **İletişim:**
-  - Kullanıcı iletişim formu mesajını veritabanına kaydetme ve listeleme
+  * Sadece `IsActive = true` olan kategorileri dropdown/menü için getirme.
 
----
-
-## 3. Temel İş Kuralları (Validation)
-* Etkinlik başlangıç tarihi, geçmiş bir tarih seçilemez.
-* Bitiş tarihi, başlangıç tarihinden önce olamaz.
-* Kontenjan sayısı sıfırdan küçük olamaz.
-* Başlık alanları boş bırakılamaz.
-* İletişim mesajında geçerli bir e-posta formatı zorunludur.
+## 4. Temel İş Kuralları (Business Validation)
+* **Tarih Kuralları:** Etkinlik başlangıç tarihi (`StartDate`) geçmiş bir tarih seçilemez. Bitiş tarihi (`EndDate`), başlangıç tarihinden önce olamaz.
+* **Bağımlılık Kontrolü:** İçerisinde aktif etkinlik bulunan bir `Category` çöp kutusuna atılamaz (Önce etkinlikler taşınmalı veya silinmelidir).
+* **Benzersizlik (Unique):** `Category.Name` ve `Event.Slug` alanlarında veritabanı seviyesinde "Unique Constraint" uygulanarak aynı isimde/linkte iki kayıt açılması engellenir.
