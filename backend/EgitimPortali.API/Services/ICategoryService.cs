@@ -1,7 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
+using EgitimPortali.API.DTOs;
 
-namespace staj_uygulamasi
+namespace EgitimPortali.API.Services
 {
     public interface ICategoryService
     {

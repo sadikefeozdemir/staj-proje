@@ -1,7 +1,50 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.ComponentModel.DataAnnotations;
 
-namespace staj_uygulamasi
+namespace EgitimPortali.API.DTOs
 {
+    public class EventCreateDto
+    {
+        [Required(ErrorMessage = "Etkinlik başlığı zorunludur.")]
+        [StringLength(100, MinimumLength = 3, ErrorMessage = "Başlık 3 ile 100 karakter arasında olmalıdır.")]
+        public string Title { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "URL için kullanılacak Slug alanı zorunludur.")]
+        public string Slug { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Açıklama alanı zorunludur.")]
+        [MaxLength(500, ErrorMessage = "Açıklama en fazla 500 karakter olabilir.")]
+        public string Description { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Başlangıç tarihi zorunludur.")]
+        public DateTime StartDate { get; set; }
+
+        [Required(ErrorMessage = "Konum türü belirtilmelidir (Online veya Yüz Yüze).")]
+        public string LocationType { get; set; } = string.Empty;
+
+        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Kategori ID numarası girilmelidir.")]
+        public int CategoryId { get; set; }
+    }
+
+    public class EventDetailDto
+    {
+        public int Id { get; set; }
+        public string Title { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+        public DateTime StartDate { get; set; }
+        public DateTime? EndDate { get; set; }
+        public string LocationType { get; set; } = string.Empty;
+        public int Quota { get; set; }
+    }
+
+    public class EventListDto
+    {
+        public int Id { get; set; }
+        public string Title { get; set; } = string.Empty;
+        public DateTime StartDate { get; set; }
+        public string LocationType { get; set; } = string.Empty;
+    }
+
     public class CategoryDto
     {
         public int Id { get; set; }

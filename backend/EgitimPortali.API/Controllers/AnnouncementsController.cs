@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using EgitimPortali.API.DTOs;
+using EgitimPortali.API.Services;
 
 namespace staj_uygulamasi
 {

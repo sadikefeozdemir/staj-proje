@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
+using EgitimPortali.API.DTOs;
 
-namespace staj_uygulamasi
+namespace EgitimPortali.API.Services
 {
     public class AnnouncementService : IAnnouncementService
     {
@@ -25,6 +27,18 @@ namespace staj_uygulamasi
             };
 
             _announcements.Add(announcement);
+        }
+
+        // Interface (IAnnouncementService) Metodları
+        public async Task<List<AnnouncementDto>> TumDuyurulariGetirAsync()
+        {
+            return await Task.FromResult(GetAll());
+        }
+
+        public async Task DuyuruEkleAsync(CreateAnnouncementDto createDto)
+        {
+            Add(createDto);
+            await Task.CompletedTask;
         }
     }
 }

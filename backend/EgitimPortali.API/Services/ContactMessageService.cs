@@ -1,4 +1,9 @@
-﻿namespace staj_uygulamasi
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using EgitimPortali.API.DTOs;
+
+namespace EgitimPortali.API.Services
 {
     public class ContactMessageService : IContactMessageService
     {
@@ -23,6 +28,13 @@
             };
 
             _messages.Add(message);
+        }
+
+        // Interface (IContactMessageService) Metodu
+        public async Task MesajGonderAsync(CreateContactMessageDto createDto)
+        {
+            Add(createDto);
+            await Task.CompletedTask;
         }
     }
 }

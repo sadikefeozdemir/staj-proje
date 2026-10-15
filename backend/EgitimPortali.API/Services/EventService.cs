@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using EgitimPortali.Core;
+using EgitimPortali.Core.Models;
 
 namespace EgitimPortali.API.Services
 {
@@ -13,19 +14,19 @@ namespace EgitimPortali.API.Services
             _repository = repository;
         }
 
-        public async Task<List<Etkinlik>> TumEtkinlikleriGetirAsync()
+        public async Task<List<Event>> TumEtkinlikleriGetirAsync()
         {
             return await _repository.TumEtkinlikleriGetirAsync();
         }
 
-        public async Task<Etkinlik> IdIleGetirAsync(int id)
+        public async Task<Event> IdIleGetirAsync(int id)
         {
             return await _repository.IdIleGetirAsync(id);
         }
 
-        public async Task EtkinlikEkleAsync(Etkinlik etkinlik)
+        public async Task EtkinlikEkleAsync(Event @event)
         {
-            await _repository.EtkinlikEkleAsync(etkinlik);
+            await _repository.EtkinlikEkleAsync(@event);
         }
     }
 }

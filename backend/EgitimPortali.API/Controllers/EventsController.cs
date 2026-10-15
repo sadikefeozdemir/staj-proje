@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using EgitimPortali.Core;
+using EgitimPortali.Core.Models;
 using EgitimPortali.API.Services;
 using EgitimPortali.API.DTOs;
 using System.Threading.Tasks;
@@ -19,14 +20,14 @@ namespace EgitimPortali.API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<List<Etkinlik>>> GetTumEtkinlikler()
+        public async Task<ActionResult<List<Event>>> GetTumEtkinlikler()
         {
             var etkinlikler = await _eventService.TumEtkinlikleriGetirAsync();
             return Ok(etkinlikler);
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<Etkinlik>> GetEtkinlikById(int id)
+        public async Task<ActionResult<Event>> GetEtkinlikById(int id)
         {
             try
             {
@@ -42,7 +43,7 @@ namespace EgitimPortali.API.Controllers
         [HttpPost]
         public async Task<ActionResult> EtkinlikOlustur([FromBody] EventCreateDto yeniEtkinlikDto)
         {
-            var gercekEtkinlik = new Etkinlik
+            var gercekEtkinlik = new Event
             {
                 Title = yeniEtkinlikDto.Title,
                 Slug = yeniEtkinlikDto.Slug,
@@ -56,8 +57,9 @@ namespace EgitimPortali.API.Controllers
 
             return CreatedAtAction(nameof(GetEtkinlikById), new { id = gercekEtkinlik.Id }, gercekEtkinlik);
         }
+
         [HttpPut("{id}")]
-        public async Task<ActionResult> EtkinlikGuncelle(int id, [FromBody] Etkinlik guncelVeri)
+        public async Task<ActionResult> EtkinlikGuncelle(int id, [FromBody] Event guncelVeri)
         {
             if (id != guncelVeri.Id)
             {
