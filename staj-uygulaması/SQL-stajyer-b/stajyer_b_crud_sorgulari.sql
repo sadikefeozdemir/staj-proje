@@ -28,4 +28,4 @@ UPDATE contact_messages
 SET is_read = TRUE 
 WHERE id = 1;
 
-DELETE FROM contact_messages 
+
