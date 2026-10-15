@@ -1,8 +1,6 @@
-﻿-- 1. Var olan etkinlik veritabanını seçiyoruz
-CREATE DATABASE IF NOT EXISTS etkinlik;
-USE etkinlik;
+﻿USE etkinlik;
 
--- 2. Kategori Tablosu
+-- 1. Categories Tablosu (Ana Tablo)
 CREATE TABLE IF NOT EXISTS Categories (
     Id INT AUTO_INCREMENT PRIMARY KEY,
     Name VARCHAR(100) NOT NULL,
@@ -10,7 +8,7 @@ CREATE TABLE IF NOT EXISTS Categories (
     CreatedAt DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
--- 3. Etkinlikler Tablosu (Foreign Key ile Categories'e bağlı)
+-- 2. Events Tablosu (Categories'e Bağlı Tablo)
 CREATE TABLE IF NOT EXISTS Events (
     Id INT AUTO_INCREMENT PRIMARY KEY,
     Title VARCHAR(100) NOT NULL,
