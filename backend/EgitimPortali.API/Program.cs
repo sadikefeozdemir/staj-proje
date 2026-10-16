@@ -1,11 +1,13 @@
 using EgitimPortali.API.Services;
 using EgitimPortali.Core;
+using EgitimPortali.Core.Models;
 using EgitimPortali.Core.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 
@@ -19,25 +21,30 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<IEventRepository, EfEventRepository>();
-
-
-builder.Services.AddScoped<ICategoryRepository, InMemoryCategoryRepository>();
-
+builder.Services.AddScoped<EgitimPortali.Core.Repositories.ICategoryRepository, EgitimPortali.Core.Repositories.CategoryRepository>();
 
 builder.Services.AddScoped<IEventService, EventService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IAnnouncementService, AnnouncementService>();
 builder.Services.AddScoped<IContactMessageService, ContactMessageService>();
 
-var app = builder.Build();
-
-if (app.Environment.IsDevelopment())
+try
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    var app = builder.Build();
+
+    if (app.Environment.IsDevelopment())
+    {
+        app.UseSwagger();
+        app.UseSwaggerUI();
+    }
+
+    app.MapControllers();
+    app.MapGet("/", () => "Egitim Portali Web API Ayakta ve Sorunsuz Calisiyor!");
+
+    app.Run();
 }
-
-app.MapControllers();
-app.MapGet("/", () => "Egitim Portali Web API Ayakta ve Sorunsuz Calisiyor!");
-
-app.Run();
+catch (Exception ex)
+{
+    Console.WriteLine("KRÝTÝK HATA: " + (ex.InnerException?.Message ?? ex.Message));
+    throw;
+}

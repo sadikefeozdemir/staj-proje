@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using EgitimPortali.Core.Repositories;
 using EgitimPortali.Core;
 using EgitimPortali.Core.Models;
 using EgitimPortali.API.DTOs;
