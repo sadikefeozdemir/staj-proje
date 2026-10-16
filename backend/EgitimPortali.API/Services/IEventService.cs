@@ -8,7 +8,7 @@ namespace EgitimPortali.API.Services
     public interface IEventService
     {
         Task<List<Event>> TumEtkinlikleriGetirAsync();
-        Task<Event> IdIleGetirAsync(int id);
+        Task<Event?> IdIleGetirAsync(int id);   
         Task EtkinlikEkleAsync(Event @event);
     }
 }
