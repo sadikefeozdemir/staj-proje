@@ -1,15 +1,13 @@
 using EgitimPortali.API.Services;
 using EgitimPortali.Core;
+using EgitimPortali.Core.Repositories;
 using Microsoft.EntityFrameworkCore;
-using staj_uygulamasi;
 
 var builder = WebApplication.CreateBuilder(args);
-
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
-
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
@@ -17,12 +15,12 @@ builder.Services.AddControllers()
         options.JsonSerializerOptions.WriteIndented = true;
     });
 
-
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddScoped<IEventRepository, EfEventRepository>();
 
-builder.Services.AddScoped<IEventRepository, EventRepository>();
+
 builder.Services.AddScoped<ICategoryRepository, InMemoryCategoryRepository>();
 
 
@@ -33,7 +31,6 @@ builder.Services.AddScoped<IContactMessageService, ContactMessageService>();
 
 var app = builder.Build();
 
-
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -41,8 +38,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapControllers();
-
-
 app.MapGet("/", () => "Egitim Portali Web API Ayakta ve Sorunsuz Calisiyor!");
 
 app.Run();
