@@ -7,10 +7,9 @@ using EgitimPortali.Core;
 
 namespace stajuygulaması.Migrations
 {
-    /// <inheritdoc />
     public partial class AddCategoryAnnouncementRelation : Migration
     {
-        /// <inheritdoc />
+       
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AlterDatabase()
@@ -89,7 +88,7 @@ namespace stajuygulaması.Migrations
                 column: "CategoryId");
         }
 
-        /// <inheritdoc />
+    
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(

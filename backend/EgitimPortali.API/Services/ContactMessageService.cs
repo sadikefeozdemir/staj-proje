@@ -30,7 +30,7 @@ namespace EgitimPortali.API.Services
             _messages.Add(message);
         }
 
-        // Interface (IContactMessageService) Metodu
+       
         public async Task MesajGonderAsync(CreateContactMessageDto createDto)
         {
             Add(createDto);

@@ -158,25 +158,37 @@ namespace EgitimPortali.Core.Migrations
 
                     b.Property<string>("Slug")
                         .IsRequired()
+<<<<<<< HEAD
                         .HasMaxLength(160)
                         .HasColumnType("varchar(160)");
+=======
+                        .HasColumnType("longtext");
+>>>>>>> 1a7f24d445799497ab42eb2240dbf8ef3ef549cc
 
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("Title")
                         .IsRequired()
+<<<<<<< HEAD
                         .HasMaxLength(200)
                         .HasColumnType("varchar(200)");
+=======
+                        .HasColumnType("longtext");
+>>>>>>> 1a7f24d445799497ab42eb2240dbf8ef3ef549cc
 
                     b.HasKey("Id");
 
                     b.HasIndex("CategoryId");
 
+<<<<<<< HEAD
                     b.HasIndex("Slug")
                         .IsUnique();
 
                     b.ToTable("Events", (string)null);
+=======
+                    b.ToTable("Events");
+>>>>>>> 1a7f24d445799497ab42eb2240dbf8ef3ef549cc
                 });
 
             modelBuilder.Entity("EgitimPortali.Core.Models.Announcement", b =>

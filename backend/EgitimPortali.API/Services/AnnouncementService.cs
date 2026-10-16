@@ -29,7 +29,7 @@ namespace EgitimPortali.API.Services
             _announcements.Add(announcement);
         }
 
-        // Interface (IAnnouncementService) Metodları
+ 
         public async Task<List<AnnouncementDto>> TumDuyurulariGetirAsync()
         {
             return await Task.FromResult(GetAll());
