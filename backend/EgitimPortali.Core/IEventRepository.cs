@@ -7,7 +7,7 @@ namespace EgitimPortali.Core
     public interface IEventRepository
     {
         Task<List<Event>> TumEtkinlikleriGetirAsync();
-        Task<Event> IdIleGetirAsync(int id);
+        Task<Event?> IdIleGetirAsync(int id);
         Task EtkinlikEkleAsync(Event yeniEtkinlik);
     }
 }

@@ -2,7 +2,7 @@
 using System.Threading.Tasks;
 using EgitimPortali.Core.Models;
 
-namespace EgitimPortali.Core
+namespace EgitimPortali.Core.Repositories
 {
     public interface ICategoryRepository
     {
