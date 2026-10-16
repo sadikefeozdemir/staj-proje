@@ -26,6 +26,26 @@ namespace EgitimPortali.Core
                       .WithOne(e => e.Category)
                       .HasForeignKey(e => e.CategoryId);
             });
+
+            modelBuilder.Entity<Event>(entity =>
+            {
+                entity.ToTable("Events");
+
+                entity.HasKey(e => e.Id);
+
+                entity.Property(e => e.Title)
+                      .IsRequired()
+                      .HasMaxLength(200); 
+
+                entity.Property(e => e.Slug)
+                      .IsRequired()
+                      .HasMaxLength(160); 
+
+                entity.HasIndex(e => e.Slug)
+                      .IsUnique();
+
+                entity.HasQueryFilter(e => !e.IsDeleted);
+            });
         }
     }
 }
