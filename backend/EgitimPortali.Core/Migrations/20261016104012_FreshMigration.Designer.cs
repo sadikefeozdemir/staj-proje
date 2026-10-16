@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace EgitimPortali.Core.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261016075113_AddEventMappings")]
-    partial class AddEventMappings
+    [Migration("20261016104012_FreshMigration")]
+    partial class FreshMigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
