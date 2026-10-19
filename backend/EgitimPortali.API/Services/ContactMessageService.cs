@@ -1,25 +1,29 @@
-﻿using EgitimPortali.API.DTOs;
-using EgitimPortali.Core;
-using EgitimPortali.Core.Models;
-using System.Threading.Tasks;
-
+﻿using System;
+using EgitimPortali.API.DTOs;
 
 namespace EgitimPortali.API.Services
 {
     public class ContactMessageService : IContactMessageService
     {
-        private readonly AppDbContext _context;
-
-        public ContactMessageService(AppDbContext context)
+        public ContactMessageDto? GetMessageById(int id)
         {
-            _context = context;
+           
+            return null;
         }
 
-       
-        public async Task MesajGonderAsync(CreateContactMessageDto createContactMessageDto)
+        public ContactMessageDto CreateMessage(CreateContactMessageDto newDto)
         {
-
-            await Task.CompletedTask;
+           
+            return new ContactMessageDto
+            {
+                Id = 1,
+                SenderName = newDto.SenderName,
+                SenderEmail = newDto.SenderEmail,
+                Subject = newDto.Subject,
+                Message = newDto.Message,
+                CreatedAt = DateTime.UtcNow,
+                IsRead = false
+            };
         }
     }
 }
