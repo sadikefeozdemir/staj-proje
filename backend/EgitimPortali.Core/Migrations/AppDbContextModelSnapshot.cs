@@ -56,6 +56,38 @@ namespace EgitimPortali.Core.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Announcements");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CategoryId = 1,
+                            Content = "Kurum içi tüm eğitim ve etkinlik kayıtlarını artık bu sistem üzerinden yapabilirsiniz.",
+                            IsDeleted = false,
+                            PriorityLevel = "Normal",
+                            PublishDate = new DateTime(2026, 10, 16, 15, 17, 19, 343, DateTimeKind.Local).AddTicks(8204),
+                            Title = "Yeni Eğitim Portalı Yayında!"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CategoryId = 1,
+                            Content = "Backend yeteneklerinizi geliştirmek için planlanan .NET 10 Bootcamp kayıtlarını kaçırmayın.",
+                            IsDeleted = false,
+                            PriorityLevel = "Normal",
+                            PublishDate = new DateTime(2026, 10, 16, 15, 17, 19, 344, DateTimeKind.Local).AddTicks(2510),
+                            Title = "C# Kampı Kayıtları Başladı"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CategoryId = 1,
+                            Content = "Yıl sonu proje demoları 31 Aralık tarihinde BİM Ana Konferans Salonunda gerçekleştirilecektir.",
+                            IsDeleted = false,
+                            PriorityLevel = "Normal",
+                            PublishDate = new DateTime(2026, 10, 16, 15, 17, 19, 344, DateTimeKind.Local).AddTicks(2517),
+                            Title = "Stajyer Sunumları Geri Sayım"
+                        });
                 });
 
             modelBuilder.Entity("EgitimPortali.Core.Models.Category", b =>

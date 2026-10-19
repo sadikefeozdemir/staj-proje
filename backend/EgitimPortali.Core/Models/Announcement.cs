@@ -10,8 +10,11 @@ namespace EgitimPortali.Core.Models
         public string PriorityLevel { get; set; } = "Normal";
         public DateTime PublishDate { get; set; } = DateTime.Now;
         public bool IsDeleted { get; set; } = false;
+        public int OrganizerUnitId { get; set; }
+        public bool IsPinned { get; set; } = false;
+        public bool IsSilent { get; set; } = false;
 
-      
+
         public int CategoryId { get; set; }
         public Category? Category { get; set; }
 

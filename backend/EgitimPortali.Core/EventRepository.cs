@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using EgitimPortali.Core.Models; // 1. Models namespace'i eklendi
+using EgitimPortali.Core.Models;
 
 namespace EgitimPortali.Core
 {
@@ -51,7 +51,7 @@ namespace EgitimPortali.Core
             return _etkinlikListesi;
         }
 
-        public async Task<Event> IdIleGetirAsync(int id)
+        public async Task<Event?> IdIleGetirAsync(int id)
         {
             await Task.Delay(1000);
 
