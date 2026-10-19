@@ -17,6 +17,12 @@ namespace EgitimPortali.Core
         {
             base.OnModelCreating(modelBuilder);
 
+            // --- Global Query Filters (Soft Delete Otomatik Filtreleme) ---
+            modelBuilder.Entity<Category>().HasQueryFilter(c => !c.IsDeleted);
+            modelBuilder.Entity<Event>().HasQueryFilter(e => !e.IsDeleted);
+            modelBuilder.Entity<Announcement>().HasQueryFilter(a => !a.IsDeleted);
+            modelBuilder.Entity<ContactMessage>().HasQueryFilter(cm => !cm.IsDeleted);
+
             modelBuilder.Entity<Category>(entity =>
             {
                 entity.Property(c => c.Name)
@@ -43,8 +49,6 @@ namespace EgitimPortali.Core
 
                 entity.HasIndex(e => e.Slug)
                       .IsUnique();
-
-                entity.HasQueryFilter(e => !e.IsDeleted);
             });
 
             modelBuilder.Entity<Category>().HasData(
@@ -53,7 +57,6 @@ namespace EgitimPortali.Core
                 new Category { Id = 3, Name = "Toplantı", IsActive = true, IsDeleted = false }
             );
 
-           
             modelBuilder.Entity<Announcement>().HasData(
                 new Announcement { Id = 1, CategoryId = 1, Title = "Yeni Eğitim Portalı Yayında!", Content = "Kurum içi tüm eğitim ve etkinlik kayıtlarını artık bu sistem üzerinden yapabilirsiniz.", IsDeleted = false },
                 new Announcement { Id = 2, CategoryId = 1, Title = "C# Kampı Kayıtları Başladı", Content = "Backend yeteneklerinizi geliştirmek için planlanan .NET 10 Bootcamp kayıtlarını kaçırmayın.", IsDeleted = false },

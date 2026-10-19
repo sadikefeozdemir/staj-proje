@@ -58,5 +58,16 @@ namespace EgitimPortali.Core
         }
 
         public async Task KategoriEkleAsync(Category yeniKategori) => await AddAsync(yeniKategori);
+
+
+        public Task DeleteAsync(int id)
+        {
+            var category = _categories.FirstOrDefault(c => c.Id == id);
+            if (category != null)
+            {
+                category.IsDeleted = true;
+            }
+            return Task.CompletedTask;
+        }
     }
 }

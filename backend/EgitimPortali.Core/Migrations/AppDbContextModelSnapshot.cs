@@ -40,6 +40,15 @@ namespace EgitimPortali.Core.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<bool>("IsPinned")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsSilent")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("OrganizerUnitId")
+                        .HasColumnType("int");
+
                     b.Property<string>("PriorityLevel")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -64,8 +73,11 @@ namespace EgitimPortali.Core.Migrations
                             CategoryId = 1,
                             Content = "Kurum içi tüm eğitim ve etkinlik kayıtlarını artık bu sistem üzerinden yapabilirsiniz.",
                             IsDeleted = false,
+                            IsPinned = false,
+                            IsSilent = false,
+                            OrganizerUnitId = 0,
                             PriorityLevel = "Normal",
-                            PublishDate = new DateTime(2026, 10, 16, 15, 17, 19, 343, DateTimeKind.Local).AddTicks(8204),
+                            PublishDate = new DateTime(2026, 10, 19, 13, 55, 47, 300, DateTimeKind.Local).AddTicks(5071),
                             Title = "Yeni Eğitim Portalı Yayında!"
                         },
                         new
@@ -74,8 +86,11 @@ namespace EgitimPortali.Core.Migrations
                             CategoryId = 1,
                             Content = "Backend yeteneklerinizi geliştirmek için planlanan .NET 10 Bootcamp kayıtlarını kaçırmayın.",
                             IsDeleted = false,
+                            IsPinned = false,
+                            IsSilent = false,
+                            OrganizerUnitId = 0,
                             PriorityLevel = "Normal",
-                            PublishDate = new DateTime(2026, 10, 16, 15, 17, 19, 344, DateTimeKind.Local).AddTicks(2510),
+                            PublishDate = new DateTime(2026, 10, 19, 13, 55, 47, 300, DateTimeKind.Local).AddTicks(7648),
                             Title = "C# Kampı Kayıtları Başladı"
                         },
                         new
@@ -84,8 +99,11 @@ namespace EgitimPortali.Core.Migrations
                             CategoryId = 1,
                             Content = "Yıl sonu proje demoları 31 Aralık tarihinde BİM Ana Konferans Salonunda gerçekleştirilecektir.",
                             IsDeleted = false,
+                            IsPinned = false,
+                            IsSilent = false,
+                            OrganizerUnitId = 0,
                             PriorityLevel = "Normal",
-                            PublishDate = new DateTime(2026, 10, 16, 15, 17, 19, 344, DateTimeKind.Local).AddTicks(2517),
+                            PublishDate = new DateTime(2026, 10, 19, 13, 55, 47, 300, DateTimeKind.Local).AddTicks(7654),
                             Title = "Stajyer Sunumları Geri Sayım"
                         });
                 });
@@ -151,19 +169,29 @@ namespace EgitimPortali.Core.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasColumnType("longtext");
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime(6)");
 
-                    b.Property<string>("FullName")
-                        .IsRequired()
-                        .HasColumnType("longtext");
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<string>("Message")
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<string>("SenderEmail")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("SenderName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<string>("Subject")
+                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.HasKey("Id");

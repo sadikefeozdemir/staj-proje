@@ -51,5 +51,20 @@ namespace EgitimPortali.Core.Repositories
         {
             await AddAsync(yeniKategori);
         }
+
+        
+        public async Task DeleteAsync(int id)
+        {
+            var category = await _context.Categories.FindAsync(id);
+            if (category != null)
+            {
+                category.IsDeleted = true;
+
+               
+
+                _context.Categories.Update(category);
+                await _context.SaveChangesAsync(); 
+            }
+        }
     }
 }
