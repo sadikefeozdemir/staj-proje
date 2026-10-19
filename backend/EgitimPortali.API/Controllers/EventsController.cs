@@ -29,15 +29,21 @@ namespace EgitimPortali.API.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<Event>> GetEtkinlikById(int id)
         {
-            try
+            var etkinlik = await _eventService.IdIleGetirAsync(id);
+
+            // 404 NOT FOUND STANDARDI (ProblemDetails Formatı)
+            if (etkinlik == null)
             {
-                var etkinlik = await _eventService.IdIleGetirAsync(id);
-                return Ok(etkinlik);
+                return NotFound(new ProblemDetails
+                {
+                    Status = 404,
+                    Type = "https://datatracker.ietf.org/doc/html/rfc7231#section-6.5.4",
+                    Title = "Kayıt Bulunamadı",
+                    Detail = $"Sistemde '{id}' numaralı bir etkinlik bulunmamaktadır."
+                });
             }
-            catch (System.Exception ex)
-            {
-                return NotFound(new { mesaj = ex.Message });
-            }
+
+            return Ok(etkinlik);
         }
 
         [HttpPost]
@@ -61,10 +67,18 @@ namespace EgitimPortali.API.Controllers
         [HttpPut("{id}")]
         public async Task<ActionResult> EtkinlikGuncelle(int id, [FromBody] Event guncelVeri)
         {
+            // 400 BAD REQUEST STANDARDI (ProblemDetails Formatı)
             if (id != guncelVeri.Id)
             {
-                return BadRequest("URL'deki ID ile gönderilen verinin ID'si eşleşmiyor!");
+                return BadRequest(new ProblemDetails
+                {
+                    Status = 400,
+                    Type = "https://datatracker.ietf.org/doc/html/rfc7231#section-6.5.1",
+                    Title = "Geçersiz İstek (ID Uyuşmazlığı)",
+                    Detail = $"URL üzerinden gönderilen ID ({id}) ile gövdedeki etkinlik ID ({guncelVeri.Id}) eşleşmiyor."
+                });
             }
+
             return NoContent();
         }
     }

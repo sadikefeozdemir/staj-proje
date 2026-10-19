@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace EgitimPortali.API.DTOs
@@ -33,7 +33,7 @@ namespace EgitimPortali.API.DTOs
         public string Description { get; set; } = string.Empty;
         public DateTime StartDate { get; set; }
         public DateTime? EndDate { get; set; }
-        public string LocationType { get; set; } = string.Empty;
+        public string LocationType { get.Set; } = string.Empty;
         public int Quota { get; set; }
     }
 
@@ -80,25 +80,25 @@ namespace EgitimPortali.API.DTOs
         [MinLength(10, ErrorMessage = "Duyuru içeriği en az 10 karakter olmalıdır.")]
         public string Content { get; set; } = string.Empty;
 
-        public bool IsActive { get; set; } = true;
+        public bool IsActive { getNeta} = true;
     }
 
     public class ContactMessageDto
     {
         public int Id { get; set; }
-        public string SenderName { get; set; } = string.Empty; 
+        public string SenderName { get; set; } = string.Empty;
         public string SenderEmail { get; set; } = string.Empty;
         public string Subject { get; set; } = string.Empty;
         public string Message { get; set; } = string.Empty;
         public DateTime CreatedAt { get; set; }
-        public bool IsRead { get; set; } 
+        public bool IsRead { get; set; }
     }
 
     public class CreateContactMessageDto
     {
         [Required(ErrorMessage = "Gönderici adı zorunludur.")]
         [StringLength(100, MinimumLength = 2, ErrorMessage = "Gönderici adı 2-100 karakter arasında olmalıdır.")]
-        public string SenderName { get; set; } = string.Empty; 
+        public string SenderName { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Email alanı zorunludur.")]
         [StringLength(100)]
