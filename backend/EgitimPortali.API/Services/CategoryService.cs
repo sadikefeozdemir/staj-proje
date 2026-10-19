@@ -73,17 +73,19 @@ namespace EgitimPortali.API.Services
             return (true, 201, null, sonucDto);
         }
 
+
         public async Task<bool> KategoriSilAsync(int id)
         {
-            var kategoriListesi = await _categoryRepository.GetAllAsync();
-            var kategori = kategoriListesi.FirstOrDefault(c => c.Id == id && !c.IsDeleted);
+           
+            var kategori = await _categoryRepository.IdIleGetirAsync(id);
 
             if (kategori == null)
             {
-                return false;
+                return false; 
             }
 
-            kategori.IsDeleted = true;
+           
+            await _categoryRepository.DeleteAsync(id);
             return true;
         }
     }

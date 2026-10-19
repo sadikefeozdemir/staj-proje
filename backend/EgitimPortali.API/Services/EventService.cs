@@ -27,10 +27,7 @@ namespace EgitimPortali.API.Services
             return etkinlikler;
         }
 
-<<<<<<< HEAD
-        
-=======
->>>>>>> 05cec663dac3f7b5af492ae3c5d5f83cbce2738f
+
         public async Task<Event?> IdIleGetirAsync(int id)
         {
             _logger.LogInformation("{EventId} numaralı etkinlik veritabanında aranıyor...", id);
@@ -51,7 +48,7 @@ namespace EgitimPortali.API.Services
 
         public async Task EtkinlikEkleAsync(Event @event)
         {
-            // Dikkat: Kullanıcıların kişisel verileri veya hassas bilgiler loglanmaz. Sadece süreç takibi için başlık loglanıyor.
+          
             _logger.LogInformation("Yeni etkinlik ekleme işlemi başlatıldı. Etkinlik Başlığı: {EventTitle}", @event.Title);
 
             await _repository.EtkinlikEkleAsync(@event);

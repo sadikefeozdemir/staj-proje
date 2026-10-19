@@ -33,7 +33,7 @@ namespace EgitimPortali.API.DTOs
         public string Description { get; set; } = string.Empty;
         public DateTime StartDate { get; set; }
         public DateTime? EndDate { get; set; }
-        public string LocationType { get.Set; } = string.Empty;
+        public string LocationType { get; set; } = string.Empty;
         public int Quota { get; set; }
     }
 
@@ -80,7 +80,7 @@ namespace EgitimPortali.API.DTOs
         [MinLength(10, ErrorMessage = "Duyuru içeriği en az 10 karakter olmalıdır.")]
         public string Content { get; set; } = string.Empty;
 
-        public bool IsActive { getNeta} = true;
+        public bool IsActive { get; set; } = true;
     }
 
     public class ContactMessageDto
