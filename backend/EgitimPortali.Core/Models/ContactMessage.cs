@@ -5,31 +5,43 @@ namespace EgitimPortali.Core.Models
     public class ContactMessage
     {
         public int Id { get; set; }
-        public string FullName { get; set; } = string.Empty;
-        public string Email { get; set; } = string.Empty;
-        public string? Subject { get; set; } 
+        public string SenderName { get; set; } = string.Empty;
+        public string SenderEmail { get; set; } = string.Empty;
+        public string Subject { get; set; } = string.Empty;
         public string Message { get; set; } = string.Empty;
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+        public bool IsRead { get; set; } = false;
+
+     
+        public bool IsDeleted { get; set; } = false;
+        public DateTime? DeletedAt { get; set; }
 
         public ContactMessage() { }
 
-        public ContactMessage(int id, string fullName, string email, string message, string? subject = null)
+        public ContactMessage(int id, string senderName, string senderEmail, string subject, string message)
         {
-            if (string.IsNullOrWhiteSpace(fullName))
-                throw new ArgumentException("Ad Soyad alanı boş bırakılamaz.");
+            if (string.IsNullOrWhiteSpace(senderName))
+                throw new ArgumentException("Gönderici adı boş bırakılamaz.");
 
-            if (string.IsNullOrWhiteSpace(email) || !email.Contains('@'))
+            if (string.IsNullOrWhiteSpace(senderEmail) || !senderEmail.Contains('@'))
                 throw new ArgumentException("Geçerli bir e-posta adresi giriniz.");
+
+            if (string.IsNullOrWhiteSpace(subject))
+                throw new ArgumentException("Konu alanı boş bırakılamaz.");
 
             if (string.IsNullOrWhiteSpace(message))
                 throw new ArgumentException("Mesaj içeriği boş bırakılamaz.");
 
+            if (message.Length > 2000)
+                throw new ArgumentException("Mesaj 2000 karakterden uzun olamaz.");
+
             Id = id;
-            FullName = fullName.Trim();
-            Email = email.Trim();
+            SenderName = senderName.Trim();
+            SenderEmail = senderEmail.Trim();
+            Subject = subject.Trim();
             Message = message.Trim();
-            Subject = string.IsNullOrWhiteSpace(subject) ? null : subject.Trim();
-            CreatedAt = DateTime.Now;
+            CreatedAt = DateTime.UtcNow;
         }
     }
 }
