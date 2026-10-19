@@ -19,7 +19,8 @@ namespace EgitimPortali.API.Services
             return await _repository.TumEtkinlikleriGetirAsync();
         }
 
-        public async Task<Event> IdIleGetirAsync(int id)
+        
+        public async Task<Event?> IdIleGetirAsync(int id)
         {
             return await _repository.IdIleGetirAsync(id);
         }
