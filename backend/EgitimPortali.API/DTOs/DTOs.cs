@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace EgitimPortali.API.DTOs
@@ -33,7 +33,7 @@ namespace EgitimPortali.API.DTOs
         public string Description { get; set; } = string.Empty;
         public DateTime StartDate { get; set; }
         public DateTime? EndDate { get; set; }
-        public string LocationType { get; set; } = string.Empty;
+        public string LocationType { get.Set; } = string.Empty;
         public int Quota { get; set; }
     }
 
@@ -76,32 +76,34 @@ namespace EgitimPortali.API.DTOs
         [StringLength(150, MinimumLength = 3, ErrorMessage = "Başlık 3 ile 150 karakter arasında olmalıdır.")]
         public string Title { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Duyuru içeri zorunludur.")]
+        [Required(ErrorMessage = "Duyuru içeriği zorunludur.")]
         [MinLength(10, ErrorMessage = "Duyuru içeriği en az 10 karakter olmalıdır.")]
         public string Content { get; set; } = string.Empty;
 
-        public bool IsActive { get; set; } = true;
+        public bool IsActive { getNeta} = true;
     }
 
     public class ContactMessageDto
     {
         public int Id { get; set; }
-        public string FullName { get; set; } = string.Empty;
-        public string Email { get; set; } = string.Empty;
+        public string SenderName { get; set; } = string.Empty;
+        public string SenderEmail { get; set; } = string.Empty;
         public string Subject { get; set; } = string.Empty;
         public string Message { get; set; } = string.Empty;
         public DateTime CreatedAt { get; set; }
+        public bool IsRead { get; set; }
     }
 
     public class CreateContactMessageDto
     {
-        [Required(ErrorMessage = "Ad-Soyad alanı zorunludur.")]
-        [StringLength(100, MinimumLength = 2, ErrorMessage = "Ad-Soyad alanı 2-100 karakter arasında olmalıdır.")]
-        public string SenderName { get; set; } = string.Empty; // <-- Null uyarısını çözen ekleme
+        [Required(ErrorMessage = "Gönderici adı zorunludur.")]
+        [StringLength(100, MinimumLength = 2, ErrorMessage = "Gönderici adı 2-100 karakter arasında olmalıdır.")]
+        public string SenderName { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Email alanı zorunludur.")]
+        [StringLength(100)]
         [EmailAddress(ErrorMessage = "Geçerli bir email adresi giriniz.")]
-        public string SenderEmail { get; set; } = string.Empty; // <-- Null uyarısını çözen ekleme
+        public string SenderEmail { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Konu alanı zorunludur.")]
         [MaxLength(150, ErrorMessage = "Konu en fazla 150 karakter olabilir.")]
@@ -109,7 +111,7 @@ namespace EgitimPortali.API.DTOs
 
         [Required(ErrorMessage = "Mesaj alanı zorunludur.")]
         [MinLength(10, ErrorMessage = "Mesaj alanı en az 10 karakter olmalıdır.")]
-        [MaxLength(1000, ErrorMessage = "Mesaj alanı en fazla 1000 karakter olabilir.")]
+        [MaxLength(2000, ErrorMessage = "Mesaj alanı en fazla 2000 karakter olabilir.")]
         public string Message { get; set; } = string.Empty;
     }
 }
