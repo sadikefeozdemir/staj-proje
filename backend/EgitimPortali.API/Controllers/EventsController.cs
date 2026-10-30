@@ -2,7 +2,7 @@
 using EgitimPortali.Core;
 using EgitimPortali.Core.Models;
 using EgitimPortali.API.Services;
-using EgitimPortali.API.DTOs; 
+using EgitimPortali.API.DTOs;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 
@@ -30,23 +30,23 @@ namespace EgitimPortali.API.Controllers
             return Ok(etkinlikler);
         }
 
-        [HttpGet("{id}")]
-        public async Task<ActionResult<Event>> GetEtkinlikById(int id)
+        [HttpGet("{slug}")]
+        public async Task<ActionResult<EventDetailDto>> GetEtkinlikBySlug(string slug)
         {
-            var etkinlik = await _eventService.IdIleGetirAsync(id);
+            var etkinlikDto = await _eventService.SlugIleGetirAsync(slug);
 
-            if (etkinlik == null)
+            if (etkinlikDto == null)
             {
                 return NotFound(new ProblemDetails
                 {
                     Status = 404,
                     Type = "https://datatracker.ietf.org/doc/html/rfc7231#section-6.5.4",
-                    Title = "Kayıt Bulunamadı",
-                    Detail = $"Sistemde '{id}' numaralı bir etkinlik bulunmamaktadır."
+                    Title = "Etkinlik Bulunamadı",
+                    Detail = $"Sistemde '{slug}' adresine (slug) sahip bir etkinlik bulunmamaktadır."
                 });
             }
 
-            return Ok(etkinlik);
+            return Ok(etkinlikDto);
         }
 
         [HttpPost]
@@ -63,7 +63,8 @@ namespace EgitimPortali.API.Controllers
             };
 
             await _eventService.EtkinlikEkleAsync(gercekEtkinlik);
-            return CreatedAtAction(nameof(GetEtkinlikById), new { id = gercekEtkinlik.Id }, gercekEtkinlik);
+
+            return CreatedAtAction(nameof(GetEtkinlikBySlug), new { slug = gercekEtkinlik.Slug }, gercekEtkinlik);
         }
 
         [HttpPut("{id}")]

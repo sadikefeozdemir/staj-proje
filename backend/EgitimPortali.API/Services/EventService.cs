@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using EgitimPortali.Core;
 using EgitimPortali.Core.Models;
-using EgitimPortali.API.DTOs; 
+using EgitimPortali.API.DTOs;
 
 namespace EgitimPortali.API.Services
 {
@@ -22,7 +22,6 @@ namespace EgitimPortali.API.Services
         public async Task<List<EventListDto>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, int page = 1, int pageSize = 20)
         {
             _logger.LogInformation("Etkinlikler listeleniyor... Arama: {Search}, Kategori ID: {CategoryId}, Sayfa: {Page}", search, categoryId, page);
-
             var etkinlikler = await _repository.TumEtkinlikleriGetirAsync(search, categoryId, page, pageSize);
 
             var dtoList = etkinlikler.Select(e => new EventListDto
@@ -49,6 +48,31 @@ namespace EgitimPortali.API.Services
                 _logger.LogInformation("{EventId} numaralı etkinlik başarıyla getirildi.", id);
 
             return etkinlik;
+        }
+
+        public async Task<EventDetailDto?> SlugIleGetirAsync(string slug)
+        {
+            _logger.LogInformation("'{Slug}' slug değerine sahip etkinlik veritabanında aranıyor...", slug);
+            var etkinlik = await _repository.SlugIleGetirAsync(slug);
+
+            if (etkinlik == null)
+            {
+                _logger.LogWarning("Uyarı: Sistemde '{Slug}' adında bir etkinlik bulunamadı!", slug);
+                return null;
+            }
+
+            _logger.LogInformation("'{Slug}' slug değerli etkinlik başarıyla DTO'ya dönüştürüldü.", slug);
+
+            return new EventDetailDto
+            {
+                Id = etkinlik.Id,
+                Title = etkinlik.Title,
+                Description = etkinlik.Description,
+                StartDate = etkinlik.StartDate,
+                EndDate = etkinlik.EndDate,
+                LocationType = etkinlik.LocationType,
+                Quota = etkinlik.Quota ?? 0 
+            };
         }
 
         public async Task EtkinlikEkleAsync(Event @event)

@@ -2,7 +2,7 @@
 using System.Threading.Tasks;
 using EgitimPortali.Core;
 using EgitimPortali.Core.Models;
-using EgitimPortali.API.DTOs; 
+using EgitimPortali.API.DTOs;
 
 namespace EgitimPortali.API.Services
 {
@@ -10,6 +10,9 @@ namespace EgitimPortali.API.Services
     {
         Task<List<EventListDto>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, int page = 1, int pageSize = 20);
         Task<Event?> IdIleGetirAsync(int id);
+
+        Task<EventDetailDto?> SlugIleGetirAsync(string slug);
+
         Task EtkinlikEkleAsync(Event @event);
     }
 }

@@ -45,12 +45,10 @@ namespace EgitimPortali.Core
             _etkinlikListesi.Add(etkinlik2);
         }
 
-        // HATA ÇÖZÜMÜ: IEventRepository'deki yeni parametreler buraya eklendi
         public async Task<List<Event>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, int page = 1, int pageSize = 20)
         {
             await Task.Delay(2000);
 
-            // Sadece arayüze uymak için yazdık, bellek içi filtreleme yapmaya gerek yok
             return _etkinlikListesi;
         }
 
@@ -72,6 +70,12 @@ namespace EgitimPortali.Core
         {
             await Task.Delay(500);
             _etkinlikListesi.Add(yeniEtkinlik);
+        }
+
+        public async Task<Event?> SlugIleGetirAsync(string slug)
+        {
+            await Task.Delay(1000);
+            return _etkinlikListesi.FirstOrDefault(e => e.Slug == slug);
         }
     }
 }

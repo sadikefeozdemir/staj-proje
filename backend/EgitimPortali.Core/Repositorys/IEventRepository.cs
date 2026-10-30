@@ -10,6 +10,8 @@ namespace EgitimPortali.Core
 
         Task<Event?> IdIleGetirAsync(int id);
 
+        Task<Event?> SlugIleGetirAsync(string slug);
+
         Task EtkinlikEkleAsync(Event yeniEtkinlik);
     }
 }
