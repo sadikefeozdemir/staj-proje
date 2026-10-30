@@ -41,8 +41,9 @@ namespace EgitimPortali.API.DTOs
     {
         public int Id { get; set; }
         public string Title { get; set; } = string.Empty;
+        public string Slug { get; set; } = string.Empty;
         public DateTime StartDate { get; set; }
-        public string LocationType { get; set; } = string.Empty;
+        public string CategoryName { get; set; } = string.Empty;
     }
 
     public class CategoryDto

@@ -1,8 +1,10 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using EgitimPortali.Core;
 using EgitimPortali.Core.Models;
+using EgitimPortali.API.DTOs; 
 
 namespace EgitimPortali.API.Services
 {
@@ -17,32 +19,35 @@ namespace EgitimPortali.API.Services
             _logger = logger;
         }
 
-        public async Task<List<Event>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, int page = 1, int pageSize = 20)
+        public async Task<List<EventListDto>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, int page = 1, int pageSize = 20)
         {
             _logger.LogInformation("Etkinlikler listeleniyor... Arama: {Search}, Kategori ID: {CategoryId}, Sayfa: {Page}", search, categoryId, page);
 
-         
+
             var etkinlikler = await _repository.TumEtkinlikleriGetirAsync(search, categoryId, page, pageSize);
 
-            _logger.LogInformation("{Count} adet etkinlik başarıyla getirildi.", etkinlikler.Count);
-            return etkinlikler;
-        }
+            var dtoList = etkinlikler.Select(e => new EventListDto
+            {
+                Id = e.Id,
+                Title = e.Title,
+                Slug = e.Slug,
+                StartDate = e.StartDate,
+                CategoryName = e.Category?.Name ?? "Kategorisiz"
+            }).ToList();
 
+            _logger.LogInformation("{Count} adet etkinlik başarıyla getirildi.", dtoList.Count);
+            return dtoList;
+        }
 
         public async Task<Event?> IdIleGetirAsync(int id)
         {
             _logger.LogInformation("{EventId} numaralı etkinlik veritabanında aranıyor...", id);
-
             var etkinlik = await _repository.IdIleGetirAsync(id);
 
             if (etkinlik == null)
-            {
                 _logger.LogWarning("Uyarı: Sistemde {EventId} numaralı bir etkinlik bulunamadı!", id);
-            }
             else
-            {
                 _logger.LogInformation("{EventId} numaralı etkinlik başarıyla getirildi.", id);
-            }
 
             return etkinlik;
         }
@@ -51,9 +56,7 @@ namespace EgitimPortali.API.Services
         {
 
             _logger.LogInformation("Yeni etkinlik ekleme işlemi başlatıldı. Etkinlik Başlığı: {EventTitle}", @event.Title);
-
             await _repository.EtkinlikEkleAsync(@event);
-
             _logger.LogInformation("Etkinlik veritabanına başarıyla eklendi. Atanan ID: {EventId}", @event.Id);
         }
     }

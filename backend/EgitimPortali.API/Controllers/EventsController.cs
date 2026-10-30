@@ -2,7 +2,7 @@
 using EgitimPortali.Core;
 using EgitimPortali.Core.Models;
 using EgitimPortali.API.Services;
-using EgitimPortali.API.DTOs;
+using EgitimPortali.API.DTOs; 
 using System.Threading.Tasks;
 using System.Collections.Generic;
 
@@ -20,13 +20,12 @@ namespace EgitimPortali.API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<List<Event>>> GetTumEtkinlikler(
+        public async Task<ActionResult<List<EventListDto>>> GetTumEtkinlikler(
             [FromQuery] string? search,
             [FromQuery] int? categoryId,
             [FromQuery] int page = 1,
             [FromQuery] int pageSize = 20)
         {
-            // URL'den gelen query parametreleri servise iletiliyor
             var etkinlikler = await _eventService.TumEtkinlikleriGetirAsync(search, categoryId, page, pageSize);
             return Ok(etkinlikler);
         }
@@ -64,7 +63,6 @@ namespace EgitimPortali.API.Controllers
             };
 
             await _eventService.EtkinlikEkleAsync(gercekEtkinlik);
-
             return CreatedAtAction(nameof(GetEtkinlikById), new { id = gercekEtkinlik.Id }, gercekEtkinlik);
         }
 
@@ -81,7 +79,6 @@ namespace EgitimPortali.API.Controllers
                     Detail = $"URL üzerinden gönderilen ID ({id}) ile gövdedeki etkinlik ID ({guncelVeri.Id}) eşleşmiyor."
                 });
             }
-
             return NoContent();
         }
     }
