@@ -73,20 +73,32 @@ namespace EgitimPortali.API.Services
             return (true, 201, null, sonucDto);
         }
 
-
         public async Task<bool> KategoriSilAsync(int id)
         {
-           
             var kategori = await _categoryRepository.IdIleGetirAsync(id);
 
             if (kategori == null)
             {
-                return false; 
+                return false;
             }
 
-           
             await _categoryRepository.DeleteAsync(id);
             return true;
+        }
+
+        public async Task<List<CategoryListDto>> KategoriFiltreListesiAsync()
+        {
+            var kategoriler = await _categoryRepository.GetAllAsync();
+
+            return kategoriler
+                .Where(c => !c.IsDeleted && c.IsActive) 
+                .Select(c => new CategoryListDto
+                {
+                    Id = c.Id,
+                    Name = c.Name
+                })
+                .OrderBy(c => c.Name)
+                .ToList();
         }
     }
 }

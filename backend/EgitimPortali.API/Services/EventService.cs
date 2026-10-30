@@ -21,7 +21,7 @@ namespace EgitimPortali.API.Services
         {
             _logger.LogInformation("Etkinlikler listeleniyor... Arama: {Search}, Kategori ID: {CategoryId}, Sayfa: {Page}", search, categoryId, page);
 
-            // Parametreleri repository'ye iletiyoruz
+         
             var etkinlikler = await _repository.TumEtkinlikleriGetirAsync(search, categoryId, page, pageSize);
 
             _logger.LogInformation("{Count} adet etkinlik başarıyla getirildi.", etkinlikler.Count);
@@ -49,10 +49,7 @@ namespace EgitimPortali.API.Services
 
         public async Task EtkinlikEkleAsync(Event @event)
         {
-<<<<<<< HEAD
-=======
-          
->>>>>>> 19ade4856ae062e7f544e2eae68f00b54a115f65
+
             _logger.LogInformation("Yeni etkinlik ekleme işlemi başlatıldı. Etkinlik Başlığı: {EventTitle}", @event.Title);
 
             await _repository.EtkinlikEkleAsync(@event);
