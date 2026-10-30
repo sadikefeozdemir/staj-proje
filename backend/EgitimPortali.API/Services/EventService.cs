@@ -22,6 +22,7 @@ namespace EgitimPortali.API.Services
         public async Task<List<EventListDto>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, int page = 1, int pageSize = 20)
         {
             _logger.LogInformation("Etkinlikler listeleniyor... Arama: {Search}, Kategori ID: {CategoryId}, Sayfa: {Page}", search, categoryId, page);
+
             var etkinlikler = await _repository.TumEtkinlikleriGetirAsync(search, categoryId, page, pageSize);
 
             var dtoList = etkinlikler.Select(e => new EventListDto
@@ -71,7 +72,7 @@ namespace EgitimPortali.API.Services
                 StartDate = etkinlik.StartDate,
                 EndDate = etkinlik.EndDate,
                 LocationType = etkinlik.LocationType,
-                Quota = etkinlik.Quota ?? 0 
+                Quota = etkinlik.Quota ?? 0
             };
         }
 

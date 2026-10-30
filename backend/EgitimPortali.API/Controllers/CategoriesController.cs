@@ -60,5 +60,13 @@ namespace EgitimPortali.API.Controllers
 
             return NoContent();
         }
+
+        [HttpGet("list")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<IActionResult> KategoriFiltreListesi()
+        {
+            var kategoriler = await _categoryService.KategoriFiltreListesiAsync();
+            return Ok(kategoriler);
+        }
     }
 }
