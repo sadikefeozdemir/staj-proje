@@ -1,10 +1,12 @@
-﻿using System.Threading.Tasks;
-using EgitimPortali.API.DTOs;
+﻿using EgitimPortali.API.DTOs;
 
 namespace EgitimPortali.API.Services
 {
     public interface IContactMessageService
     {
-        Task MesajGonderAsync(CreateContactMessageDto dto);
+      
+        ContactMessageDto? GetMessageById(int id);
+
+        ContactMessageDto CreateMessage(CreateContactMessageDto newDto);
     }
 }

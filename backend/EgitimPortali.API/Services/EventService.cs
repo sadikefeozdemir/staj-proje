@@ -28,6 +28,7 @@ namespace EgitimPortali.API.Services
             return etkinlikler;
         }
 
+
         public async Task<Event?> IdIleGetirAsync(int id)
         {
             _logger.LogInformation("{EventId} numaralı etkinlik veritabanında aranıyor...", id);
@@ -48,6 +49,10 @@ namespace EgitimPortali.API.Services
 
         public async Task EtkinlikEkleAsync(Event @event)
         {
+<<<<<<< HEAD
+=======
+          
+>>>>>>> 19ade4856ae062e7f544e2eae68f00b54a115f65
             _logger.LogInformation("Yeni etkinlik ekleme işlemi başlatıldı. Etkinlik Başlığı: {EventTitle}", @event.Title);
 
             await _repository.EtkinlikEkleAsync(@event);
