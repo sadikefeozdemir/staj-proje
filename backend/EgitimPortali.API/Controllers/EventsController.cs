@@ -20,9 +20,14 @@ namespace EgitimPortali.API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<List<Event>>> GetTumEtkinlikler()
+        public async Task<ActionResult<List<Event>>> GetTumEtkinlikler(
+            [FromQuery] string? search,
+            [FromQuery] int? categoryId,
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 20)
         {
-            var etkinlikler = await _eventService.TumEtkinlikleriGetirAsync();
+            // URL'den gelen query parametreleri servise iletiliyor
+            var etkinlikler = await _eventService.TumEtkinlikleriGetirAsync(search, categoryId, page, pageSize);
             return Ok(etkinlikler);
         }
 
@@ -31,7 +36,6 @@ namespace EgitimPortali.API.Controllers
         {
             var etkinlik = await _eventService.IdIleGetirAsync(id);
 
-            // 404 NOT FOUND STANDARDI (ProblemDetails Formatı)
             if (etkinlik == null)
             {
                 return NotFound(new ProblemDetails
@@ -67,7 +71,6 @@ namespace EgitimPortali.API.Controllers
         [HttpPut("{id}")]
         public async Task<ActionResult> EtkinlikGuncelle(int id, [FromBody] Event guncelVeri)
         {
-            // 400 BAD REQUEST STANDARDI (ProblemDetails Formatı)
             if (id != guncelVeri.Id)
             {
                 return BadRequest(new ProblemDetails

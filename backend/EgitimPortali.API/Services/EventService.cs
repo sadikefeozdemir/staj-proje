@@ -17,13 +17,14 @@ namespace EgitimPortali.API.Services
             _logger = logger;
         }
 
-        public async Task<List<Event>> TumEtkinlikleriGetirAsync()
+        public async Task<List<Event>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, int page = 1, int pageSize = 20)
         {
-            _logger.LogInformation("Tüm etkinlikler veritabanından çekiliyor...");
+            _logger.LogInformation("Etkinlikler listeleniyor... Arama: {Search}, Kategori ID: {CategoryId}, Sayfa: {Page}", search, categoryId, page);
 
-            var etkinlikler = await _repository.TumEtkinlikleriGetirAsync();
+            // Parametreleri repository'ye iletiyoruz
+            var etkinlikler = await _repository.TumEtkinlikleriGetirAsync(search, categoryId, page, pageSize);
 
-            _logger.LogInformation("{Count} adet etkinlik başarıyla listelendi.", etkinlikler.Count);
+            _logger.LogInformation("{Count} adet etkinlik başarıyla getirildi.", etkinlikler.Count);
             return etkinlikler;
         }
 
@@ -47,7 +48,6 @@ namespace EgitimPortali.API.Services
 
         public async Task EtkinlikEkleAsync(Event @event)
         {
-            // Dikkat: Kullanıcıların kişisel verileri veya hassas bilgiler loglanmaz. Sadece süreç takibi için başlık loglanıyor.
             _logger.LogInformation("Yeni etkinlik ekleme işlemi başlatıldı. Etkinlik Başlığı: {EventTitle}", @event.Title);
 
             await _repository.EtkinlikEkleAsync(@event);

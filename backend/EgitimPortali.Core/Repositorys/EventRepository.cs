@@ -45,9 +45,12 @@ namespace EgitimPortali.Core
             _etkinlikListesi.Add(etkinlik2);
         }
 
-        public async Task<List<Event>> TumEtkinlikleriGetirAsync()
+        // HATA ÇÖZÜMÜ: IEventRepository'deki yeni parametreler buraya eklendi
+        public async Task<List<Event>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, int page = 1, int pageSize = 20)
         {
             await Task.Delay(2000);
+
+            // Sadece arayüze uymak için yazdık, bellek içi filtreleme yapmaya gerek yok
             return _etkinlikListesi;
         }
 

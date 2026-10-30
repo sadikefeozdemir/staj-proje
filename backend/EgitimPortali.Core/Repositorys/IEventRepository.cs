@@ -6,8 +6,10 @@ namespace EgitimPortali.Core
 {
     public interface IEventRepository
     {
-        Task<List<Event>> TumEtkinlikleriGetirAsync();
+        Task<List<Event>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, int page = 1, int pageSize = 20);
+
         Task<Event?> IdIleGetirAsync(int id);
+
         Task EtkinlikEkleAsync(Event yeniEtkinlik);
     }
 }

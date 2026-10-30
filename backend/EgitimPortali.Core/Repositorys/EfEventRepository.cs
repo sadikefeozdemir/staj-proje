@@ -15,14 +15,32 @@ namespace EgitimPortali.Core.Repositories
             _context = context;
         }
 
-        public async Task<List<Event>> TumEtkinlikleriGetirAsync()
+        public async Task<List<Event>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, int page = 1, int pageSize = 20)
         {
-            return await _context.Events
-                                 .AsNoTracking()
-                                 .Include(e => e.Category)
-                                 .Where(e => !e.IsDeleted)
-                                 .OrderBy(e => e.StartDate)
-                                 .ToListAsync();
+            // 1. Temel sorguyu oluştur (Henüz veritabanına gitmez)
+            var query = _context.Events
+                                .AsNoTracking()
+                                .Include(e => e.Category)
+                                .Where(e => !e.IsDeleted)
+                                .AsQueryable();
+
+            // 2. Arama filtresi varsa ekle
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                query = query.Where(e => e.Title.Contains(search) || e.Description.Contains(search));
+            }
+
+            // 3. Kategori filtresi varsa ekle
+            if (categoryId.HasValue)
+            {
+                query = query.Where(e => e.CategoryId == categoryId.Value);
+            }
+
+            // 4. Sıralama ve Sayfalama (Pagination) işlemini uygulayıp veritabanına sorguyu gönder
+            return await query.OrderBy(e => e.StartDate)
+                              .Skip((page - 1) * pageSize)
+                              .Take(pageSize)
+                              .ToListAsync();
         }
 
         public async Task<Event?> IdIleGetirAsync(int id)
