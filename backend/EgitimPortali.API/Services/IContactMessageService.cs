@@ -1,12 +1,11 @@
 ﻿using EgitimPortali.API.DTOs;
+using System.Threading.Tasks;
 
 namespace EgitimPortali.API.Services
 {
     public interface IContactMessageService
     {
-      
-        ContactMessageDto? GetMessageById(int id);
-
-        ContactMessageDto CreateMessage(CreateContactMessageDto newDto);
+        Task<ContactMessageDto?> GetByIdAsync(int id);
+        Task<ContactMessageDto> CreateMessageAsync(CreateContactMessageDto newDto);
     }
 }

@@ -1,19 +1,21 @@
 ﻿using System;
+using System.Threading.Tasks;
 using EgitimPortali.API.DTOs;
 
 namespace EgitimPortali.API.Services
 {
     public class ContactMessageService : IContactMessageService
     {
-        public ContactMessageDto? GetMessageById(int id)
+        public async Task<ContactMessageDto?> GetByIdAsync(int id)
         {
-           
+            await Task.CompletedTask;
             return null;
         }
 
-        public ContactMessageDto CreateMessage(CreateContactMessageDto newDto)
+        public async Task<ContactMessageDto> CreateMessageAsync(CreateContactMessageDto newDto)
         {
-           
+            await Task.CompletedTask;
+
             return new ContactMessageDto
             {
                 Id = 1,
