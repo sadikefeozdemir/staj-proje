@@ -34,7 +34,7 @@ namespace EgitimPortali.Core.Repositories
             }
 
             return await query.OrderBy(e => e.StartDate)
-                              .Skip((page - 1) * pageSize)
+                              .Skip((page - 1) * pageSize) 
                               .Take(pageSize)
                               .ToListAsync();
         }
@@ -44,7 +44,7 @@ namespace EgitimPortali.Core.Repositories
             return await _context.Events
                                  .AsNoTracking()
                                  .Include(e => e.Category)
-                                 .FirstOrDefaultAsync(e => e.Id == id && !e.IsDeleted);
+                                 .FirstOrDefaultAsync(e => id == e.Id && !e.IsDeleted);
         }
 
         public async Task<Event?> SlugIleGetirAsync(string slug)

@@ -35,6 +35,7 @@ namespace EgitimPortali.API.DTOs
         public DateTime? EndDate { get; set; }
         public string LocationType { get; set; } = string.Empty;
         public int Quota { get; set; }
+        public string? OrganizerUnitName { get; set; }
     }
 
     public class EventListDto
@@ -44,6 +45,7 @@ namespace EgitimPortali.API.DTOs
         public string Slug { get; set; } = string.Empty;
         public DateTime StartDate { get; set; }
         public string CategoryName { get; set; } = string.Empty;
+        public string? OrganizerUnitName { get; set; }
     }
 
     public class CategoryDto

@@ -29,6 +29,7 @@ namespace EgitimPortali.Core.Models
             get => _startDate;
             set
             {
+                
                 if (value < DateTime.UtcNow)
                 {
                     throw new ArgumentException("Hata: Etkinlik tarihi geçmiş bir zaman olmamalıdır.");
@@ -39,6 +40,7 @@ namespace EgitimPortali.Core.Models
 
         public DateTime EndDate { get; set; }
         public string LocationType { get; set; } = string.Empty;
+
         public int CategoryId { get; set; }
         public int OrganizerUnitId { get; set; }
 
@@ -59,9 +61,14 @@ namespace EgitimPortali.Core.Models
             }
         }
 
-        // Soft Delete ve İlişki Alanları
+       
         public bool IsDeleted { get; set; } = false;
         public DateTime? DeletedAt { get; set; }
+
+       
         public Category? Category { get; set; }
+
+        
+        public OrganizerUnit? OrganizerUnit { get; set; }
     }
 }

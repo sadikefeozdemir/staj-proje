@@ -72,7 +72,10 @@ namespace EgitimPortali.API.Services
                 StartDate = etkinlik.StartDate,
                 EndDate = etkinlik.EndDate,
                 LocationType = etkinlik.LocationType,
-                Quota = etkinlik.Quota ?? 0
+                Quota = etkinlik.Quota ?? 0,
+
+                
+                OrganizerUnitName = etkinlik.OrganizerUnit?.Name
             };
         }
 
