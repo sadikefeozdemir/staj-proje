@@ -19,10 +19,15 @@ namespace EgitimPortali.API.Services
             return new ContactMessageDto
             {
                 Id = 1,
-                SenderName = newDto.SenderName,
-                SenderEmail = newDto.SenderEmail,
-                Subject = newDto.Subject,
-                Message = newDto.Message,
+              
+                SenderName = newDto.SenderName.Trim(),
+
+              
+                SenderEmail = newDto.SenderEmail.Trim().ToLower(),
+
+                Subject = newDto.Subject.Trim(),
+                Message = newDto.Message.Trim(),
+
                 CreatedAt = DateTime.UtcNow,
                 IsRead = false
             };
