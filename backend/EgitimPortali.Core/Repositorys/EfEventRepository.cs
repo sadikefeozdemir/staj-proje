@@ -16,12 +16,12 @@ namespace EgitimPortali.Core.Repositories
             _context = context;
         }
 
-        public async Task<List<Event>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, DateTime? fromDate = null, DateTime? toDate = null, int page = 1, int pageSize = 20)
+        public async Task<List<Event>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, DateTime? fromDate = null, DateTime? toDate = null, string? sortBy = "date", string? sortOrder = "asc", int page = 1, int pageSize = 20)
         {
             var query = _context.Events
                                 .AsNoTracking()
                                 .Include(e => e.Category)
-                                .Where(e => !e.IsDeleted) 
+                                .Where(e => !e.IsDeleted)
                                 .AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(search))
@@ -44,8 +44,20 @@ namespace EgitimPortali.Core.Repositories
                 query = query.Where(e => e.StartDate <= toDate.Value);
             }
 
-            return await query.OrderBy(e => e.StartDate)
-                              .Skip((page - 1) * pageSize)
+            bool isDesc = string.Equals(sortOrder, "desc", StringComparison.OrdinalIgnoreCase);
+
+            switch (sortBy?.ToLower())
+            {
+                case "title":
+                    query = isDesc ? query.OrderByDescending(e => e.Title) : query.OrderBy(e => e.Title);
+                    break;
+                case "date":
+                default:
+                    query = isDesc ? query.OrderByDescending(e => e.StartDate) : query.OrderBy(e => e.StartDate);
+                    break;
+            }
+
+            return await query.Skip((page - 1) * pageSize)
                               .Take(pageSize)
                               .ToListAsync();
         }

@@ -46,7 +46,7 @@ namespace EgitimPortali.Core
             _etkinlikListesi.Add(etkinlik2);
         }
 
-        public async Task<List<Event>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, DateTime? fromDate = null, DateTime? toDate = null, int page = 1, int pageSize = 20)
+        public async Task<List<Event>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, DateTime? fromDate = null, DateTime? toDate = null, string? sortBy = "date", string? sortOrder = "asc", int page = 1, int pageSize = 20)
         {
             await Task.Delay(1000);
 

@@ -21,11 +21,11 @@ namespace EgitimPortali.API.Services
             _logger = logger;
         }
 
-        public async Task<List<EventListDto>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, DateTime? fromDate = null, DateTime? toDate = null, int page = 1, int pageSize = 20)
+        public async Task<List<EventListDto>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, DateTime? fromDate = null, DateTime? toDate = null, string? sortBy = "date", string? sortOrder = "asc", int page = 1, int pageSize = 20)
         {
             _logger.LogInformation("Etkinlikler listeleniyor... Arama: {Search}, Kategori ID: {CategoryId}, Sayfa: {Page}", search, categoryId, page);
 
-            var etkinlikler = await _repository.TumEtkinlikleriGetirAsync(search, categoryId, fromDate, toDate, page, pageSize);
+            var etkinlikler = await _repository.TumEtkinlikleriGetirAsync(search, categoryId, fromDate, toDate, sortBy, sortOrder, page, pageSize);
 
             var dtoList = etkinlikler.Select(e => new EventListDto
             {

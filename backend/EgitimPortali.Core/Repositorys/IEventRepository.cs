@@ -7,7 +7,7 @@ namespace EgitimPortali.Core.Repositories
 {
     public interface IEventRepository
     {
-        Task<List<Event>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, DateTime? fromDate = null, DateTime? toDate = null, int page = 1, int pageSize = 20);
+        Task<List<Event>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, DateTime? fromDate = null, DateTime? toDate = null, string? sortBy = "date", string? sortOrder = "asc", int page = 1, int pageSize = 20);
         Task<Event?> IdIleGetirAsync(int id);
         Task<Event?> SlugIleGetirAsync(string slug);
         Task EtkinlikEkleAsync(Event @event);
