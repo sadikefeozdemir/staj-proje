@@ -22,7 +22,7 @@ namespace EgitimPortali.API.Controllers
 
 
         [HttpGet]
-        public async Task<ActionResult<List<EventListDto>>> GetTumEtkinlikler(
+        public async Task<ActionResult<PagedResponse<EventListDto>>> GetTumEtkinlikler(
         [FromQuery] string? search,
         [FromQuery] int? categoryId,
         [FromQuery] DateTime? fromDate = null, 

@@ -16,7 +16,7 @@ namespace EgitimPortali.Core.Repositories
             _context = context;
         }
 
-        public async Task<List<Event>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, DateTime? fromDate = null, DateTime? toDate = null, string? sortBy = "date", string? sortOrder = "asc", int page = 1, int pageSize = 20)
+        public async Task<(List<Event> Etkinlikler, int ToplamKayit)> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, DateTime? fromDate = null, DateTime? toDate = null, string? sortBy = "date", string? sortOrder = "asc", int page = 1, int pageSize = 20)
         {
             var query = _context.Events
                                 .AsNoTracking()
@@ -57,9 +57,13 @@ namespace EgitimPortali.Core.Repositories
                     break;
             }
 
-            return await query.Skip((page - 1) * pageSize)
-                              .Take(pageSize)
-                              .ToListAsync();
+            int toplamKayit = await query.CountAsync();
+
+            var sayfalanmisVeri = await query.Skip((page - 1) * pageSize)
+                                             .Take(pageSize)
+                                             .ToListAsync();
+
+            return (sayfalanmisVeri, toplamKayit);
         }
 
         public async Task<Event?> IdIleGetirAsync(int id)
