@@ -4,6 +4,7 @@ using EgitimPortali.Core.Models;
 using EgitimPortali.Core.Repositories;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
+using EgitimPortali.API.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,6 +35,7 @@ builder.Services.AddScoped<IContactMessageService, ContactMessageService>();
 try
 {
     var app = builder.Build();
+    app.UseMiddleware<ExceptionMiddleware>();
 
     if (app.Environment.IsDevelopment())
     {

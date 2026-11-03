@@ -20,6 +20,7 @@ namespace EgitimPortali.API.Controllers
             _eventService = eventService;
         }
 
+       
 
         [HttpGet]
         public async Task<ActionResult<PagedResponse<EventListDto>>> GetTumEtkinlikler(
@@ -33,7 +34,6 @@ namespace EgitimPortali.API.Controllers
         [FromQuery] int pageSize = 20)
         {
 
-          
             var etkinlikler = await _eventService.TumEtkinlikleriGetirAsync(search, categoryId, fromDate, toDate, sortBy, sortOrder, page, pageSize); return Ok(etkinlikler);
         }
 
