@@ -19,16 +19,18 @@ namespace EgitimPortali.API.Controllers
             _eventService = eventService;
         }
 
-        
+
         [HttpGet]
         public async Task<ActionResult<List<EventListDto>>> GetTumEtkinlikler(
-            [FromQuery] string? search,
-            [FromQuery] int? categoryId,
-            [FromQuery] int page = 1,
-            [FromQuery] int pageSize = 20)
+        [FromQuery] string? search,
+        [FromQuery] int? categoryId,
+        [FromQuery] DateTime? fromDate = null, 
+        [FromQuery] DateTime? toDate = null,   
+        [FromQuery] int page = 1,              
+        [FromQuery] int pageSize = 20)
         {
-          
-            var etkinlikler = await _eventService.TumEtkinlikleriGetirAsync(search, categoryId, page, pageSize);
+           
+            var etkinlikler = await _eventService.TumEtkinlikleriGetirAsync(search, categoryId, fromDate, toDate, page, pageSize);
             return Ok(etkinlikler);
         }
 

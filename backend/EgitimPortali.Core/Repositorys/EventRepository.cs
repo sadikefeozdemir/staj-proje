@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using EgitimPortali.Core.Models;
+using EgitimPortali.Core.Repositories;
 
 namespace EgitimPortali.Core
 {
@@ -45,7 +46,7 @@ namespace EgitimPortali.Core
             _etkinlikListesi.Add(etkinlik2);
         }
 
-        public async Task<List<Event>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, int page = 1, int pageSize = 20)
+        public async Task<List<Event>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, DateTime? fromDate = null, DateTime? toDate = null, int page = 1, int pageSize = 20)
         {
             await Task.Delay(1000);
 
@@ -59,6 +60,21 @@ namespace EgitimPortali.Core
                     (e.Title != null && e.Title.ToLower().Contains(lowerSearch)) ||
                     (e.Description != null && e.Description.ToLower().Contains(lowerSearch))
                 );
+            }
+
+            if (categoryId.HasValue)
+            {
+                query = query.Where(e => e.CategoryId == categoryId.Value);
+            }
+
+            if (fromDate.HasValue)
+            {
+                query = query.Where(e => e.StartDate >= fromDate.Value);
+            }
+
+            if (toDate.HasValue)
+            {
+                query = query.Where(e => e.StartDate <= toDate.Value);
             }
 
             return query.ToList();
