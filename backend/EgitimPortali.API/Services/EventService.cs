@@ -23,8 +23,8 @@ namespace EgitimPortali.API.Services
         {
             _logger.LogInformation("Etkinlikler listeleniyor... Arama: {Search}, Kategori ID: {CategoryId}, Sayfa: {Page}", search, categoryId, page);
 
+            
             var etkinlikler = await _repository.TumEtkinlikleriGetirAsync(search, categoryId, page, pageSize);
-
             var dtoList = etkinlikler.Select(e => new EventListDto
             {
                 Id = e.Id,
@@ -73,8 +73,6 @@ namespace EgitimPortali.API.Services
                 EndDate = etkinlik.EndDate,
                 LocationType = etkinlik.LocationType,
                 Quota = etkinlik.Quota ?? 0,
-
-                
                 OrganizerUnitName = etkinlik.OrganizerUnit?.Name
             };
         }

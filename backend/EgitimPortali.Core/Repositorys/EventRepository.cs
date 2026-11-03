@@ -47,14 +47,26 @@ namespace EgitimPortali.Core
 
         public async Task<List<Event>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, int page = 1, int pageSize = 20)
         {
-            await Task.Delay(2000);
+            await Task.Delay(1000);
 
-            return _etkinlikListesi;
+            var query = _etkinlikListesi.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                var lowerSearch = search.ToLower();
+
+                query = query.Where(e =>
+                    (e.Title != null && e.Title.ToLower().Contains(lowerSearch)) ||
+                    (e.Description != null && e.Description.ToLower().Contains(lowerSearch))
+                );
+            }
+
+            return query.ToList();
         }
 
         public async Task<Event?> IdIleGetirAsync(int id)
         {
-            await Task.Delay(1000);
+            await Task.Delay(500);
 
             var etkinlik = _etkinlikListesi.FirstOrDefault(e => e.Id == id);
 
@@ -69,12 +81,13 @@ namespace EgitimPortali.Core
         public async Task EtkinlikEkleAsync(Event yeniEtkinlik)
         {
             await Task.Delay(500);
+            yeniEtkinlik.Id = _etkinlikListesi.Max(e => e.Id) + 1;
             _etkinlikListesi.Add(yeniEtkinlik);
         }
 
         public async Task<Event?> SlugIleGetirAsync(string slug)
         {
-            await Task.Delay(1000);
+            await Task.Delay(500);
             return _etkinlikListesi.FirstOrDefault(e => e.Slug == slug);
         }
     }
