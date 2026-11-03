@@ -1,10 +1,12 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.Extensions.Logging;
+﻿using EgitimPortali.API.DTOs;
 using EgitimPortali.Core;
 using EgitimPortali.Core.Models;
-using EgitimPortali.API.DTOs;
+using EgitimPortali.Core.Repositories;
+using Microsoft.Extensions.Logging;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace EgitimPortali.API.Services
 {
@@ -19,12 +21,12 @@ namespace EgitimPortali.API.Services
             _logger = logger;
         }
 
-        public async Task<List<EventListDto>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, int page = 1, int pageSize = 20)
+        public async Task<PagedResponse<EventListDto>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, DateTime? fromDate = null, DateTime? toDate = null, string? sortBy = "date", string? sortOrder = "asc", int page = 1, int pageSize = 20)
         {
             _logger.LogInformation("Etkinlikler listeleniyor... Arama: {Search}, Kategori ID: {CategoryId}, Sayfa: {Page}", search, categoryId, page);
 
-            
-            var etkinlikler = await _repository.TumEtkinlikleriGetirAsync(search, categoryId, page, pageSize);
+            var (etkinlikler, toplamKayit) = await _repository.TumEtkinlikleriGetirAsync(search, categoryId, fromDate, toDate, sortBy, sortOrder, page, pageSize);
+
             var dtoList = etkinlikler.Select(e => new EventListDto
             {
                 Id = e.Id,
@@ -35,7 +37,8 @@ namespace EgitimPortali.API.Services
             }).ToList();
 
             _logger.LogInformation("{Count} adet etkinlik başarıyla getirildi.", dtoList.Count);
-            return dtoList;
+
+            return new PagedResponse<EventListDto>(dtoList, page, pageSize, toplamKayit);
         }
 
         public async Task<Event?> IdIleGetirAsync(int id)

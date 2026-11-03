@@ -8,8 +8,8 @@ namespace EgitimPortali.API.Services
 {
     public interface IEventService
     {
-        Task<List<EventListDto>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, int page = 1, int pageSize = 20);
-        Task<Event?> IdIleGetirAsync(int id);
+
+        Task<PagedResponse<EventListDto>> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, DateTime? fromDate = null, DateTime? toDate = null, string? sortBy = "date", string? sortOrder = "asc", int page = 1, int pageSize = 20);
 
         Task<EventDetailDto?> SlugIleGetirAsync(string slug);
 

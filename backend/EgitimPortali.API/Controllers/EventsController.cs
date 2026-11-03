@@ -1,10 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using EgitimPortali.API.DTOs;
+using EgitimPortali.API.Services;
 using EgitimPortali.Core;
 using EgitimPortali.Core.Models;
-using EgitimPortali.API.Services;
-using EgitimPortali.API.DTOs;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Threading.Tasks;
 
 namespace EgitimPortali.API.Controllers
 {
@@ -19,17 +20,21 @@ namespace EgitimPortali.API.Controllers
             _eventService = eventService;
         }
 
-        
+
         [HttpGet]
-        public async Task<ActionResult<List<EventListDto>>> GetTumEtkinlikler(
-            [FromQuery] string? search,
-            [FromQuery] int? categoryId,
-            [FromQuery] int page = 1,
-            [FromQuery] int pageSize = 20)
+        public async Task<ActionResult<PagedResponse<EventListDto>>> GetTumEtkinlikler(
+        [FromQuery] string? search,
+        [FromQuery] int? categoryId,
+        [FromQuery] DateTime? fromDate = null, 
+        [FromQuery] DateTime? toDate = null,   
+        [FromQuery] string? sortBy = "date",
+        [FromQuery] string? sortOrder = "asc",
+        [FromQuery] int page = 1,              
+        [FromQuery] int pageSize = 20)
         {
+
           
-            var etkinlikler = await _eventService.TumEtkinlikleriGetirAsync(search, categoryId, page, pageSize);
-            return Ok(etkinlikler);
+            var etkinlikler = await _eventService.TumEtkinlikleriGetirAsync(search, categoryId, fromDate, toDate, sortBy, sortOrder, page, pageSize); return Ok(etkinlikler);
         }
 
         [HttpGet("{slug}")]
