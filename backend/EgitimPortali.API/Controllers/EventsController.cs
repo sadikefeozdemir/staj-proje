@@ -19,6 +19,7 @@ namespace EgitimPortali.API.Controllers
             _eventService = eventService;
         }
 
+        
         [HttpGet]
         public async Task<ActionResult<List<EventListDto>>> GetTumEtkinlikler(
             [FromQuery] string? search,
@@ -26,6 +27,7 @@ namespace EgitimPortali.API.Controllers
             [FromQuery] int page = 1,
             [FromQuery] int pageSize = 20)
         {
+          
             var etkinlikler = await _eventService.TumEtkinlikleriGetirAsync(search, categoryId, page, pageSize);
             return Ok(etkinlikler);
         }
@@ -75,7 +77,7 @@ namespace EgitimPortali.API.Controllers
                 return BadRequest(new ProblemDetails
                 {
                     Status = 400,
-                    Type = "https://datatracker.ietf.org/doc/html/rfc7231#section-6.5.1",
+                    Type = "https://datatracker.ietf.org/doc/html/prettier/rfc7231#section-6.5.1",
                     Title = "Geçersiz İstek (ID Uyuşmazlığı)",
                     Detail = $"URL üzerinden gönderilen ID ({id}) ile gövdedeki etkinlik ID ({guncelVeri.Id}) eşleşmiyor."
                 });
