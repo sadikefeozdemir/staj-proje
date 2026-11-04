@@ -99,7 +99,6 @@ namespace EgitimPortali.Tests
             Assert.True(sonuc.TotalRecords > 0);
             Assert.All(sonuc.Data, e => Assert.Equal(1, e.Id));
         }
-        // 4. TEST: Tarih Filtresi ve Deterministic Test
         [Fact]
         public async Task EtkinlikArama_TarihFiltresi_SadeceIlgiliTarihtekileriGetirmeli()
         {
