@@ -4,7 +4,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using EgitimPortali.Core.Models;
 using EgitimPortali.Core.Repositories;
-
 namespace EgitimPortali.Core
 {
     public class EventRepository : IEventRepository
@@ -41,7 +40,7 @@ namespace EgitimPortali.Core
                 PhysicalAddress = "Teknokent Konferans Salonu, Ankara",
                 CategoryId = 2,
                 OrganizerUnitId = 2,
-                Quota = 0
+                Quota = null 
             };
             _etkinlikListesi.Add(etkinlik2);
         }
@@ -77,15 +76,12 @@ namespace EgitimPortali.Core
                 query = query.Where(e => e.StartDate <= toDate.Value);
             }
 
-            // GÜNCELLEME: Önce toplam kayıt sayısını buluyoruz
             int toplamKayit = query.Count();
 
-            // GÜNCELLEME: Sonra sayfalama (Skip ve Take) uyguluyoruz
             var sayfalanmisVeri = query.Skip((page - 1) * pageSize)
                                        .Take(pageSize)
                                        .ToList();
 
-            // GÜNCELLEME: İkisini birden paket (Tuple) olarak dönüyoruz
             return (sayfalanmisVeri, toplamKayit);
         }
 
