@@ -1,10 +1,11 @@
+using EgitimPortali.API.DTOs;
+using EgitimPortali.API.Middlewares;
 using EgitimPortali.API.Services;
 using EgitimPortali.Core;
 using EgitimPortali.Core.Models;
 using EgitimPortali.Core.Repositories;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
-using EgitimPortali.API.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,20 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend",
+        policy =>
+        {
+            policy.WithOrigins(
+                      "http://127.0.0.1:5500",
+                      "http://localhost:5500",
+                      "http://10.100.42.74:5500",
+                      "https://10.100.42.74:7217")
+                  .AllowAnyMethod()
+                  .AllowAnyHeader();
+        });
+});
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
@@ -25,7 +40,9 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<IEventRepository, EfEventRepository>();
-builder.Services.AddScoped<EgitimPortali.Core.Repositories.ICategoryRepository, EgitimPortali.Core.Repositories.CategoryRepository>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+//builder.Services.AddScoped<IAnnouncementRepository, AnnouncementRepository>();
+//builder.Services.AddScoped<IContactMessageRepository, ContactMessageRepository>();
 
 builder.Services.AddScoped<IEventService, EventService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
@@ -35,6 +52,8 @@ builder.Services.AddScoped<IContactMessageService, ContactMessageService>();
 try
 {
     var app = builder.Build();
+
+    app.UseCors("AllowFrontend");
     app.UseMiddleware<ExceptionMiddleware>();
 
     if (app.Environment.IsDevelopment())
