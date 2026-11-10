@@ -117,6 +117,7 @@ namespace EgitimPortali.API.DTOs
         [MaxLength(2000, ErrorMessage = "Mesaj alanı en fazla 2000 karakter olabilir.")]
         public string Message { get; set; } = string.Empty;
     }
+
     public class CategoryListDto
     {
         public int Id { get; set; }
