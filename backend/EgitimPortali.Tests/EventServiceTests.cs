@@ -62,7 +62,7 @@ namespace EgitimPortali.Tests
 
             if (sonuc.Data.Count == 0)
             {
-                _output.WriteLine("Sonuç: Sistem çökmedi ve beklendiği gibi boş liste döndü! ✅");
+                _output.WriteLine("Sonuç: Sistem çökmedi ve beklendiği gibi boş liste döndü! ");
             }
 
             Assert.NotNull(sonuc);

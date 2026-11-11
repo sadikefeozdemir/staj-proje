@@ -21,7 +21,9 @@ namespace EgitimPortali.API.Services
         public async Task<List<CategoryDto>> KategorileriListeleAsync(string? filtreKategori, bool? aktifMi)
         {
             var kategoriListesi = await _categoryRepository.GetAllAsync();
-            IEnumerable<Category> filtrelenmis = kategoriListesi.Where(c => !c.IsDeleted && c.IsActive == true);
+
+            
+            IEnumerable<Category> filtrelenmis = kategoriListesi.Where(c => !c.IsDeleted);
 
             if (!string.IsNullOrWhiteSpace(filtreKategori))
             {
@@ -91,7 +93,7 @@ namespace EgitimPortali.API.Services
             var kategoriler = await _categoryRepository.GetAllAsync();
 
             return kategoriler
-                .Where(c => !c.IsDeleted && c.IsActive) 
+                .Where(c => !c.IsDeleted && c.IsActive)
                 .Select(c => new CategoryListDto
                 {
                     Id = c.Id,
