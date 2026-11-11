@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <title>Etkinlikler - EĞİTİM VE ETKİNLİK PORTALI</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="js/events.js"></script>
+   
+    <style>
+        .event-image {
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .event-image > * {
+            display: none !important;
+        }
+
+        .event-image--software { background-image: url("images/software-seminar.svg"); }
+        .event-image--javascript { background-image: url("images/javascript-web.svg"); }
+        .event-image--mobile { background-image: url("images/mobile-app.svg"); }
+        .event-image--git { background-image: url("images/git-github.svg"); }
+        .event-image--tailwind { background-image: url("images/tailwind-workshop.svg"); }
+        .event-image--ai { background-image: url("images/ai-conference.svg"); }
+        .event-image--cybersecurity { background-image: url("images/cybersecurity.svg"); }
+        .event-image--engineering { background-image: url("images/engineering-career.svg"); }
+        #type-filters [aria-pressed="true"] {
+            background: linear-gradient(to right, #2563EB, #1D4ED8);
+            color: #fff;
+        }
+
+        #type-filters .category-filter {
+            background: linear-gradient(to right, #fff, #e2e8f0);
+            color: #0F172A;
+        }
+
+        #type-filters .category-filter:hover {
+            background: linear-gradient(to right, #f8fafc, #cbd5e1);
+        }
+
+        #event-cards .event-card > button {
+            background: linear-gradient(to right, #1E293B, #1E3A8A);
+            color: #fff;
+            box-shadow: 0 4px 10px rgb(30 41 59 / 20%);
+        }
+
+        #event-cards .event-card > button:hover {
+            background: linear-gradient(to right, #27364B, #1E40AF);
+        }
+
+        #event-cards .event-card {
+            background-color: #dbeafe;
+            background-image: linear-gradient(to bottom right, #e2e8f0, #dbeafe, #748BB8);
+        }
+
+        #event-cards .event-card .text-slate-500 {
+            color: #334155;
+        }
+
+        #event-cards .event-card .text-slate-400 {
+            color: #475569;
+        }
+
+        #event-cards h3 {
+            background-image: none;
+            background-clip: border-box;
+            color: #1E3A8A;
+        }
+
+        main > section h2 {
+            background-image: linear-gradient(to right, #0F172A, #1E3A8A);
+            background-clip: text;
+            color: transparent;
+        }
+
+        .event-card[hidden] {
+            display: none;
+        }
+
+        .event-card {
+            transition: transform 200ms ease, box-shadow 200ms ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-4px);
+        }
+
+        #auth-dialog {
+            margin: auto;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .event-card {
+                transition: none;
+            }
+        }
+
+        #event-results[data-empty="true"] {
+            padding: 0.75rem 1rem;
+            border: 1px solid #fdba74;
+            border-radius: 0.75rem;
+            background-image: linear-gradient(to right, #fff7ed, #ffedd5);
+            color: #c2410c;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-[#F8FAFC] via-slate-100 to-slate-200 font-sans text-slate-800">
+
+    <main class="mx-auto max-w-7xl px-6 py-10">
+        <a href="index.html" class="mb-6 inline-flex rounded-full bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-slate-900/20 transition hover:from-[#27364B] hover:to-[#1E40AF]">
+            Ana Sayfaya Dön
+        </a>
+        <section class="mb-8 text-center">
+            <h2 class="mb-3 bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] bg-clip-text text-3xl font-bold text-transparent">Tüm Etkinlikler</h2>
+            <p class="mx-auto max-w-2xl text-gray-500">Gençlerin ve öğrencilerin eğitimler, seminerler ve sosyal etkinliklerden anında haberdar olmasını sağlayan duyuru platformu.</p>
+        </section>
+
+        <div class="mb-6">
+            <section class="flex flex-col rounded-2xl border border-slate-300 bg-gradient-to-br from-slate-200 via-blue-100 to-[#748BB8] p-4 shadow-sm" aria-label="Etkinlik arama">
+    <label for="event-search" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700">Etkinliklerde ara</label>
+    <input id="event-search" type="search" placeholder="Etkinlik adı yazın"
+      class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-500/20">
+    <div id="type-filters" class="mt-4 flex flex-wrap items-center gap-2" aria-label="Etkinlik türleri">
+      <span class="mr-1 text-xs font-semibold uppercase tracking-wider text-slate-700">Etkinlik türü:</span>
+      <button type="button" class="category-filter rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition" data-type="all" aria-pressed="true">Tümü</button>
+      <button type="button" class="category-filter rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition" data-type="education" aria-pressed="false">Eğitim</button>
+      <button type="button" class="category-filter rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition" data-type="seminar" aria-pressed="false">Seminer</button>
+      <button type="button" class="category-filter rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition" data-type="conference" aria-pressed="false">Konferans</button>
+    </div>
+    <p id="event-results" class="mt-3 text-xs text-slate-700" data-empty="false" role="status" aria-live="polite"></p>
+  </section>
+        </div>
+
+        <section class="mb-6 rounded-2xl border border-slate-300 bg-gradient-to-br from-slate-200 via-blue-100 to-[#748BB8] p-4 shadow-sm" aria-labelledby="backend-events-title">
+          <h2 id="backend-events-title" class="text-lg font-bold text-slate-900">Backend Etkinlikleri</h2>
+          <p id="backend-events-status" class="mt-2 text-sm text-slate-700" role="status" aria-live="polite">Backend'den etkinlikler yükleniyor...</p>
+          <ul id="backend-event-list" class="mt-3 list-disc pl-5 text-sm text-slate-800"></ul>
+        </section>
+
+        <div id="event-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-6">
+
+    <!-- Kart 1: Yazılıma Giriş Semineri -->
+    <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="technology">
+      <div>
+        <!-- Görsel Alanı -->
+        <div class="event-image event-image--software bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="Yazılıma giriş semineri görseli">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span class="text-xs font-semibold">Etkinlik Görseli</span>
+        </div>
+
+        <!-- İçerik -->
+        <span class="text-[11px] font-bold text-gray-700 tracking-wider uppercase">BİLİŞİM & TEKNOLOJİ</span>
+        <h3 class="text-xl font-bold text-slate-800 mt-1 mb-3">Yazılıma Giriş </h3>
+
+        <div class="space-y-1.5 text-xs text-slate-500 font-medium mb-6">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Amfi 1</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span>Kontenjan: <strong class="text-slate-900">120 Kişi</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buton -->
+      <button class="w-fit bg-gradient-to-r from-[#8E9AAF] via-[#34495E] to-[#2C3E50] text-[#F4F7F6] text-xs font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#8E9AAF]/30 hover:from-[#A8B1C0] hover:to-[#34495E] transition-all">
+        Etkinliğe Katıl
+      </button>
+    </div>
+
+    <!--  Kart 2: JavaScript ile Web Geliştirme -->
+    <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="web">
+      <div>
+        <div class="event-image event-image--javascript bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="JavaScript ile web geliştirme görseli">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span class="text-xs font-semibold">Etkinlik Görseli</span>
+        </div>
+
+        <span class="text-[11px] font-bold text-gray-700 tracking-wider uppercase">WEB & YAZILIM</span>
+        <h3 class="text-xl font-bold text-slate-800 mt-1 mb-3">JavaScript ile Web Geliştirme</h3>
+
+        <div class="space-y-1.5 text-xs text-slate-500 font-medium mb-6">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Laboratuvar C</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span>Kontenjan: <strong class="text-slate-900">300 Kişi</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <button class="w-fit bg-gradient-to-r from-[#8E9AAF] via-[#34495E] to-[#2C3E50] text-[#F4F7F6] text-xs font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#8E9AAF]/30 hover:from-[#A8B1C0] hover:to-[#34495E] transition-all">
+        Etkinliğe Katıl
+      </button>
+    </div>
+
+    <!-- Kart 3: Mobil Uygulama Geliştirme -->
+    <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="mobile">
+      <div>
+        <div class="event-image event-image--mobile bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="Mobil uygulama geliştirme görseli">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span class="text-xs font-semibold">Etkinlik Görseli</span>
+        </div>
+
+        <span class="text-[11px] font-bold text-gray-700 tracking-wider uppercase">MOBİL TEKNOLOJİLER</span>
+        <h3 class="text-xl font-bold text-slate-800 mt-1 mb-3">Mobil Uygulama Geliştirme</h3>
+
+        <div class="space-y-1.5 text-xs text-slate-500 font-medium mb-6">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Konferans Salonu B</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span>Kontenjan: <strong class="text-slate-900">100 Kişi</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <button class="w-fit bg-gradient-to-r from-[#8E9AAF] via-[#34495E] to-[#2C3E50] text-[#F4F7F6] text-xs font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#8E9AAF]/30 hover:from-[#A8B1C0] hover:to-[#34495E] transition-all">
+        Etkinliğe Katıl
+      </button>
+    </div>
+
+    <!-- Kart 4: Git & GitHub Eğitimi -->
+    <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="developer">
+      <div>
+        <div class="event-image event-image--git bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="Git ve GitHub eğitimi görseli">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span class="text-xs font-semibold">Etkinlik Görseli</span>
+        </div>
+
+        <span class="text-[11px] font-bold text-gray-700 tracking-wider uppercase">GELİŞTİRİCİ ARAÇLARI</span>
+        <h3 class="text-xl font-bold text-slate-800 mt-1 mb-3">Git & GitHub Eğitimi</h3>
+
+        <div class="space-y-1.5 text-xs text-slate-500 font-medium mb-6">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Laboratuvar A</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span>Kontenjan: <strong class="text-slate-900">60 Kişi</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <button class="w-fit bg-gradient-to-r from-[#8E9AAF] via-[#34495E] to-[#2C3E50] text-[#F4F7F6] text-xs font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#8E9AAF]/30 hover:from-[#A8B1C0] hover:to-[#34495E] transition-all">
+        Etkinliğe Katıl
+      </button>
+    </div>
+
+    <!-- Additional events -->
+    <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="web">
+      <div>
+        <div class="event-image event-image--tailwind bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="Tailwind CSS workshop görseli">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="text-xs font-semibold">Etkinlik Görseli</span>
+        </div>
+        <span class="text-[11px] font-bold text-gray-700 tracking-wider uppercase">WEB & YAZILIM</span>
+        <h3 class="text-xl font-bold text-slate-800 mt-1 mb-3">Tailwind CSS </h3>
+        <div class="space-y-1.5 text-xs text-slate-500 font-medium mb-6">
+          <div class="flex items-center gap-2">
+            <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Yakında duyurulacak</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+             <span>Kontenjan:Yakında duyurulacak</span>
+          </div>
+        </div>
+      </div>
+      <button class="w-fit bg-gradient-to-r from-[#8E9AAF] via-[#34495E] to-[#2C3E50] text-[#F4F7F6] text-xs font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#8E9AAF]/30 hover:from-[#A8B1C0] hover:to-[#34495E] transition-all">Etkinliğe Katıl</button>
+    </div>
+    <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="technology">
+      <div>
+        <div class="event-image event-image--ai bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="Yapay zeka konferansı görseli">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="text-xs font-semibold">Etkinlik Görseli</span>
+        </div>
+        <span class="text-[11px] font-bold text-gray-700 tracking-wider uppercase">BİLİŞİM & TEKNOLOJİ</span>
+        <h3 class="text-xl font-bold text-slate-800 mt-1 mb-3">Yapay Zeka</h3>
+        <div class="space-y-1.5 text-xs text-slate-500 font-medium mb-6">
+          <div class="flex items-center gap-2">
+            <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Salon 1</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+             <span>Kontenjan: <strong class="text-slate-900">300 Kişi</strong></span>
+          </div>
+        </div>
+      </div>
+      <button class="w-fit bg-gradient-to-r from-[#8E9AAF] via-[#34495E] to-[#2C3E50] text-[#F4F7F6] text-xs font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#8E9AAF]/30 hover:from-[#A8B1C0] hover:to-[#34495E] transition-all">Etkinliğe Katıl</button>
+    </div>
+    <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="security">
+      <div>
+        <div class="event-image event-image--cybersecurity bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="Siber güvenlik görseli">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="text-xs font-semibold">Etkinlik Görseli</span>
+        </div>
+        <span class="text-[11px] font-bold text-gray-700 tracking-wider uppercase">SİBER GÜVENLİK</span>
+        <h3 class="text-xl font-bold text-slate-800 mt-1 mb-3">Siber Güvenlik </h3>
+        <div class="space-y-1.5 text-xs text-slate-500 font-medium mb-6">
+          <div class="flex items-center gap-2">
+            <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Konferans Salonu C</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span>Kontenjan: <strong class="text-slate-900">125 Kişi</strong></span>
+          </div>
+        </div>
+      </div>
+      <button class="w-fit bg-gradient-to-r from-[#8E9AAF] via-[#34495E] to-[#2C3E50] text-[#F4F7F6] text-xs font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#8E9AAF]/30 hover:from-[#A8B1C0] hover:to-[#34495E] transition-all">Etkinliğe Katıl</button>
+    </div>
+    <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="engineering">
+      <div>
+        <div class="event-image event-image--engineering bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="Mühendislik ve yazılım kariyer etkinliği görseli">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="text-xs font-semibold">Etkinlik Görseli</span>
+        </div>
+        <span class="text-[11px] font-bold text-gray-700 tracking-wider uppercase">MÜHENDİSLİK & GELECEK</span>
+        <h3 class="text-xl font-bold text-slate-800 mt-1 mb-3">Mühendislik ve Yazılım Kariyer</h3>
+        <div class="space-y-1.5 text-xs text-slate-500 font-medium mb-6">
+          <div class="flex items-center gap-2">
+            <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Konferans Salonu A</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span>Kontenjan: <strong class="text-slate-900">150 Kişi</strong></span>
+          </div>
+        </div>
+      </div>
+      <button class="w-fit bg-gradient-to-r from-[#8E9AAF] via-[#34495E] to-[#2C3E50] text-[#F4F7F6] text-xs font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#8E9AAF]/30 hover:from-[#A8B1C0] hover:to-[#34495E] transition-all">Etkinliğe Katıl</button>
+    </div>
+  </div>
+  <dialog id="auth-dialog" class="w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-slate-300 bg-gradient-to-br from-slate-200 via-blue-100 to-[#748BB8] p-0 shadow-2xl backdrop:bg-slate-900/50" aria-labelledby="auth-dialog-title">
+    <div class="p-6 text-center">
+      <button id="close-auth-dialog" type="button" class="float-right -mt-2 -mr-2 rounded-full px-3 py-1 text-xl leading-6 text-slate-500 hover:bg-slate-100" aria-label="Pencereyi kapat">×</button>
+      <h2 id="auth-dialog-title" class="mb-2 text-xl font-bold text-slate-900">Katılmak için giriş yapın</h2>
+      <p class="mb-6 text-sm text-slate-600">Etkinliğe katılmak için önce hesabınıza giriş yapın veya üye olun.</p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a href="login.html" class="flex-1 rounded-full bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] px-4 py-3 text-sm font-semibold text-white shadow-md shadow-slate-900/20 transition hover:from-[#27364B] hover:to-[#1E40AF]">Giriş Yap</a>
+        <a href="login.html" class="flex-1 rounded-full border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Üye Ol</a>
+      </div>
+    </div>
+  </dialog>
+    </main>
+
+</body>
+ </html>
