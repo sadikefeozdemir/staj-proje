@@ -5,6 +5,7 @@ using EgitimPortali.Core;
 using EgitimPortali.Core.Models;
 using EgitimPortali.Core.Repositories;
 using Microsoft.EntityFrameworkCore;
+using EgitimPortali.API.Repositories;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
