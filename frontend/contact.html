@@ -42,21 +42,17 @@
         <div class="grid gap-6 md:grid-cols-3">
             <section class="rounded-2xl border border-slate-300 bg-gradient-to-br from-slate-200 via-blue-100 to-[#748BB8] p-6 text-[#0F172A] shadow-xl shadow-slate-900/5">
                 <h3 class="mb-4 text-xl font-bold">İletişim Bilgileri</h3>
-
                 <p class="mb-3">
                     <strong class="block text-slate-600">E-posta:</strong>
-                    
-                   
+                    destek@egitimportali.com
                 </p>
-                <p>
+                <p class="mb-3">
                     <strong class="block text-slate-600">Telefon:</strong>
-
-
+                    +90 (212) 555 0000
                 </p>
                 <p>
                     <strong class="block text-slate-600">Adres:</strong>
-
-                    
+                    Teknoloji Kampüsü, Salon 1, İstanbul
                 </p>
             </section>
 
@@ -64,23 +60,23 @@
                 <div class="mb-4">
                     <label for="fullname" class="mb-1 block font-semibold text-slate-700">Ad Soyad:</label>
                     <input id="fullname" name="fullname" type="text" required aria-describedby="fullname-error"
-                        placeholder="Adınızı ve soyadınızı yazın"
-                        class="w-full rounded-xl border border-slate-200 px-3 py-2.5 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+                           placeholder="Adınızı ve soyadınızı yazın"
+                           class="w-full rounded-xl border border-slate-200 px-3 py-2.5 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 bg-white">
                     <p id="fullname-error" class="mt-1 hidden text-sm font-semibold text-red-700"></p>
                 </div>
 
                 <div class="mb-4">
                     <label for="email" class="mb-1 block font-semibold text-slate-700">E-posta Adresi:</label>
                     <input id="email" name="email" type="email" required aria-describedby="email-error"
-                        placeholder="ornek@email.com"
-                        class="w-full rounded-xl border border-slate-200 px-3 py-2.5 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+                           placeholder="ornek@email.com"
+                           class="w-full rounded-xl border border-slate-200 px-3 py-2.5 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 bg-white">
                     <p id="email-error" class="mt-1 hidden text-sm font-semibold text-red-700"></p>
                 </div>
 
                 <div class="mb-4">
                     <label for="category" class="mb-1 block font-semibold text-slate-700">Konu:</label>
                     <select id="category" name="category" required aria-describedby="category-error"
-                        class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+                            class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
                         <option value="">Bir konu seçin</option>
                         <option value="Bilgi Talebi">Bilgi Talebi</option>
                         <option value="Geri Bildirim">Geri Bildirim</option>
@@ -93,104 +89,20 @@
                 <div class="mb-4">
                     <label for="message" class="mb-1 block font-semibold text-slate-700">Mesajınız:</label>
                     <textarea id="message" name="message" rows="5" required aria-describedby="message-error"
-                        placeholder="Mesajınızı buraya yazın"
-                        class="w-full rounded-xl border border-slate-200 px-3 py-2.5 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"></textarea>
+                              placeholder="Mesajınızı buraya yazın"
+                              class="w-full rounded-xl border border-slate-200 px-3 py-2.5 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 bg-white"></textarea>
                     <p id="message-error" class="mt-1 hidden text-sm font-semibold text-red-700"></p>
                 </div>
 
                 <button type="submit"
-                    class="rounded-full bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] px-7 py-2.5 font-semibold text-white shadow-lg shadow-slate-900/20 transition-all hover:from-[#27364B] hover:to-[#1E40AF]">
+                        class="rounded-full bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] px-7 py-2.5 font-semibold text-white shadow-lg shadow-slate-900/20 transition-all hover:from-[#27364B] hover:to-[#1E40AF]">
                     Gönder <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
                 </button>
-                <p id="form-status" class="mt-4 font-semibold" aria-live="polite"></p>
+                <p id="formStatus" class="mt-4 font-semibold" aria-live="polite"></p>
             </form>
         </div>
     </main>
 
-    <script>
-        const form = document.getElementById("contactForm");
-        const status = document.getElementById("form-status");
-        const fullname = document.getElementById("fullname");
-        const email = document.getElementById("email");
-        const category = document.getElementById("category");
-        const message = document.getElementById("message");
-        function showError(errorId, errorMessage) {
-            const error = document.getElementById(errorId);
-            error.textContent = errorMessage;
-            error.classList.remove("hidden");
-        }
-
-        function clearError(errorId) {
-            const error = document.getElementById(errorId);
-            error.textContent = "";
-            error.classList.add("hidden");
-        }
-
-        function clearStatus() {
-            status.textContent = "";
-            status.className = "mt-4 font-semibold";
-        }
-
-        fullname.addEventListener("input", function() {
-            clearError("fullname-error");
-            clearStatus();
-        });
-        email.addEventListener("input", function() {
-            clearError("email-error");
-            clearStatus();
-        });
-        category.addEventListener("change", function() {
-            clearError("category-error");
-            clearStatus();
-        });
-        message.addEventListener("input", function() {
-            clearError("message-error");
-            clearStatus();
-        });
-
-        form.addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            let hasErrors = false;
-            status.textContent = "";
-            clearError("fullname-error");
-            clearError("email-error");
-            clearError("category-error");
-            clearError("message-error");
-
-            if (fullname.value.trim() === "") {
-                showError("fullname-error", "Ad soyad alanı zorunludur.");
-                hasErrors = true;
-            }
-
-            if (email.value.trim() === "") {
-                showError("email-error", "E-posta adresi alanı zorunludur.");
-                hasErrors = true;
-            } else if (!email.checkValidity()) {
-                showError("email-error", "Geçerli bir e-posta adresi girin.");
-                hasErrors = true;
-            }
-
-            if (category.value === "") {
-                showError("category-error", "Lütfen bir konu seçin.");
-                hasErrors = true;
-            }
-
-            if (message.value.trim() === "") {
-                showError("message-error", "Mesaj alanı zorunludur.");
-                hasErrors = true;
-            }
-
-            if (hasErrors) {
-                status.textContent = "Lütfen hatalı alanları kontrol edin.";
-                status.className = "mt-4 font-semibold text-red-700";
-                return;
-            }
-
-            status.textContent = "Mesajınız başarıyla gönderildi!";
-            status.className = "mt-4 font-semibold text-green-700";
-            form.reset();
-        });
-    </script>
+    <script src="js/contact.js"></script>
 </body>
 </html>
