@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Threading.Tasks;
+using System.Net; 
 
 namespace EgitimPortali.API.Controllers
 {
@@ -20,28 +21,31 @@ namespace EgitimPortali.API.Controllers
             _eventService = eventService;
         }
 
-       
-
         [HttpGet]
         public async Task<ActionResult<PagedResponse<EventListDto>>> GetTumEtkinlikler(
         [FromQuery] string? search,
         [FromQuery] int? categoryId,
-        [FromQuery] DateTime? fromDate = null, 
-        [FromQuery] DateTime? toDate = null,   
+        [FromQuery] DateTime? fromDate = null,
+        [FromQuery] DateTime? toDate = null,
         [FromQuery] string? sortBy = "date",
         [FromQuery] string? sortOrder = "asc",
-        [FromQuery] int page = 1,              
+        [FromQuery] int page = 1,
         [FromQuery] int pageSize = 20)
         {
-
-            var etkinlikler = await _eventService.TumEtkinlikleriGetirAsync(search, categoryId, fromDate, toDate, sortBy, sortOrder, page, pageSize); return Ok(etkinlikler);
+            var etkinlikler = await _eventService.TumEtkinlikleriGetirAsync(search, categoryId, fromDate, toDate, sortBy, sortOrder, page, pageSize);
+            return Ok(etkinlikler);
         }
 
+      
         [HttpGet("{slug}")]
         public async Task<ActionResult<EventDetailDto>> GetEtkinlikBySlug(string slug)
         {
-            var etkinlikDto = await _eventService.SlugIleGetirAsync(slug);
+            
+            var decodedSlug = WebUtility.UrlDecode(slug).Trim().ToLower();
 
+            var etkinlikDto = await _eventService.SlugIleGetirAsync(decodedSlug);
+
+        
             if (etkinlikDto == null)
             {
                 return NotFound(new ProblemDetails
@@ -49,9 +53,10 @@ namespace EgitimPortali.API.Controllers
                     Status = 404,
                     Type = "https://datatracker.ietf.org/doc/html/rfc7231#section-6.5.4",
                     Title = "Etkinlik Bulunamadı",
-                    Detail = $"Sistemde '{slug}' adresine (slug) sahip bir etkinlik bulunmamaktadır."
+                    Detail = $"Sistemde '{decodedSlug}' adresine (slug) sahip bir etkinlik bulunmamaktadır."
                 });
             }
+
 
             return Ok(etkinlikDto);
         }
