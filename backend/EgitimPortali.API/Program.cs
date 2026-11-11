@@ -9,24 +9,20 @@ using EgitimPortali.API.Repositories;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
-
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+
 
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend",
         policy =>
         {
-            policy.WithOrigins(
-                      "http://127.0.0.1:5500",
-                      "http://localhost:5500",
-                      "http://10.100.42.74:5500",
-                      "https://10.100.42.74:7217")
-                  .AllowAnyMethod()
-                  .AllowAnyHeader();
+            policy.AllowAnyOrigin()   
+                  .AllowAnyMethod()   
+                  .AllowAnyHeader();  
         });
 });
 
