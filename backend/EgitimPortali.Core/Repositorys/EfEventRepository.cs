@@ -21,6 +21,7 @@ namespace EgitimPortali.API.Repositories
         public async Task<Event?> SlugIleGetirAsync(string slug)
         {
             return await _context.Events
+                .AsNoTracking() 
                 .Include(e => e.OrganizerUnit)
                 .Include(e => e.Category)
                 .FirstOrDefaultAsync(e => e.Slug == slug && !e.IsDeleted);
@@ -40,13 +41,55 @@ namespace EgitimPortali.API.Repositories
             await _context.SaveChangesAsync();
         }
 
+
+        public async Task EtkinlikGuncelleAsync(Event @event)
+        {
+            _context.Events.Update(@event);
+            await _context.SaveChangesAsync();
+        }
+
         public async Task<(List<Event> Etkinlikler, int ToplamKayit)> TumEtkinlikleriGetirAsync(
         string? search, int? categoryId, DateTime? fromDate, DateTime? toDate,
         string? sortBy, string? sortOrder, int page, int pageSize)
         {
             var query = _context.Events
+                .AsNoTracking() 
                 .Include(e => e.Category)
-                .Where(e => !e.IsDeleted).AsQueryable();
+                .Where(e => !e.IsDeleted)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                var lowerSearch = search.ToLower();
+                query = query.Where(e =>
+                    (e.Title != null && e.Title.ToLower().Contains(lowerSearch)) ||
+                    (e.Description != null && e.Description.ToLower().Contains(lowerSearch))
+                );
+            }
+
+            if (categoryId.HasValue)
+            {
+                query = query.Where(e => e.CategoryId == categoryId.Value);
+            }
+
+            if (fromDate.HasValue)
+            {
+                query = query.Where(e => e.StartDate >= fromDate.Value);
+            }
+
+            if (toDate.HasValue)
+            {
+                query = query.Where(e => e.StartDate <= toDate.Value);
+            }
+
+            if (sortBy?.ToLower() == "date")
+            {
+                query = sortOrder?.ToLower() == "desc" ? query.OrderByDescending(e => e.StartDate) : query.OrderBy(e => e.StartDate);
+            }
+            else
+            {
+                query = sortOrder?.ToLower() == "desc" ? query.OrderByDescending(e => e.Id) : query.OrderBy(e => e.Id);
+            }
 
             int total = await query.CountAsync();
 

@@ -80,11 +80,57 @@ namespace EgitimPortali.API.Services
             };
         }
 
-        public async Task EtkinlikEkleAsync(Event @event)
+
+        public async Task<EventDetailDto> EtkinlikEkleAsync(EventCreateDto dto)
         {
-            _logger.LogInformation("Yeni etkinlik ekleme işlemi başlatıldı. Etkinlik Başlığı: {EventTitle}", @event.Title);
-            await _repository.EtkinlikEkleAsync(@event);
-            _logger.LogInformation("Etkinlik veritabanına başarıyla eklendi. Atanan ID: {EventId}", @event.Id);
+            _logger.LogInformation("Yeni etkinlik ekleme işlemi başlatıldı. Başlık: {EventTitle}", dto.Title);
+
+            var newEvent = new Event
+            {
+                Title = dto.Title,
+                Slug = dto.Slug,
+                Description = dto.Description,
+                StartDate = dto.StartDate,
+                LocationType = dto.LocationType,
+                CategoryId = dto.CategoryId
+            };
+
+            await _repository.EtkinlikEkleAsync(newEvent);
+
+            _logger.LogInformation("Etkinlik başarıyla eklendi. ID: {EventId}", newEvent.Id);
+
+            return new EventDetailDto
+            {
+                Id = newEvent.Id,
+                Title = newEvent.Title,
+                Description = newEvent.Description,
+                StartDate = newEvent.StartDate,
+                LocationType = newEvent.LocationType,
+                Quota = newEvent.Quota ?? 0
+            };
+        }
+
+        public async Task<bool> EtkinlikGuncelleAsync(int id, EventUpdateDto dto)
+        {
+            _logger.LogInformation("{EventId} numaralı etkinlik güncellemesi başlatıldı.", id);
+
+            var existingEvent = await _repository.IdIleGetirAsync(id);
+            if (existingEvent == null)
+            {
+                _logger.LogWarning("Güncellenecek etkinlik bulunamadı! ID: {EventId}", id);
+                return false;
+            }
+
+            existingEvent.Title = dto.Title;
+            existingEvent.Description = dto.Description;
+            existingEvent.StartDate = dto.StartDate;
+            existingEvent.LocationType = dto.LocationType;
+            existingEvent.CategoryId = dto.CategoryId;
+
+            await _repository.EtkinlikGuncelleAsync(existingEvent);
+
+            _logger.LogInformation("{EventId} numaralı etkinlik başarıyla güncellendi.", id);
+            return true;
         }
     }
 }

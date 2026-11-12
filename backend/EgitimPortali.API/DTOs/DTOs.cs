@@ -123,4 +123,14 @@ namespace EgitimPortali.API.DTOs
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
     }
+
+    public class EventUpdateDto
+    {
+        public int Id { get; set; }
+        public string Title { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+        public DateTime StartDate { get; set; }
+        public string LocationType { get; set; } = string.Empty;
+        public int CategoryId { get; set; }
+    }
 }

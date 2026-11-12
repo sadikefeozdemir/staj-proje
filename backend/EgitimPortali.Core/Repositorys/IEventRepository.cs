@@ -12,5 +12,6 @@ namespace EgitimPortali.Core.Repositories
         Task<Event?> IdIleGetirAsync(int id);
         Task<Event?> SlugIleGetirAsync(string slug);
         Task EtkinlikEkleAsync(Event @event);
+        Task EtkinlikGuncelleAsync(Event @event);
     }
 }

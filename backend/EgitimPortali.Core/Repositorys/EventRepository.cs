@@ -4,57 +4,29 @@ using System.Linq;
 using System.Threading.Tasks;
 using EgitimPortali.Core.Models;
 using EgitimPortali.Core.Repositories;
+using Microsoft.EntityFrameworkCore;
+
 namespace EgitimPortali.Core
 {
     public class EventRepository : IEventRepository
     {
-        private readonly List<Event> _etkinlikListesi = new List<Event>();
+        private readonly AppDbContext _context;
 
-        public EventRepository()
+        public EventRepository(AppDbContext context)
         {
-            Event etkinlik1 = new Event
-            {
-                Id = 1,
-                Title = "C# Nesne Tabanlı Modelleme Atölyesi",
-                Slug = "csharp-nesne-tabanli-modelleme",
-                Description = "C# ile OOP temellerini öğreniyoruz.",
-                StartDate = DateTime.UtcNow.AddDays(2),
-                EndDate = DateTime.UtcNow.AddDays(2).AddHours(3),
-                LocationType = "Online",
-                OnlineMeetingUrl = "https://zoom.us/j/123456789",
-                CategoryId = 1,
-                OrganizerUnitId = 1,
-                Quota = 40
-            };
-            _etkinlikListesi.Add(etkinlik1);
-
-            Event etkinlik2 = new Event
-            {
-                Id = 2,
-                Title = "Git ve GitHub Temelleri",
-                Slug = "git-ve-github-temelleri",
-                Description = "Versiyon kontrol sistemlerine giriş.",
-                StartDate = DateTime.UtcNow.AddDays(5),
-                EndDate = DateTime.UtcNow.AddDays(5).AddHours(2),
-                LocationType = "Yüz Yüze",
-                PhysicalAddress = "Teknokent Konferans Salonu, Ankara",
-                CategoryId = 2,
-                OrganizerUnitId = 2,
-                Quota = null 
-            };
-            _etkinlikListesi.Add(etkinlik2);
+            _context = context;
         }
 
         public async Task<(List<Event> Etkinlikler, int ToplamKayit)> TumEtkinlikleriGetirAsync(string? search = null, int? categoryId = null, DateTime? fromDate = null, DateTime? toDate = null, string? sortBy = "date", string? sortOrder = "asc", int page = 1, int pageSize = 20)
         {
-            await Task.Delay(1000);
-
-            var query = _etkinlikListesi.AsQueryable();
+            var query = _context.Events
+                .AsNoTracking()
+                .Include(e => e.Category)
+                .AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(search))
             {
                 var lowerSearch = search.ToLower();
-
                 query = query.Where(e =>
                     (e.Title != null && e.Title.ToLower().Contains(lowerSearch)) ||
                     (e.Description != null && e.Description.ToLower().Contains(lowerSearch))
@@ -76,40 +48,48 @@ namespace EgitimPortali.Core
                 query = query.Where(e => e.StartDate <= toDate.Value);
             }
 
-            int toplamKayit = query.Count();
+            if (sortBy?.ToLower() == "date")
+            {
+                query = sortOrder?.ToLower() == "desc" ? query.OrderByDescending(e => e.StartDate) : query.OrderBy(e => e.StartDate);
+            }
+            else
+            {
+                query = sortOrder?.ToLower() == "desc" ? query.OrderByDescending(e => e.Id) : query.OrderBy(e => e.Id);
+            }
 
-            var sayfalanmisVeri = query.Skip((page - 1) * pageSize)
-                                       .Take(pageSize)
-                                       .ToList();
+            int toplamKayit = await query.CountAsync();
+
+            var sayfalanmisVeri = await query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
 
             return (sayfalanmisVeri, toplamKayit);
         }
 
         public async Task<Event?> IdIleGetirAsync(int id)
         {
-            await Task.Delay(500);
-
-            var etkinlik = _etkinlikListesi.FirstOrDefault(e => e.Id == id);
-
-            if (etkinlik == null)
-            {
-                throw new Exception($"Sistem Kayıt Hatası: {id} numaralı ID'ye sahip bir etkinlik veritabanında mevcut değil!");
-            }
-
-            return etkinlik;
-        }
-
-        public async Task EtkinlikEkleAsync(Event yeniEtkinlik)
-        {
-            await Task.Delay(500);
-            yeniEtkinlik.Id = _etkinlikListesi.Max(e => e.Id) + 1;
-            _etkinlikListesi.Add(yeniEtkinlik);
+            return await _context.Events.FirstOrDefaultAsync(e => e.Id == id);
         }
 
         public async Task<Event?> SlugIleGetirAsync(string slug)
         {
-            await Task.Delay(500);
-            return _etkinlikListesi.FirstOrDefault(e => e.Slug == slug);
+            return await _context.Events
+                .AsNoTracking()
+                .Include(e => e.OrganizerUnit)
+                .FirstOrDefaultAsync(e => e.Slug == slug);
+        }
+
+        public async Task EtkinlikEkleAsync(Event yeniEtkinlik)
+        {
+            await _context.Events.AddAsync(yeniEtkinlik);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task EtkinlikGuncelleAsync(Event @event)
+        {
+            _context.Events.Update(@event);
+            await _context.SaveChangesAsync();
         }
     }
 }
