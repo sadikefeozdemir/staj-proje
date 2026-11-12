@@ -1,44 +1,50 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using EgitimPortali.API.DTOs;
+using EgitimPortali.Core.Models;
+using EgitimPortali.Core; 
 
 namespace EgitimPortali.API.Services
 {
     public class AnnouncementService : IAnnouncementService
     {
-        private static readonly List<AnnouncementDto> _announcements = new();
-        private static int _nextId = 1;
+        private readonly AppDbContext _context; 
 
-        public List<AnnouncementDto> GetAll()
+        public AnnouncementService(AppDbContext context)
         {
-            return _announcements;
+            _context = context;
         }
 
-        public void Add(CreateAnnouncementDto createDto)
-        {
-            var announcement = new AnnouncementDto
-            {
-                Id = _nextId++,
-                Title = createDto.Title,
-                Content = createDto.Content,
-                CreatedAt = DateTime.Now,
-                IsActive = createDto.IsActive
-            };
-
-            _announcements.Add(announcement);
-        }
-
- 
         public async Task<List<AnnouncementDto>> TumDuyurulariGetirAsync()
         {
-            return await Task.FromResult(GetAll());
+            return await _context.Announcements
+                .AsNoTracking()
+                .OrderByDescending(a => a.Id)
+                .Select(a => new AnnouncementDto
+                {
+                    Id = a.Id,
+                    Title = a.Title,
+                    Content = a.Content,
+                    CreatedAt = DateTime.UtcNow,
+                    IsActive = true
+                })
+                .ToListAsync();
         }
 
         public async Task DuyuruEkleAsync(CreateAnnouncementDto createDto)
         {
-            Add(createDto);
-            await Task.CompletedTask;
+            var announcement = new Announcement
+            {
+                Title = createDto.Title,
+                Content = createDto.Content,
+                CategoryId = 1
+            };
+
+            await _context.Announcements.AddAsync(announcement);
+            await _context.SaveChangesAsync();
         }
     }
 }
