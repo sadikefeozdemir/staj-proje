@@ -1,86 +1,74 @@
 # Eğitim ve Etkinlik Duyuru Portalı — Backend İhtiyaç Analizi
 
-**Hazırlayan:** Kerem Tonyalı  
-**Tarih:** 25.09.2026  
-**Durum:** Güncellenmiş Taslak (Veri Sınırları ve Yönetim Kontrolleri Eklenmiş)  
+**Hazırlayan:** Kerem Tonyalı & Sadık Efe Özdemir 
+**Tarih:** 13.11.2026  
+**Durum:** Güncel (Mevcut Kod Yapısına Göre Revize Edilmiştir)  
 
 ---
 
-## 1. Çöp Kutusu (Soft Delete) Yapısı ve Kuralları
+## 1. Veri Modelleri ve Kurallar (Entities)
 
-Veriler veritabanından kalıcı olarak silinmez (`DELETE` komutu kullanılmaz). Bunun yerine projede standart bir "Soft Delete" yapısı kurulacaktır:
-* **IsDeleted (`bool`):** Kaydın çöp kutusunda olup olmadığını belirtir. Varsayılan değeri `false`'tur. Kullanıcı silme işlemi yaptığında bu değer `true`'ya çekilir.
-* **DeletedAt (`DateTime?`):** Kaydın ne zaman silindiğinin (çöp kutusuna atıldığının) zaman damgasıdır. Sadece `IsDeleted = true` olduğunda değer alır, aksi halde `null` kalır.
-* **Sistem Kuralı:** EF Core seviyesinde "Global Query Filter" yazılarak, API üzerinden listeleme (GET) yapılırken sadece `IsDeleted == false` olan kayıtların otomatik gelmesi sağlanacaktır. Çöp kutusundaki veriler sadece özel yetkili bir uç nokta (Örn: `/api/events/trash`) üzerinden görüntülenebilir.
-
----
-
-## 2. Veri Modelleri ve Karakter Sınırlandırmaları (Entities)
+Sistemdeki veritabanı varlıkları, mevcut iş mantığına (Business Logic) ve kapsülleme (Encapsulation) kurallarına göre aşağıdaki gibi tasarlanmıştır:
 
 ### Event (Etkinlik)
 * **Id:** `int` (Primary Key, Auto Increment)
-* **Title:** `string` (Maksimum 150 karakter, Zorunlu)
-* **Slug:** `string` (Maksimum 160 karakter, Sadece İngilizce karakter/tire, Unique/Benzersiz, Zorunlu)
-* **Description:** `string` (`TEXT` veri tipi, Uzun metin, Boş bırakılabilir)
-* **StartDate:** `DateTime` (Zorunlu)
-* **EndDate:** `DateTime` (Zorunlu)
-* **LocationType:** `string` (Maksimum 50 karakter, Örn: 'Online', 'Yüz Yüze')
-* **PhysicalAddress:** `string` (Maksimum 500 karakter, Yüz yüze ise zorunlu)
-* **OnlineMeetingUrl:** `string` (Maksimum 255 karakter, Geçerli URL formatı, Online ise zorunlu)
-* **Quota:** `int` (Katılımcı sayısı, 0'dan küçük olamaz)
-* **CategoryId:** `int` (Foreign Key, Zorunlu)
-* **OrganizerUnitId:** `int` (Foreign Key, Zorunlu)
-* **IsDeleted:** `bool` (Varsayılan: false)
-* **DeletedAt:** `DateTime?` (Boş bırakılabilir)
+* **Title:** `string` (Zorunlu alan. Özel kapsülleme ile boş bırakılması `ArgumentException` fırlatarak engellenmiştir.)
+* **Slug:** `string` (SEO uyumlu URL yapısı)
+* **Description:** `string` (Etkinlik detayı)
+* **StartDate:** `DateTime` (Kapsülleme kuralı: Geçmiş bir zaman girilemez, girilirse `ArgumentException` fırlatır.)
+* **EndDate:** `DateTime` (Bitiş zamanı)
+* **LocationType:** `string` (Fiziksel veya Online durumunu belirtir)
+* **PhysicalAddress:** `string?` (Yüz yüze etkinlikler için adres, boş bırakılabilir)
+* **OnlineMeetingUrl:** `string?` (Online etkinlikler için toplantı linki, boş bırakılabilir)
+* **Quota:** `int?` (Kapsülleme kuralı: Sınırsız ise `null` bırakılır. Eğer bir değer girilecekse kesinlikle 0'dan büyük olmalıdır.)
+* **CategoryId:** `int` (Foreign Key - Kategori bağlantısı)
+* **OrganizerUnitId:** `int` (Foreign Key - Düzenleyen Birim bağlantısı)
+* **IsDeleted:** `bool` (Soft Delete bayrağı, Varsayılan: false)
+* **DeletedAt:** `DateTime?` (Silinme zaman damgası)
 
 ### Category (Kategori)
 * **Id:** `int` (Primary Key)
-* **Name:** `string` (Maksimum 100 karakter, Zorunlu)
-* **IsActive:** `bool` (Kategorinin anasayfada listelenme durumu, Varsayılan: true)
-* **IsDeleted:** `bool` (Varsayılan: false)
-* **DeletedAt:** `DateTime?` (Boş bırakılabilir)
+* **Name:** `string` (Kategori adı, Zorunlu, Maksimum 50 karakter)
+* **IsActive:** `bool` (Kategorinin kullanım durumu, Varsayılan: true)
+* **IsDeleted:** `bool` (Soft delete durumu, Varsayılan: false)
+* **DeletedAt:** `DateTime?` (Silinme tarihi)
 
 ### Announcement (Duyuru)
 * **Id:** `int` (Primary Key)
-* **Title:** `string` (Maksimum 200 karakter, Zorunlu)
-* **Content:** `string` (`TEXT` veri tipi, Karakter sınırı yok, Zorunlu)
-* **PublishDate:** `DateTime` (Yayınlanma zamanı, Gelecek bir tarih girilirse o tarihe kadar API'de listelenmez)
-* **PriorityLevel:** `string` (Maksimum 20 karakter, Sadece 'Normal' veya 'Acil' değerlerini alabilir)
-* **IsPinned:** `bool` (Vitrin kontrolü: `true` ise anasayfa duyurular listesinde tarihine bakılmaksızın en üste sabitlenir. Varsayılan: false)
-* **IsSilent:** `bool` (Bildirim kontrolü: `true` ise eklendiğinde kimseye bildirim gitmez ve anasayfa vitrinine çıkmaz, sadece arşive eklenir. Varsayılan: false)
-* **IsDeleted:** `bool` (Varsayılan: false)
-* **DeletedAt:** `DateTime?` (Boş bırakılabilir)
+* **Title:** `string` (Duyuru başlığı, Zorunlu, Fluent API ile Maksimum 150 karakter sınırı konulmuştur)
+* **Content:** `string` (Duyuru metni, Zorunlu)
+* **CreatedAt:** `DateTime` (Oluşturulma zamanı, Varsayılan: Sistem saati - UTC)
+* **IsActive:** `bool` (Yayında olup olmama durumu, Varsayılan: true)
+* **Category:** `string` (Duyurunun genel kategorisi, Fluent API ile Maksimum 50 karakter sınırı, Varsayılan: "Genel")
 
 ### OrganizerUnit (Düzenleyen Birim)
 * **Id:** `int` (Primary Key)
-* **Name:** `string` (Maksimum 150 karakter, Zorunlu)
-* **ContactEmail:** `string` (Maksimum 100 karakter, Geçerli Email formatı)
-* **IsDeleted:** `bool` (Varsayılan: false)
-* **DeletedAt:** `DateTime?` (Boş bırakılabilir)
+* **Name:** `string` (Birim/Kulüp adı, Zorunlu)
+* **IsDeleted:** `bool` (Soft delete durumu, Varsayılan: false)
 
 ### ContactMessage (İletişim Formu)
 * **Id:** `int` (Primary Key)
-* **SenderName:** `string` (Maksimum 100 karakter, Zorunlu)
-* **SenderEmail:** `string` (Maksimum 100 karakter, Geçerli Email formatı, Zorunlu)
-* **Subject:** `string` (Maksimum 150 karakter, Zorunlu)
-* **Message:** `string` (Maksimum 2000 karakter, Zorunlu)
-* **CreatedAt:** `DateTime` (Otomatik sistem saati, Değiştirilemez)
-* **IsRead:** `bool` (Mesajın yönetim panelinde okunma durumu, Varsayılan: false)
-* **IsDeleted:** `bool` (Varsayılan: false)
-* **DeletedAt:** `DateTime?` (Boş bırakılabilir)
+* **SenderName:** `string` (Gönderici adı)
+* **SenderEmail:** `string` (Gönderici E-posta adresi)
+* **Subject:** `string` (Mesaj konusu)
+* **Message:** `string` (Mesaj içeriği)
+* **CreatedAt:** `DateTime` (Gönderim zamanı)
+* **IsRead:** `bool` (Yönetim panelinde mesajın okunma durumu, Varsayılan: false)
+* **IsDeleted:** `bool` (Soft delete durumu, Varsayılan: false)
 
 ---
 
-## 3. Temel Backend Operasyonları (CRUD & API)
+## 2. Veritabanı Yapılandırması (DbContext & Fluent API)
 
-* **Sayfalama (Pagination):** Tüm liste endpoint'leri (Events, Announcements) `page` ve `pageSize` parametreleri alacak (Örn: Varsayılan pageSize = 20).
-* **Etkinlik Operasyonları:**
-  * Tüm etkinlikleri listeleme (Arama, kategori, tarih ve lokasyona göre filtreleme yeteneği).
-  * Etkinlik detayını Id yerine SEO uyumlu Slug üzerinden getirme (`GET /events/{slug}`).
-* **Kategori Operasyonları:**
-  * Sadece `IsActive = true` olan kategorileri dropdown/menü için getirme.
+EF Core üzerinden veritabanı tabloları ve kısıtlamaları `AppDbContext` içerisinde aşağıdaki gibi yönetilmektedir:
 
-## 4. Temel İş Kuralları (Business Validation)
-* **Tarih Kuralları:** Etkinlik başlangıç tarihi (`StartDate`) geçmiş bir tarih seçilemez. Bitiş tarihi (`EndDate`), başlangıç tarihinden önce olamaz.
-* **Bağımlılık Kontrolü:** İçerisinde aktif etkinlik bulunan bir `Category` çöp kutusuna atılamaz (Önce etkinlikler taşınmalı veya silinmelidir).
-* **Benzersizlik (Unique):** `Category.Name` ve `Event.Slug` alanlarında veritabanı seviyesinde "Unique Constraint" uygulanarak aynı isimde/linkte iki kayıt açılması engellenir.
+* **Duyuru Kısıtlamaları (Announcement):** Fluent API yaklaşımı kullanılarak veritabanı seviyesinde katı kurallar uygulanmıştır. `Title` alanı zorunlu tutulmuş ve 150 karakterle sınırlandırılmıştır. `Content` alanı zorunlu hale getirilmiş ve `Category` alanı 50 karakterle kısıtlanmıştır.
+* **Çöp Kutusu (Soft Delete) Mantığı:** Varlıkların çoğunda kalıcı silme (`DELETE`) işlemi yerine `IsDeleted` bayrağı kullanılarak kayıtların sistemde güvenle arşivlenmesi amaçlanmıştır.
+
+---
+
+## 3. İş Kuralları ve Doğrulamalar (Validation)
+Sistemde veri bütünlüğünü korumak adına C# özellik (Property) kapsüllemesi kullanılmış ve "Fail-Fast" (Hızlı Hata Ver) prensibi benimsenmiştir:
+1. **Etkinlik Tarih Kontrolü:** Geçmişe dönük etkinlik oluşturulmasına sistem `StartDate` Setter'ı üzerinden engel olur.
+2. **Kontenjan Mantığı:** Kontenjan limiti girilecekse eksi değer veya sıfır girilemez.
+3. **Başlık Kontrolü:** Etkinlik başlıklarında null veya sadece boşluk (WhiteSpace) gönderilmesi Setter seviyesinde engellenmiştir.
