@@ -42,5 +42,19 @@ Duyurularda genelde bir bitiş tarihi olur ama bazen kalıcı duyurular da atmam
 
 ### 3. ContactMessage (İletişim Mesajı)
 Kullanıcıdan gelen mesajlarda eksik bilgi istemediğimiz için tüm alanlar zorunlu.
-
 * **Zorunlu Alanlar:** `Id`, `SenderName`, `SenderEmail`, `Subject`, `Message`, `SentDate`, `IsRead` (Okundu mu bilgisi, varsayılan: false)
+
+## 3. Kurulum ve Çalıştırma (Yerel Geliştirme Ortamı)
+
+Bu proje Docker yerine doğrudan yerel MySQL sunucusu üzerinde çalışacak şekilde yapılandırılmıştır. Projeyi ayağa kaldırmak için aşağıdaki adımları izleyin:
+
+### Gereksinimler
+- .NET 10.0 SDK
+- MySQL Server (Yerel kurulum)
+
+### Veritabanı Ayarları
+Projeyi çalıştırmadan önce `appsettings.Development.json` dosyanızdaki `DefaultConnection` değerini kendi MySQL bilgilerinize göre güncelleyin:
+```json
+"ConnectionStrings": {
+  "DefaultConnection": "Server=127.0.0.1;Port=3306;Database=etkinlik;Uid=root;Pwd=<Sifreniz>;"
+}
