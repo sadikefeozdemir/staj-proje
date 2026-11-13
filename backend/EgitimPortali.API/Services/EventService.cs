@@ -70,6 +70,7 @@ namespace EgitimPortali.API.Services
             return new EventDetailDto
             {
                 Id = etkinlik.Id,
+                Slug = etkinlik.Slug, 
                 Title = etkinlik.Title,
                 Description = etkinlik.Description,
                 StartDate = etkinlik.StartDate,
@@ -79,7 +80,6 @@ namespace EgitimPortali.API.Services
                 OrganizerUnitName = etkinlik.OrganizerUnit?.Name
             };
         }
-
 
         public async Task<EventDetailDto> EtkinlikEkleAsync(EventCreateDto dto)
         {
@@ -102,6 +102,7 @@ namespace EgitimPortali.API.Services
             return new EventDetailDto
             {
                 Id = newEvent.Id,
+                Slug = newEvent.Slug, 
                 Title = newEvent.Title,
                 Description = newEvent.Description,
                 StartDate = newEvent.StartDate,
