@@ -1,55 +1,38 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Http;
 using EgitimPortali.API.DTOs;
 using EgitimPortali.API.Services;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
-namespace staj_uygulamasi
+namespace EgitimPortali.API.Controllers
 {
     [ApiController]
     [Route("api/announcements")]
     public class AnnouncementsController : ControllerBase
     {
-        private static readonly List<AnnouncementDto> _announcements = new()
+        private readonly IAnnouncementService _announcementService;
+
+        public AnnouncementsController(IAnnouncementService announcementService)
         {
-            new AnnouncementDto
-            {
-                Id = 1,
-                Title = "Staj Programı Başladı",
-                Content = "2026 Güz dönemi staj programı kapsamında API sözleşmeleri hazırlanıyor.",
-                CreatedAt = DateTime.UtcNow,
-                IsActive = true
-            }
-        };
+            _announcementService = announcementService;
+        }
 
         [HttpGet]
         [ProducesResponseType(typeof(IEnumerable<AnnouncementDto>), StatusCodes.Status200OK)]
-        public IActionResult GetAll([FromQuery] bool? isActive)
+        public async Task<IActionResult> GetAll([FromQuery] string? search, [FromQuery] string? category)
         {
-            var sonuc = _announcements.AsEnumerable();
-
-            if (isActive.HasValue)
-            {
-                sonuc = sonuc.Where(a => a.IsActive == isActive.Value);
-            }
-
-            return Ok(sonuc);
+            var duyurular = await _announcementService.TumDuyurulariGetirAsync(search, category);
+            return Ok(duyurular);
         }
 
         [HttpPost]
-        [ProducesResponseType(typeof(AnnouncementDto), StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public IActionResult Create([FromBody] CreateAnnouncementDto dto)
+        public async Task<IActionResult> Create([FromBody] CreateAnnouncementDto dto)
         {
-            var yeniDuyuru = new AnnouncementDto
-            {
-                Id = _announcements.Count + 1,
-                Title = dto.Title,
-                Content = dto.Content,
-                CreatedAt = DateTime.UtcNow,
-                IsActive = dto.IsActive
-            };
-
-            _announcements.Add(yeniDuyuru);
-            return StatusCode(201, yeniDuyuru);
+            await _announcementService.DuyuruEkleAsync(dto);
+            return StatusCode(201, new { message = "Duyuru veritabanına başarıyla eklendi." });
         }
     }
 }

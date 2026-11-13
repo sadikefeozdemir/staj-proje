@@ -1,15 +1,12 @@
-﻿using EgitimPortali.API.DTOs;
+﻿using Microsoft.AspNetCore.Mvc;
+using EgitimPortali.API.DTOs;
 using EgitimPortali.API.Services;
-using EgitimPortali.Core;
-using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Net;
 using System.Threading.Tasks;
 
 namespace EgitimPortali.API.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/events")]
     public class EventsController : ControllerBase
     {
         private readonly IEventService _eventService;
@@ -20,66 +17,55 @@ namespace EgitimPortali.API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<PagedResponse<EventListDto>>> GetTumEtkinlikler(
-        [FromQuery] string? search,
-        [FromQuery] int? categoryId,
-        [FromQuery] DateTime? fromDate = null,
-        [FromQuery] DateTime? toDate = null,
-        [FromQuery] string? sortBy = "date",
-        [FromQuery] string? sortOrder = "asc",
-        [FromQuery] int page = 1,
-        [FromQuery] int pageSize = 20)
+        public async Task<IActionResult> GetAll(
+            [FromQuery] string? search = null,
+            [FromQuery] int? categoryId = null,
+            [FromQuery] DateTime? fromDate = null,
+            [FromQuery] DateTime? toDate = null,
+            [FromQuery] string? sortBy = "date",
+            [FromQuery] string? sortOrder = "asc",
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 20)
         {
-            var etkinlikler = await _eventService.TumEtkinlikleriGetirAsync(search, categoryId, fromDate, toDate, sortBy, sortOrder, page, pageSize);
-            return Ok(etkinlikler);
+            var pagedResult = await _eventService.TumEtkinlikleriGetirAsync(search, categoryId, fromDate, toDate, sortBy, sortOrder, page, pageSize);
+            return Ok(pagedResult);
         }
 
-        [HttpGet("{slug}")]
-        public async Task<ActionResult<EventDetailDto>> GetEtkinlikBySlug(string slug)
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> GetById(int id)
         {
-            var decodedSlug = WebUtility.UrlDecode(slug).Trim().ToLower();
-            var etkinlikDto = await _eventService.SlugIleGetirAsync(decodedSlug);
-
-            if (etkinlikDto == null)
+            var etkinlik = await _eventService.IdIleGetirAsync(id);
+            if (etkinlik == null)
             {
-                return NotFound(new ProblemDetails
-                {
-                    Status = 404,
-                    Type = "https://datatracker.ietf.org/doc/html/rfc7231#section-6.5.4",
-                    Title = "Etkinlik Bulunamadı",
-                    Detail = $"Sistemde '{decodedSlug}' adresine (slug) sahip bir etkinlik bulunmamaktadır."
-                });
+                return NotFound(new { message = "Etkinlik bulunamadı." });
             }
-
-            return Ok(etkinlikDto);
+            return Ok(etkinlik);
         }
 
         [HttpPost]
-        public async Task<ActionResult> EtkinlikOlustur([FromBody] EventCreateDto yeniEtkinlikDto)
+        public async Task<IActionResult> Create([FromBody] EventCreateDto dto)
         {
-            var olusturulanEtkinlikDto = await _eventService.EtkinlikEkleAsync(yeniEtkinlikDto);
-            return CreatedAtAction(nameof(GetEtkinlikBySlug), new { slug = olusturulanEtkinlikDto.Slug }, olusturulanEtkinlikDto);
-        }
-
-        [HttpPut("{id}")]
-        public async Task<ActionResult> EtkinlikGuncelle(int id, [FromBody] EventUpdateDto guncelVeriDto)
-        {
-            if (id != guncelVeriDto.Id)
+            if (!ModelState.IsValid)
             {
-                return BadRequest(new ProblemDetails
-                {
-                    Status = 400,
-                    Type = "https://datatracker.ietf.org/doc/html/rfc7231#section-6.5.1",
-                    Title = "Geçersiz İstek (ID Uyuşmazlığı)",
-                    Detail = $"URL üzerinden gönderilen ID ({id}) ile gövdedeki etkinlik ID ({guncelVeriDto.Id}) eşleşmiyor."
-                });
+                return BadRequest(ModelState);
             }
 
-            var result = await _eventService.EtkinlikGuncelleAsync(id, guncelVeriDto);
+            var yeniEtkinlikDto = await _eventService.EtkinlikEkleAsync(dto);
+            return CreatedAtAction(nameof(GetById), new { id = yeniEtkinlikDto.Id }, yeniEtkinlikDto);
+        }
 
-            if (!result)
+        [HttpPut("{id:int}")]
+        public async Task<IActionResult> Update(int id, [FromBody] EventUpdateDto dto)
+        {
+            if (!ModelState.IsValid)
             {
-                return NotFound(new ProblemDetails { Status = 404, Title = "Güncellenecek Etkinlik Bulunamadı" });
+                return BadRequest(ModelState);
+            }
+
+            var basariliMi = await _eventService.EtkinlikGuncelleAsync(id, dto);
+            if (!basariliMi)
+            {
+                return NotFound(new { message = "Güncellenecek etkinlik bulunamadı." });
             }
 
             return NoContent();

@@ -37,32 +37,20 @@ namespace EgitimPortali.Core.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
-
-                    b.Property<bool>("IsPinned")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<bool>("IsSilent")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<int>("OrganizerUnitId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("PriorityLevel")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.Property<DateTime>("PublishDate")
-                        .HasColumnType("datetime(6)");
 
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("longtext");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("CategoryId");
 
                     b.ToTable("Announcements");
 
@@ -72,12 +60,9 @@ namespace EgitimPortali.Core.Migrations
                             Id = 1,
                             CategoryId = 1,
                             Content = "Kurum içi tüm eğitim ve etkinlik kayıtlarını artık bu sistem üzerinden yapabilirsiniz.",
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = false,
                             IsDeleted = false,
-                            IsPinned = false,
-                            IsSilent = false,
-                            OrganizerUnitId = 0,
-                            PriorityLevel = "Normal",
-                            PublishDate = new DateTime(2026, 11, 2, 11, 21, 14, 930, DateTimeKind.Local).AddTicks(4663),
                             Title = "Yeni Eğitim Portalı Yayında!"
                         },
                         new
@@ -85,12 +70,9 @@ namespace EgitimPortali.Core.Migrations
                             Id = 2,
                             CategoryId = 1,
                             Content = "Backend yeteneklerinizi geliştirmek için planlanan .NET Bootcamp kayıtlarını kaçırmayın.",
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = false,
                             IsDeleted = false,
-                            IsPinned = false,
-                            IsSilent = false,
-                            OrganizerUnitId = 0,
-                            PriorityLevel = "Normal",
-                            PublishDate = new DateTime(2026, 11, 2, 11, 21, 14, 930, DateTimeKind.Local).AddTicks(8589),
                             Title = "C# Kampı Kayıtları Başladı"
                         },
                         new
@@ -98,12 +80,9 @@ namespace EgitimPortali.Core.Migrations
                             Id = 3,
                             CategoryId = 1,
                             Content = "Yıl sonu proje demoları 31 Aralık tarihinde BİM Ana Konferans Salonunda gerçekleştirilecektir.",
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = false,
                             IsDeleted = false,
-                            IsPinned = false,
-                            IsSilent = false,
-                            OrganizerUnitId = 0,
-                            PriorityLevel = "Normal",
-                            PublishDate = new DateTime(2026, 11, 2, 11, 21, 14, 930, DateTimeKind.Local).AddTicks(8596),
                             Title = "Stajyer Sunumları Geri Sayım"
                         });
                 });
@@ -167,9 +146,6 @@ namespace EgitimPortali.Core.Migrations
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("datetime(6)");
 
                     b.Property<bool>("IsDeleted")
@@ -373,17 +349,6 @@ namespace EgitimPortali.Core.Migrations
                             IsDeleted = false,
                             Name = "Bilgi Teknolojileri"
                         });
-                });
-
-            modelBuilder.Entity("EgitimPortali.Core.Models.Announcement", b =>
-                {
-                    b.HasOne("EgitimPortali.Core.Models.Category", "Category")
-                        .WithMany()
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Category");
                 });
 
             modelBuilder.Entity("EgitimPortali.Core.Models.Event", b =>

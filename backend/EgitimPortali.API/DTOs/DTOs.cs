@@ -29,9 +29,7 @@ namespace EgitimPortali.API.DTOs
     public class EventDetailDto
     {
         public int Id { get; set; }
-
         public string Slug { get; set; } = string.Empty;
-
         public string Title { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public DateTime StartDate { get; set; }
@@ -74,6 +72,10 @@ namespace EgitimPortali.API.DTOs
         public string Content { get; set; } = string.Empty;
         public DateTime CreatedAt { get; set; }
         public bool IsActive { get; set; }
+
+        // Frontend'in duyuruyu hangi kategoride filtreleyeceğini bilmesi için eklendi
+        public int CategoryId { get; set; }
+        public string CategoryName { get; set; } = string.Empty;
     }
 
     public class CreateAnnouncementDto
@@ -87,6 +89,10 @@ namespace EgitimPortali.API.DTOs
         public string Content { get; set; } = string.Empty;
 
         public bool IsActive { get; set; } = true;
+
+        // Kategori butonlarıyla eşleşmesi için eklendi (Zorunlu alan)
+        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Kategori ID numarası girilmelidir.")]
+        public int CategoryId { get; set; }
     }
 
     public class ContactMessageDto
@@ -129,11 +135,24 @@ namespace EgitimPortali.API.DTOs
 
     public class EventUpdateDto
     {
+        [Required(ErrorMessage = "Güncellenecek etkinlik ID numarası zorunludur.")]
         public int Id { get; set; }
+
+        [Required(ErrorMessage = "Etkinlik başlığı zorunludur.")]
+        [StringLength(100, MinimumLength = 3, ErrorMessage = "Başlık 3 ile 100 karakter arasında olmalıdır.")]
         public string Title { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Açıklama alanı zorunludur.")]
+        [MaxLength(500, ErrorMessage = "Açıklama en fazla 500 karakter olabilir.")]
         public string Description { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Başlangıç tarihi zorunludur.")]
         public DateTime StartDate { get; set; }
+
+        [Required(ErrorMessage = "Konum türü belirtilmelidir (Online veya Yüz Yüze).")]
         public string LocationType { get; set; } = string.Empty;
+
+        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Kategori ID numarası girilmelidir.")]
         public int CategoryId { get; set; }
     }
 }

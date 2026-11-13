@@ -70,7 +70,7 @@ namespace EgitimPortali.API.Services
             return new EventDetailDto
             {
                 Id = etkinlik.Id,
-                Slug = etkinlik.Slug, 
+                Slug = etkinlik.Slug,
                 Title = etkinlik.Title,
                 Description = etkinlik.Description,
                 StartDate = etkinlik.StartDate,
@@ -84,6 +84,11 @@ namespace EgitimPortali.API.Services
         public async Task<EventDetailDto> EtkinlikEkleAsync(EventCreateDto dto)
         {
             _logger.LogInformation("Yeni etkinlik ekleme işlemi başlatıldı. Başlık: {EventTitle}", dto.Title);
+
+            if (dto.StartDate < DateTime.Now)
+            {
+                throw new EgitimPortali.API.Middlewares.BusinessException("Hata: Etkinlik tarihi geçmiş bir zaman olmamalıdır.");
+            }
 
             var newEvent = new Event
             {
@@ -102,7 +107,7 @@ namespace EgitimPortali.API.Services
             return new EventDetailDto
             {
                 Id = newEvent.Id,
-                Slug = newEvent.Slug, 
+                Slug = newEvent.Slug,
                 Title = newEvent.Title,
                 Description = newEvent.Description,
                 StartDate = newEvent.StartDate,
@@ -114,6 +119,11 @@ namespace EgitimPortali.API.Services
         public async Task<bool> EtkinlikGuncelleAsync(int id, EventUpdateDto dto)
         {
             _logger.LogInformation("{EventId} numaralı etkinlik güncellemesi başlatıldı.", id);
+
+            if (dto.StartDate < DateTime.Now)
+            {
+                throw new EgitimPortali.API.Middlewares.BusinessException("Hata: Etkinlik tarihi geçmiş bir zaman olmamalıdır.");
+            }
 
             var existingEvent = await _repository.IdIleGetirAsync(id);
             if (existingEvent == null)

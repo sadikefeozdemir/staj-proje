@@ -1,37 +1,40 @@
 using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
 using EgitimPortali.API.DTOs;
-using EgitimPortali.API.Services;
+using EgitimPortali.Core.Models;
+using EgitimPortali.Core;
+using System;
+using System.Threading.Tasks;
 
 namespace EgitimPortali.API.Controllers
 {
-    [Route("api/[controller]")]
     [ApiController]
+    [Route("api/contact")]
     public class ContactMessagesController : ControllerBase
     {
-        private readonly IContactMessageService _contactMessageService;
+        private readonly AppDbContext _context;
 
-        public ContactMessagesController(IContactMessageService contactMessageService)
+        public ContactMessagesController(AppDbContext context)
         {
-            _contactMessageService = contactMessageService;
-        }
-
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(int id)
-        {
-            var message = await _contactMessageService.GetByIdAsync(id);
-            if (message == null)
-            {
-                return NotFound();
-            }
-            return Ok(message);
+            _context = context;
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] CreateContactMessageDto newDto)
+        public async Task<IActionResult> SendMessage([FromBody] CreateContactMessageDto dto)
         {
-            var createdMessage = await _contactMessageService.CreateMessageAsync(newDto);
-            return Ok(createdMessage);
+            var yeniMesaj = new ContactMessage
+            {
+                SenderName = dto.SenderName,
+                SenderEmail = dto.SenderEmail,
+                Subject = dto.Subject,
+                Message = dto.Message,
+                CreatedAt = DateTime.UtcNow,
+                IsRead = false
+            };
+
+            await _context.ContactMessages.AddAsync(yeniMesaj);
+            await _context.SaveChangesAsync();
+
+            return StatusCode(201, new { message = "Mesajınız alındı ve veritabanına kaydedildi." });
         }
     }
 }

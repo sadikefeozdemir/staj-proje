@@ -1,18 +1,10 @@
-﻿using System;
-
-namespace EgitimPortali.Core.Models
+﻿public class Announcement
 {
-    public class Announcement
-    {
-        public int Id { get; set; }
+    public int Id { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public string Content { get; set; } = string.Empty;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public bool IsActive { get; set; } = true;
 
-        public int CategoryId { get; set; }
-
-        public string Title { get; set; } = string.Empty;
-        public string Content { get; set; } = string.Empty;
-        public DateTime CreatedAt { get; set; }
-        public bool IsActive { get; set; }
-
-        public bool IsDeleted { get; set; }
-    }
+    public string Category { get; set; } = "Genel";
 }
