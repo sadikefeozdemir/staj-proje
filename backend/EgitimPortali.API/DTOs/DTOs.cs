@@ -19,11 +19,17 @@ namespace EgitimPortali.API.DTOs
         [Required(ErrorMessage = "Başlangıç tarihi zorunludur.")]
         public DateTime StartDate { get; set; }
 
+        [Required(ErrorMessage = "Bitiş tarihi zorunludur.")]
+        public DateTime EndDate { get; set; }
+
         [Required(ErrorMessage = "Konum türü belirtilmelidir (Online veya Yüz Yüze).")]
         public string LocationType { get; set; } = string.Empty;
 
         [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Kategori ID numarası girilmelidir.")]
         public int CategoryId { get; set; }
+
+        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Düzenleyen Birim ID numarası girilmelidir.")]
+        public int OrganizerUnitId { get; set; }
     }
 
     public class EventDetailDto
@@ -73,7 +79,6 @@ namespace EgitimPortali.API.DTOs
         public DateTime CreatedAt { get; set; }
         public bool IsActive { get; set; }
 
-        // Frontend'in duyuruyu hangi kategoride filtreleyeceğini bilmesi için eklendi
         public int CategoryId { get; set; }
         public string CategoryName { get; set; } = string.Empty;
     }
@@ -90,7 +95,6 @@ namespace EgitimPortali.API.DTOs
 
         public bool IsActive { get; set; } = true;
 
-        // Kategori butonlarıyla eşleşmesi için eklendi (Zorunlu alan)
         [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Kategori ID numarası girilmelidir.")]
         public int CategoryId { get; set; }
     }
@@ -149,10 +153,16 @@ namespace EgitimPortali.API.DTOs
         [Required(ErrorMessage = "Başlangıç tarihi zorunludur.")]
         public DateTime StartDate { get; set; }
 
+        [Required(ErrorMessage = "Bitiş tarihi zorunludur.")]
+        public DateTime EndDate { get; set; }
+
         [Required(ErrorMessage = "Konum türü belirtilmelidir (Online veya Yüz Yüze).")]
         public string LocationType { get; set; } = string.Empty;
 
         [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Kategori ID numarası girilmelidir.")]
         public int CategoryId { get; set; }
+
+        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Düzenleyen Birim ID numarası girilmelidir.")]
+        public int OrganizerUnitId { get; set; }
     }
 }
