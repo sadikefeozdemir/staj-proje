@@ -96,8 +96,10 @@ namespace EgitimPortali.API.Services
                 Slug = dto.Slug,
                 Description = dto.Description,
                 StartDate = dto.StartDate,
+                EndDate = dto.EndDate,               // EKLENDİ
                 LocationType = dto.LocationType,
-                CategoryId = dto.CategoryId
+                CategoryId = dto.CategoryId,
+                OrganizerUnitId = dto.OrganizerUnitId // EKLENDİ
             };
 
             await _repository.EtkinlikEkleAsync(newEvent);
@@ -111,6 +113,7 @@ namespace EgitimPortali.API.Services
                 Title = newEvent.Title,
                 Description = newEvent.Description,
                 StartDate = newEvent.StartDate,
+                EndDate = newEvent.EndDate,          // EKLENDİ
                 LocationType = newEvent.LocationType,
                 Quota = newEvent.Quota ?? 0
             };
@@ -135,8 +138,10 @@ namespace EgitimPortali.API.Services
             existingEvent.Title = dto.Title;
             existingEvent.Description = dto.Description;
             existingEvent.StartDate = dto.StartDate;
+            existingEvent.EndDate = dto.EndDate;               
             existingEvent.LocationType = dto.LocationType;
             existingEvent.CategoryId = dto.CategoryId;
+            existingEvent.OrganizerUnitId = dto.OrganizerUnitId; 
 
             await _repository.EtkinlikGuncelleAsync(existingEvent);
 
