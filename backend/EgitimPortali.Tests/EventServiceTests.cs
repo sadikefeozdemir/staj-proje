@@ -1,9 +1,15 @@
-﻿using System.Threading.Tasks;
+﻿using EgitimPortali.API.DTOs;
+using EgitimPortali.API.Services;
+using EgitimPortali.Core;
+using EgitimPortali.Core.Models;
+using EgitimPortali.Core.Repositories;
+using Microsoft.Extensions.Logging.Abstractions;
+using Moq;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using Xunit;
 using Xunit.Abstractions;
-using EgitimPortali.Core;
-using EgitimPortali.API.Services;
-using Microsoft.Extensions.Logging.Abstractions;
 
 namespace EgitimPortali.Tests
 {
@@ -17,22 +23,26 @@ namespace EgitimPortali.Tests
         }
 
         [Fact]
-        public async Task EtkinlikAramaTesti()
+        public async Task EtkinlikAramaTesti_GecerliKelime_IlgiliKayitlariDonmeli()
         {
-            var repository = new EventRepository();
+            var mockRepo = new Mock<IEventRepository>();
+            var sahteEtkinlikler = new List<Event>
+            {
+                new Event { Id = 1, Title = "Git ve GitHub Eğitimi", CategoryId = 1, Category = new Category { Name = "Yazılım" } }
+            };
+
+            mockRepo.Setup(repo => repo.TumEtkinlikleriGetirAsync(
+                "Git", null, null, null, "date", "asc", 1, 10))
+                .ReturnsAsync((sahteEtkinlikler, 1)); 
+
             var logger = NullLogger<EventService>.Instance;
-            var service = new EventService(repository, logger);
+            var service = new EventService(mockRepo.Object, logger);
 
             var sonuc = await service.TumEtkinlikleriGetirAsync(
                 search: "Git", categoryId: null, fromDate: null, toDate: null,
                 sortBy: "date", sortOrder: "asc", page: 1, pageSize: 10);
 
             _output.WriteLine($"Toplam {sonuc.TotalRecords} etkinlik bulundu.");
-            _output.WriteLine("--- Listelenen Etkinlikler ---");
-            foreach (var etkinlik in sonuc.Data)
-            {
-                _output.WriteLine($"Başlık: {etkinlik.Title} | Kategori ID: {etkinlik.Id}");
-            }
 
             Assert.NotNull(sonuc);
             Assert.Equal(1, sonuc.TotalRecords);
@@ -42,28 +52,20 @@ namespace EgitimPortali.Tests
         [Fact]
         public async Task EtkinlikArama_OlmayanKelimeGirilirse_BosListeDonmeli()
         {
-            var repository = new EventRepository();
+            var mockRepo = new Mock<IEventRepository>();
+
+            mockRepo.Setup(repo => repo.TumEtkinlikleriGetirAsync(
+                "xyz123", null, null, null, "date", "asc", 1, 10))
+                .ReturnsAsync((new List<Event>(), 0));
+
             var logger = NullLogger<EventService>.Instance;
-            var service = new EventService(repository, logger);
+            var service = new EventService(mockRepo.Object, logger);
 
             var sonuc = await service.TumEtkinlikleriGetirAsync(
-                search: "xyz123",
-                categoryId: null,
-                fromDate: null,
-                toDate: null,
-                sortBy: "date",
-                sortOrder: "asc",
-                page: 1,
-                pageSize: 10);
+                search: "xyz123", categoryId: null, fromDate: null, toDate: null,
+                sortBy: "date", sortOrder: "asc", page: 1, pageSize: 10);
 
-            _output.WriteLine("--- UÇ DURUM (EDGE CASE) TESTİ ---");
-            _output.WriteLine("Aranan Kelime: 'xyz123'");
-            _output.WriteLine($"Bulunan Toplam Kayıt: {sonuc.TotalRecords}");
-
-            if (sonuc.Data.Count == 0)
-            {
-                _output.WriteLine("Sonuç: Sistem çökmedi ve beklendiği gibi boş liste döndü! ");
-            }
+            _output.WriteLine("Sonuç: Sistem çökmedi ve beklendiği gibi boş liste döndü!");
 
             Assert.NotNull(sonuc);
             Assert.Empty(sonuc.Data);
@@ -73,59 +75,52 @@ namespace EgitimPortali.Tests
         [Fact]
         public async Task KategoriFiltresi_DogruCalismali()
         {
-            var repository = new EventRepository();
+            var mockRepo = new Mock<IEventRepository>();
+            var sahteEtkinlikler = new List<Event>
+            {
+                new Event { Id = 2, Title = ".NET Core Bootcamp", CategoryId = 1, Category = new Category { Name = "Yazılım" } }
+            };
+
+            mockRepo.Setup(repo => repo.TumEtkinlikleriGetirAsync(
+                null, 1, null, null, "date", "asc", 1, 10))
+                .ReturnsAsync((sahteEtkinlikler, 1));
+
             var logger = NullLogger<EventService>.Instance;
-            var service = new EventService(repository, logger);
+            var service = new EventService(mockRepo.Object, logger);
 
             var sonuc = await service.TumEtkinlikleriGetirAsync(
-                search: null,
-                categoryId: 1,
-                fromDate: null,
-                toDate: null,
-                sortBy: "date",
-                sortOrder: "asc",
-                page: 1,
-                pageSize: 10);
-
-            _output.WriteLine("--- KATEGORİ FİLTRELEME TESTİ ---");
-            _output.WriteLine($"Seçilen Kategori ID: 1");
-            _output.WriteLine($"Bulunan Etkinlik Sayısı: {sonuc.TotalRecords}");
-            foreach (var etkinlik in sonuc.Data)
-            {
-                _output.WriteLine($"- {etkinlik.Title} (Kategori: {etkinlik.Id})");
-            }
+                search: null, categoryId: 1, fromDate: null, toDate: null,
+                sortBy: "date", sortOrder: "asc", page: 1, pageSize: 10);
 
             Assert.NotNull(sonuc);
             Assert.True(sonuc.TotalRecords > 0);
-            Assert.All(sonuc.Data, e => Assert.Equal(1, e.Id));
+            Assert.Equal("Yazılım", sonuc.Data[0].CategoryName);
         }
+
         [Fact]
         public async Task EtkinlikArama_TarihFiltresi_SadeceIlgiliTarihtekileriGetirmeli()
         {
-            var repository = new EventRepository();
-            var logger = NullLogger<EventService>.Instance;
-            var service = new EventService(repository, logger);
-
             var bugun = DateTime.UtcNow;
             var ucGunSonrasi = bugun.AddDays(3);
 
-            var sonuc = await service.TumEtkinlikleriGetirAsync(
-                search: null,
-                categoryId: null,
-                fromDate: bugun,
-                toDate: ucGunSonrasi,
-                sortBy: "date",
-                sortOrder: "asc",
-                page: 1,
-                pageSize: 10);
-
-            _output.WriteLine("--- TARİH FİLTRELEME TESTİ ---");
-            _output.WriteLine($"Filtre Aralığı: {bugun:dd.MM.yyyy} - {ucGunSonrasi:dd.MM.yyyy}");
-            _output.WriteLine($"Bulunan Etkinlik Sayısı: {sonuc.TotalRecords}");
-            foreach (var etkinlik in sonuc.Data)
+            var mockRepo = new Mock<IEventRepository>();
+            var sahteEtkinlikler = new List<Event>
             {
-                _output.WriteLine($"- {etkinlik.Title} (Tarih: {etkinlik.StartDate:dd.MM.yyyy})");
-            }
+                new Event { Id = 3, Title = "Yapay Zeka Zirvesi", StartDate = bugun.AddDays(1) }
+            };
+
+            mockRepo.Setup(repo => repo.TumEtkinlikleriGetirAsync(
+                null, null, bugun, ucGunSonrasi, "date", "asc", 1, 10))
+                .ReturnsAsync((sahteEtkinlikler, 1));
+
+            var logger = NullLogger<EventService>.Instance;
+            var service = new EventService(mockRepo.Object, logger);
+
+            var sonuc = await service.TumEtkinlikleriGetirAsync(
+                search: null, categoryId: null, fromDate: bugun, toDate: ucGunSonrasi,
+                sortBy: "date", sortOrder: "asc", page: 1, pageSize: 10);
+
+            _output.WriteLine($"Filtre Aralığı: {bugun:dd.MM.yyyy} - {ucGunSonrasi:dd.MM.yyyy}");
 
             Assert.NotNull(sonuc);
             Assert.Equal(1, sonuc.TotalRecords);

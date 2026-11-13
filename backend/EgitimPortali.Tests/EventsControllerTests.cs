@@ -2,7 +2,6 @@
 using EgitimPortali.API.DTOs;
 using EgitimPortali.API.Services;
 using EgitimPortali.Core;
-using EgitimPortali.Core.Models;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using System;
@@ -46,9 +45,9 @@ namespace EgitimPortali.Tests
 
             var controller = new EventsController(mockService.Object);
 
-            var sonuc = await controller.GetTumEtkinlikler(null, null, null, null, "date", "asc", 1, 20);
+            var sonuc = await controller.GetAll(null, null, null, null, "date", "asc", 1, 20);
 
-            var okResult = Assert.IsType<OkObjectResult>(sonuc.Result);
+            var okResult = Assert.IsType<OkObjectResult>(sonuc);
             var donenVeri = Assert.IsType<PagedResponse<EventListDto>>(okResult.Value);
 
             Assert.NotNull(donenVeri);
@@ -64,38 +63,48 @@ namespace EgitimPortali.Tests
             var mockService = new Mock<IEventService>();
 
             mockService
-                .Setup(service => service.SlugIleGetirAsync("olmayan-slug"))
-                .ReturnsAsync((EventDetailDto?)null);
+                .Setup(service => service.IdIleGetirAsync(It.IsAny<int>()))
+                .ReturnsAsync((EgitimPortali.Core.Models.Event?)null);
 
             var controller = new EventsController(mockService.Object);
 
-            var sonuc = await controller.GetEtkinlikBySlug("olmayan-slug");
+            var sonuc = await controller.GetById(999);
 
-            var actionResult = Assert.IsType<ActionResult<EventDetailDto>>(sonuc);
-            var notFoundResult = Assert.IsType<NotFoundObjectResult>(actionResult.Result);
-
+            var notFoundResult = Assert.IsType<NotFoundObjectResult>(sonuc);
             Assert.Equal(404, notFoundResult.StatusCode);
             _output.WriteLine("-> Test başarılı: Beklenen 404 Not Found döndü.");
         }
 
         [Fact]
-        public async Task GecersizModelGönderilince_BadRequestDonmeli()
+        public async Task GecerliModelGönderilince_CreatedAtActionDonmeli()
         {
-            _output.WriteLine("-> Geçersiz model testi başlatılıyor...");
+            _output.WriteLine("-> Geçerli model testi başlatılıyor...");
             var mockService = new Mock<IEventService>();
-            var controller = new EventsController(mockService.Object);
 
-            var yeniEtkinlik = new EventCreateDto
+            var yeniEtkinlikDto = new EventCreateDto
             {
                 Title = "Test Etkinlik",
                 Slug = "test-etkinlik",
-                StartDate = DateTime.Now.AddDays(1)
+                StartDate = DateTime.UtcNow.AddDays(1)
             };
 
-            var sonuc = await controller.EtkinlikOlustur(yeniEtkinlik);
+            var sahteDonus = new EventDetailDto
+            {
+                Id = 5,
+                Title = "Test Etkinlik"
+            };
+
+            mockService
+                .Setup(service => service.EtkinlikEkleAsync(It.IsAny<EventCreateDto>()))
+                .ReturnsAsync(sahteDonus);
+
+            var controller = new EventsController(mockService.Object);
+
+            var sonuc = await controller.Create(yeniEtkinlikDto);
 
             var createdResult = Assert.IsType<CreatedAtActionResult>(sonuc);
-            Assert.Equal(nameof(controller.GetEtkinlikBySlug), createdResult.ActionName);
+            Assert.Equal(nameof(controller.GetById), createdResult.ActionName);
+            Assert.Equal(5, createdResult.RouteValues?["id"]);
             _output.WriteLine("-> Test başarıyla tamamlandı.");
         }
     }
