@@ -23,7 +23,7 @@ namespace EgitimPortali.API.Controllers
         public async Task<IActionResult> GetAll([FromQuery] string? search, [FromQuery] string? category)
         {
             var duyurular = await _announcementService.TumDuyurulariGetirAsync(search, category);
-            return Ok(duyurular);
+            return Ok(duyurular);   
         }
 
         [HttpPost]

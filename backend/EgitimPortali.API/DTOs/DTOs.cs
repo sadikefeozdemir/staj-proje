@@ -1,8 +1,11 @@
+
 using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace EgitimPortali.API.DTOs
 {
+    // ETKİNLİK OLUŞTURMA DTO
+    // ETKİNLİK OLUŞTURMA DTO
     public class EventCreateDto
     {
         [Required(ErrorMessage = "Etkinlik başlığı zorunludur.")]
@@ -22,16 +25,24 @@ namespace EgitimPortali.API.DTOs
         [Required(ErrorMessage = "Bitiş tarihi zorunludur.")]
         public DateTime EndDate { get; set; }
 
-        [Required(ErrorMessage = "Konum türü belirtilmelidir (Online veya Yüz Yüze).")]
+        [Required(ErrorMessage = "Konum türü belirtilmelidir.")]
         public string LocationType { get; set; } = string.Empty;
 
-        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Kategori ID numarası girilmelidir.")]
+        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Kategori ID girilmelidir.")]
         public int CategoryId { get; set; }
 
-        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Düzenleyen Birim ID numarası girilmelidir.")]
+        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Düzenleyen Birim ID girilmelidir.")]
         public int OrganizerUnitId { get; set; }
+
+        // --- EKSİK OLAN VE NULL GELEN ALANLARI BURAYA EKLEDİK ---
+        public string? PhysicalAddress { get; set; }
+
+        public string? OnlineMeetingUrl { get; set; }
+
+        public int? Quota { get; set; }
     }
 
+    // ETKİNLİK DETAY DTO
     public class EventDetailDto
     {
         public int Id { get; set; }
@@ -45,6 +56,7 @@ namespace EgitimPortali.API.DTOs
         public string? OrganizerUnitName { get; set; }
     }
 
+    // ETKİNLİK LİSTE DTO
     public class EventListDto
     {
         public int Id { get; set; }
@@ -55,6 +67,7 @@ namespace EgitimPortali.API.DTOs
         public string? OrganizerUnitName { get; set; }
     }
 
+    // KATEGORİ DTO
     public class CategoryDto
     {
         public int Id { get; set; }
@@ -62,6 +75,7 @@ namespace EgitimPortali.API.DTOs
         public bool IsActive { get; set; }
     }
 
+    // KATEGORİ OLUŞTURMA DTO
     public class CreateCategoryDto
     {
         [Required(ErrorMessage = "Kategori adı zorunludur.")]
@@ -71,6 +85,7 @@ namespace EgitimPortali.API.DTOs
         public bool IsActive { get; set; } = true;
     }
 
+    // DUYURU DTO
     public class AnnouncementDto
     {
         public int Id { get; set; }
@@ -78,27 +93,28 @@ namespace EgitimPortali.API.DTOs
         public string Content { get; set; } = string.Empty;
         public DateTime CreatedAt { get; set; }
         public bool IsActive { get; set; }
-
         public int CategoryId { get; set; }
         public string CategoryName { get; set; } = string.Empty;
     }
 
+    // DUYURU OLUŞTURMA DTO
     public class CreateAnnouncementDto
     {
         [Required(ErrorMessage = "Duyuru başlığı zorunludur.")]
-        [StringLength(150, MinimumLength = 3, ErrorMessage = "Başlık 3 ile 150 karakter arasında olmalıdır.")]
+        [StringLength(150, MinimumLength = 3)]
         public string Title { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Duyuru içeriği zorunludur.")]
-        [MinLength(10, ErrorMessage = "Duyuru içeriği en az 10 karakter olmalıdır.")]
+        [MinLength(10)]
         public string Content { get; set; } = string.Empty;
 
         public bool IsActive { get; set; } = true;
 
-        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Kategori ID numarası girilmelidir.")]
+        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir duyuru kategorisi seçilmelidir.")]
         public int CategoryId { get; set; }
     }
 
+    // İLETİŞİM MESAJI DTO
     public class ContactMessageDto
     {
         public int Id { get; set; }
@@ -110,6 +126,7 @@ namespace EgitimPortali.API.DTOs
         public bool IsRead { get; set; }
     }
 
+    // İLETİŞİM MESAJI OLUŞTURMA DTO
     public class CreateContactMessageDto
     {
         [Required(ErrorMessage = "Gönderici adı zorunludur.")]
@@ -127,19 +144,22 @@ namespace EgitimPortali.API.DTOs
 
         [Required(ErrorMessage = "Mesaj alanı zorunludur.")]
         [MinLength(10, ErrorMessage = "Mesaj alanı en az 10 karakter olmalıdır.")]
-        [MaxLength(2000, ErrorMessage = "Mesaj alanı en fazla 2000 karakter olabilir.")]
+        [MaxLength(2000, ErrorMessage = "Mesaj alanı en fazla 2000 karakter olmalıdır.")]
         public string Message { get; set; } = string.Empty;
     }
 
+    // KATEGORİ LİSTE DTO
     public class CategoryListDto
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
     }
 
+    // ETKİNLİK GÜNCELLEME DTO
+    // ETKİNLİK GÜNCELLEME DTO
     public class EventUpdateDto
     {
-        [Required(ErrorMessage = "Güncellenecek etkinlik ID numarası zorunludur.")]
+        [Required(ErrorMessage = "Güncellenecek etkinlik ID zorunludur.")]
         public int Id { get; set; }
 
         [Required(ErrorMessage = "Etkinlik başlığı zorunludur.")]
@@ -156,13 +176,18 @@ namespace EgitimPortali.API.DTOs
         [Required(ErrorMessage = "Bitiş tarihi zorunludur.")]
         public DateTime EndDate { get; set; }
 
-        [Required(ErrorMessage = "Konum türü belirtilmelidir (Online veya Yüz Yüze).")]
+        [Required(ErrorMessage = "Konum türü belirtilmelidir.")]
         public string LocationType { get; set; } = string.Empty;
 
-        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Kategori ID numarası girilmelidir.")]
+        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Kategori ID girilmelidir.")]
         public int CategoryId { get; set; }
 
-        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Düzenleyen Birim ID numarası girilmelidir.")]
+        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir Düzenleyen Birim ID girilmelidir.")]
         public int OrganizerUnitId { get; set; }
+
+        // Eklenen alanlar:
+        public string? PhysicalAddress { get; set; }
+        public string? OnlineMeetingUrl { get; set; }
+        public int? Quota { get; set; }
     }
 }

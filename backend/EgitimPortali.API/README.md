@@ -56,5 +56,5 @@ Bu proje Docker yerine doğrudan yerel MySQL sunucusu üzerinde çalışacak şe
 Projeyi çalıştırmadan önce `appsettings.Development.json` dosyanızdaki `DefaultConnection` değerini kendi MySQL bilgilerinize göre güncelleyin:
 ```json
 "ConnectionStrings": {
-  "DefaultConnection": "Server=127.0.0.1;Port=3306;Database=etkinlik;Uid=root;Pwd=<Sifreniz>;"
+  "DefaultConnection": "Server=127.0.0.1;Port=3306;Database=etkinlik;Uid=root;Pwd=<Negaxy??!!038.>;"
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -22,12 +23,12 @@ namespace EgitimPortali.API.Services
         {
             var kategoriListesi = await _categoryRepository.GetAllAsync();
 
-            
             IEnumerable<Category> filtrelenmis = kategoriListesi.Where(c => !c.IsDeleted);
 
             if (!string.IsNullOrWhiteSpace(filtreKategori))
             {
-                filtrelenmis = filtrelenmis.Where(c => c.Name.Contains(filtreKategori.Trim(), StringComparison.OrdinalIgnoreCase));
+                filtrelenmis = filtrelenmis.Where(c =>
+                    c.Name.Contains(filtreKategori.Trim(), StringComparison.OrdinalIgnoreCase));
             }
 
             if (aktifMi.HasValue)
@@ -51,6 +52,7 @@ namespace EgitimPortali.API.Services
             }
 
             var mevcutKategori = _categoryRepository.GetByName(yeniKategoriDto.Name.Trim());
+
             if (mevcutKategori != null && !mevcutKategori.IsDeleted)
             {
                 return (false, 409, "Bu isimde bir kategori zaten mevcut.", null);
@@ -73,6 +75,34 @@ namespace EgitimPortali.API.Services
             };
 
             return (true, 201, null, sonucDto);
+        }
+
+        public async Task<(bool Basarili, int DurumKodu, string? HataMesaji)> KategoriGuncelleAsync(int id, CreateCategoryDto kategoriDto)
+        {
+            if (kategoriDto == null || string.IsNullOrWhiteSpace(kategoriDto.Name))
+            {
+                return (false, 400, "Kategori adı boş bırakılamaz.");
+            }
+
+            var kategori = await _categoryRepository.IdIleGetirAsync(id);
+
+            if (kategori == null)
+            {
+                return (false, 404, "Kategori bulunamadı.");
+            }
+
+            var mevcutKategori = _categoryRepository.GetByName(kategoriDto.Name.Trim());
+
+            if (mevcutKategori != null && mevcutKategori.Id != id)
+            {
+                return (false, 409, "Bu isimde başka bir kategori zaten mevcut.");
+            }
+
+            kategori.Name = kategoriDto.Name.Trim();
+
+            await _categoryRepository.UpdateAsync(kategori);
+
+            return (true, 200, null);
         }
 
         public async Task<bool> KategoriSilAsync(int id)
