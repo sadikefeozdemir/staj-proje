@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 using System.Collections.Generic;
@@ -20,7 +21,9 @@ namespace EgitimPortali.API.Controllers
 
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<IActionResult> KategorileriListele([FromQuery] string? filtreKategori, [FromQuery] bool? aktifMi)
+        public async Task<IActionResult> KategorileriListele(
+            [FromQuery] string? filtreKategori,
+            [FromQuery] bool? aktifMi)
         {
             var kategoriler = await _categoryService.KategorileriListeleAsync(filtreKategori, aktifMi);
             return Ok(kategoriler);
@@ -43,7 +46,36 @@ namespace EgitimPortali.API.Controllers
                     return Conflict(sonuc.HataMesaji);
             }
 
-            return CreatedAtAction(nameof(KategorileriListele), new { id = sonuc.EklenenKategori!.Id }, sonuc.EklenenKategori);
+            return CreatedAtAction(
+                nameof(KategorileriListele),
+                new { id = sonuc.EklenenKategori!.Id },
+                sonuc.EklenenKategori);
+        }
+
+        [HttpPut("{id:int}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
+        public async Task<IActionResult> KategoriGuncelle(
+            int id,
+            [FromBody] CreateCategoryDto kategoriDto)
+        {
+            var sonuc = await _categoryService.KategoriGuncelleAsync(id, kategoriDto);
+
+            if (!sonuc.Basarili)
+            {
+                if (sonuc.DurumKodu == 400)
+                    return BadRequest(sonuc.HataMesaji);
+
+                if (sonuc.DurumKodu == 404)
+                    return NotFound(sonuc.HataMesaji);
+
+                if (sonuc.DurumKodu == 409)
+                    return Conflict(sonuc.HataMesaji);
+            }
+
+            return Ok("Kategori başarıyla güncellendi.");
         }
 
         [HttpDelete("{id:int}")]

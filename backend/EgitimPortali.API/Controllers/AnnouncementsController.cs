@@ -31,8 +31,15 @@ namespace EgitimPortali.API.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> Create([FromBody] CreateAnnouncementDto dto)
         {
-            await _announcementService.DuyuruEkleAsync(dto);
-            return StatusCode(201, new { message = "Duyuru veritabanına başarıyla eklendi." });
+            try
+            {
+                await _announcementService.DuyuruEkleAsync(dto);
+                return StatusCode(201, new { message = "Duyuru veritabanına başarıyla eklendi." });
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
         }
     }
 }
