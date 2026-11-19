@@ -19,7 +19,6 @@ namespace EgitimPortali.API.Services
             _context = context;
         }
 
-        // Tüm duyuruları getir ve kategoriye göre filtrele
         public async Task<List<AnnouncementDto>> TumDuyurulariGetirAsync(
             string? search = null,
             string? category = null)
@@ -61,7 +60,6 @@ namespace EgitimPortali.API.Services
                 .ToListAsync();
         }
 
-        // ID ile duyuru getir
         public async Task<AnnouncementDto?> IdIleGetirAsync(int id)
         {
             return await _context.Announcements
@@ -80,7 +78,6 @@ namespace EgitimPortali.API.Services
                 .FirstOrDefaultAsync();
         }
 
-        // Yeni duyuru ekle
         public async Task<AnnouncementDto> DuyuruEkleAsync(
             CreateAnnouncementDto createDto)
         {
