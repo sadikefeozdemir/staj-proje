@@ -6,6 +6,7 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <title>Duyurular - Eğitim ve Etkinlik Portalı</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="css/announcements.css">
 </head>
 <body>
@@ -32,28 +33,26 @@
     </header>
 
     <main class="page-content">
-        <section class="page-intro" aria-labelledby="announcements-title">
-            <div class="page-intro-heading">
-                <p class="eyebrow">Portalden haberler</p>
-                <h1 id="announcements-title">Güncel Duyurular</h1>
-                <p>Kulüp başvuruları, proje teslimleri ve yaklaşan etkinliklerle ilgili duyuruları ara veya kategoriye göre filtrele.</p>
-            </div>
-            <div class="announcement-tools">
-                <label class="sr-only" for="announcement-search">Duyurularda ara</label>
-                <div class="announcement-search">
-                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                    <input id="announcement-search" type="search" placeholder="Duyurularda ara..." autocomplete="off">
-                </div>
-                <div class="announcement-filters" role="group" aria-label="Duyuruları kategoriye göre filtrele">
-                    <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Tümü</button>
-                    <button class="filter-button" type="button" data-filter="Etkinlik" aria-pressed="false">Etkinlik</button>
-                    <button class="filter-button" type="button" data-filter="Genel" aria-pressed="false">Genel</button>
-                    <button class="filter-button" type="button" data-filter="Akademik" aria-pressed="false">Akademik</button>
-                </div>
-            </div>
+        <section class="mb-8 text-center">
+            <h1 id="announcements-title" class="mb-3 bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] bg-clip-text text-3xl font-bold text-transparent">Tüm Duyurular</h1>
+            <p class="mx-auto max-w-2xl text-gray-500">Kulüp başvuruları, proje teslimleri ve yaklaşan etkinliklerle ilgili duyuruları ara veya kategoriye göre filtrele.</p>
         </section>
 
-        <p id="announcement-result-count" class="announcement-result-count" role="status" aria-live="polite"></p>
+        <div class="mb-6">
+            <section class="flex flex-col rounded-2xl border border-slate-300 bg-gradient-to-br from-slate-200 via-blue-100 to-[#748BB8] p-4 shadow-sm" aria-label="Duyuru arama">
+                <label for="announcement-search" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700">Duyurularda ara</label>
+                <input id="announcement-search" type="search" placeholder="Duyuru adı yazın" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-500/20">
+                <div id="announcement-filters" class="mt-4 flex flex-wrap items-center gap-2" aria-label="Duyuru türleri">
+                    <span class="mr-1 text-xs font-semibold uppercase tracking-wider text-slate-700">Duyuru türü:</span>
+                    <button type="button" class="filter-button is-active rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition" data-filter="all" aria-pressed="true">Tümü</button>
+                    <button type="button" class="filter-button rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition" data-filter="Etkinlik" aria-pressed="false">Etkinlik</button>
+                    <button type="button" class="filter-button rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition" data-filter="Genel" aria-pressed="false">Genel</button>
+                    <button type="button" class="filter-button rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition" data-filter="Akademik" aria-pressed="false">Akademik</button>
+                </div>
+                <p id="announcement-result-count" class="mt-3 text-xs text-slate-700" data-empty="false" role="status" aria-live="polite"></p>
+                <p id="announcement-api-status" class="mt-2 text-xs font-semibold text-amber-900" role="status" aria-live="polite"></p>
+            </section>
+        </div>
         <section id="current-announcements" class="announcement-grid" aria-label="Güncel duyurular">
             <article class="announcement-card announcement-card--blue" data-category="Genel">
                 <div class="card-top-line" aria-hidden="true"></div>
@@ -143,10 +142,10 @@
                     </div>
                 </div>
                 <h2>JavaScript ile Web Geliştirme Eğitimi</h2>
-                <p>Web geliştirme eğitiminde JavaScript temellerini öğrenin. Etkinlik 12 Aralık saat 13.30'da Laboratuvar C'de başlayacak.</p>
+                <p>Web geliştirme eğitiminde JavaScript temellerini öğrenin. Etkinlik 15 Aralık saat 13.30'da Laboratuvar C'de başlayacak.</p>
                 <div class="card-footer">
                     <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-                    12 Aralık · 13.30
+                    15 Aralık · 13.30
                 </div>
             </article>
 
@@ -162,10 +161,10 @@
                     </div>
                 </div>
                 <h2>Mobil Uygulama Geliştirme Eğitimi</h2>
-                <p>Mobil uygulama geliştirme eğitiminde yeni teknolojileri keşfedin. 19 Aralık saat 11.00'de Konferans Salonu B'de buluşalım.</p>
+                <p>Mobil uygulama geliştirme eğitiminde yeni teknolojileri keşfedin. 23 Aralık saat 11.00'de Konferans Salonu B'de buluşalım.</p>
                 <div class="card-footer">
                     <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-                    19 Aralık · 11.00
+                    23 Aralık · 11.00
                 </div>
             </article>
 
@@ -190,6 +189,18 @@
         </section>
         <p id="announcement-empty-state" class="announcement-empty-state" hidden>Aramanla eşleşen bir duyuru bulunamadı. Farklı bir kelime veya kategori deneyebilirsin.</p>
     </main>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p class="footer-brand">Eğitim ve Etkinlik Duyuru Portalı</p>
+            <nav class="footer-nav" aria-label="Alt gezinme">
+                <a href="index.html">Anasayfa</a>
+                <a href="events.html">Etkinlikler</a>
+                <a href="duyurular.html" aria-current="page">Duyurular</a>
+                <a href="contact.html">İletişim</a>
+            </nav>
+            <p class="footer-copy">&copy; 2026 Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
     <script src="js/announcements.js"></script>
 </body>
 </html>

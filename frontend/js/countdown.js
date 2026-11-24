@@ -3,13 +3,13 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!countdown) return;
 
   const events = [
-    { title: "Siber Güvenlik", startsAt: "2026-11-28T14:00", capacity: 125, location: "Konferans Salonu C" },
-    { title: "Yazılıma Giriş", startsAt: "2026-12-05T10:00", capacity: 120, location: "Amfi 1" },
-    { title: "JavaScript ile Web Geliştirme", startsAt: "2026-12-12T13:30", capacity: 300, location: "Laboratuvar C" },
-    { title: "Mobil Uygulama Geliştirme", startsAt: "2026-12-19T11:00", capacity: 100, location: "Konferans Salonu B" },
-    { title: "Git & GitHub Eğitimi", startsAt: "2027-01-09T14:00", capacity: 60, location: "Laboratuvar A" },
-    { title: "Mühendislik ve Yazılım Kariyer", startsAt: "2027-01-16T10:00", capacity: 150, location: "Konferans Salonu A" },
-    { title: "Yapay Zeka", startsAt: "2027-01-23T13:00", capacity: 300, location: "Salon 1" }
+    { title: "Siber Güvenlik", category: "Seminer", startsAt: "2026-11-28T14:00", capacity: 125, location: "Konferans Salonu C", description: "Siber güvenliğin temel kavramlarını ve dijital dünyada güvenli kalmanın yollarını keşfedin." },
+    { title: "Yazılıma Giriş", category: "Eğitim", startsAt: "2026-12-05T10:00", capacity: 120, location: "Amfi 1", description: "Yazılım geliştirmeye yeni başlayanlar için temel kavramlar ve ilk uygulama adımları." },
+    { title: "JavaScript ile Web Geliştirme", category: "Eğitim", startsAt: "2026-12-15T13:30", capacity: 300, location: "Laboratuvar C", description: "JavaScript kullanarak etkileşimli web sayfaları oluşturmanın temellerini öğrenin." },
+    { title: "Mobil Uygulama Geliştirme", category: "Eğitim", startsAt: "2026-12-23T11:00", capacity: 100, location: "Konferans Salonu B", description: "Mobil uygulama geliştirme süreçlerini ve güncel araçları tanıtan uygulamalı eğitim." },
+    { title: "Git & GitHub Eğitimi", category: "Atölye", startsAt: "2027-01-09T14:00", capacity: 60, location: "Laboratuvar A", description: "Git ile sürüm kontrolü ve GitHub üzerinde ekip çalışmasının temel adımları." },
+    { title: "Mühendislik ve Yazılım Kariyer", category: "Söyleşi", startsAt: "2027-01-16T10:00", capacity: 150, location: "Konferans Salonu A", description: "Mühendislik ve yazılım alanındaki kariyer yolları üzerine deneyim paylaşımı." },
+    { title: "Yapay Zeka", category: "Konferans", startsAt: "2027-01-23T13:00", capacity: 300, location: "Salon 1", description: "Yapay zeka alanındaki güncel gelişmeleri ve uygulama örneklerini ele alan konferans." }
   ];
   const scheduledEvents = events.map(event => {
     const [date, time] = event.startsAt.split("T");
@@ -20,8 +20,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const title = document.getElementById("countdown-title");
   const dateLabel = document.getElementById("countdown-date");
   const status = document.getElementById("countdown-status");
-  const attendanceEventTitle = document.getElementById("attendance-event-title");
-  const attendanceCount = document.getElementById("attendance-count");
+  const eventLocation = document.getElementById("event-location");
+  const eventCapacity = document.getElementById("event-capacity");
   const units = {
     days: document.getElementById("countdown-days"),
     hours: document.getElementById("countdown-hours"),
@@ -38,6 +38,42 @@ document.addEventListener("DOMContentLoaded", () => {
     hour: "2-digit",
     minute: "2-digit"
   });
+  const detailModal = document.getElementById("event-detail-modal");
+  const modalStatus = document.getElementById("modal-status-message");
+  const modalContent = document.getElementById("modal-content");
+  const closeModalButton = document.getElementById("close-modal-btn");
+  const openEventDetails = event => {
+    if (!detailModal || !modalStatus || !modalContent) return;
+
+    document.getElementById("modal-category").textContent = event.category;
+    document.getElementById("modal-title").textContent = event.title;
+    document.getElementById("modal-date").textContent = `${formatDate.format(event.eventDate)} · ${formatTime.format(event.eventDate)}`;
+    document.getElementById("modal-location").textContent = `${event.location} · Kontenjan: ${event.capacity} kişi`;
+    document.getElementById("modal-description").textContent = event.description;
+    modalStatus.hidden = true;
+    modalContent.classList.remove("hidden");
+    detailModal.classList.remove("hidden");
+    detailModal.classList.add("flex");
+    closeModalButton.focus();
+  };
+  const closeEventDetails = () => {
+    if (!detailModal) return;
+    detailModal.classList.add("hidden");
+    detailModal.classList.remove("flex");
+  };
+
+  if (closeModalButton) {
+    closeModalButton.addEventListener("click", closeEventDetails);
+  }
+  if (detailModal) {
+    detailModal.addEventListener("click", event => {
+      if (event.target === detailModal) closeEventDetails();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeEventDetails();
+    });
+  }
+
   const featuredEventList = document.getElementById("featured-event-list");
   if (featuredEventList) {
     const upcomingEvents = scheduledEvents
@@ -67,10 +103,11 @@ document.addEventListener("DOMContentLoaded", () => {
         details.className = "mt-3 text-sm text-slate-600";
         details.textContent = `${event.location} · Kontenjan: ${event.capacity} kişi`;
 
-        const link = document.createElement("a");
+        const link = document.createElement("button");
+        link.type = "button";
         link.className = "mt-5 inline-flex w-fit items-center gap-2 text-sm font-semibold text-blue-900 transition hover:text-blue-700";
-        link.href = "events.html";
         link.textContent = "Etkinlik detayları";
+        link.addEventListener("click", () => openEventDetails(event));
 
         card.append(date, eventTitle, details, link);
         featuredEventList.append(card);
@@ -101,16 +138,16 @@ document.addEventListener("DOMContentLoaded", () => {
       title.textContent = "Yaklaşan etkinlik bulunmuyor";
       dateLabel.textContent = "";
       status.textContent = "";
-      attendanceEventTitle.textContent = "Yaklaşan etkinlik bulunmuyor";
-      attendanceCount.textContent = "";
+      if (eventLocation) eventLocation.textContent = "Belirtilmedi";
+      if (eventCapacity) eventCapacity.textContent = "Belirtilmedi";
       document.getElementById("countdown-timer").hidden = true;
       return;
     }
 
     document.getElementById("countdown-timer").hidden = false;
     title.textContent = nextEvent.title;
-    attendanceEventTitle.textContent = nextEvent.title;
-    attendanceCount.textContent = `${nextEvent.capacity} kişi`;
+    if (eventLocation) eventLocation.textContent = nextEvent.location;
+    if (eventCapacity) eventCapacity.textContent = `${nextEvent.capacity} kişi`;
     dateLabel.textContent = `${formatDate.format(nextEvent.eventDate)} · ${formatTime.format(nextEvent.eventDate)}`;
 
     const remainingSeconds = Math.max(
@@ -208,9 +245,26 @@ document.addEventListener("DOMContentLoaded", () => {
       if (selectedEvents.length === 0) {
         calendarSelection.textContent = `${formatDay.format(selectedDate)} için planlanmış etkinlik yok.`;
       } else {
-        calendarSelection.textContent = selectedEvents
-          .map(event => `${formatTime.format(event.eventDate)} · ${event.title}`)
-          .join("  |  ");
+        calendarSelection.replaceChildren();
+        const eventList = document.createElement("div");
+        eventList.className = "space-y-2";
+        selectedEvents.forEach(event => {
+          const eventItem = document.createElement("div");
+          eventItem.className = "flex flex-wrap items-center justify-between gap-2";
+
+          const eventLabel = document.createElement("span");
+          eventLabel.textContent = `${formatTime.format(event.eventDate)} · ${event.title}`;
+
+          const detailsButton = document.createElement("button");
+          detailsButton.type = "button";
+          detailsButton.className = "font-semibold text-blue-900 underline underline-offset-2 transition hover:text-blue-700";
+          detailsButton.textContent = "Etkinlik detayları";
+          detailsButton.addEventListener("click", () => openEventDetails(event));
+
+          eventItem.append(eventLabel, detailsButton);
+          eventList.append(eventItem);
+        });
+        calendarSelection.append(eventList);
       }
     };
 

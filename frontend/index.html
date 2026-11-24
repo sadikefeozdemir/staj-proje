@@ -17,9 +17,9 @@
 </head>
 <body class="min-h-screen bg-gradient-to-br from-[#F8FAFC] via-slate-100 to-slate-200 font-sans text-slate-800">
     <nav class="w-full bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] shadow-sm px-6 py-4">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
 
-            <div class="flex items-center gap-3">
+            <div class="flex min-w-0 flex-1 items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] flex items-center justify-center font-bold text-white text-xl shadow-md shadow-blue-900/30">
                     <i class="fa-solid fa-graduation-cap"></i>
                 </div>
@@ -31,32 +31,39 @@
 
             <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
                 <li>
-                    <a href="index.html" class="text-slate-200 font-bold transition-colors hover:text-white">Anasayfa</a>
+                    <a href="index.html" aria-current="page" class="font-bold text-white underline decoration-2 underline-offset-8">Anasayfa</a>
                 </li>
                 <li>
                     <a href="events.html" class="text-slate-200 font-bold transition-colors hover:text-white">Etkinlikler</a>
                 </li>
 
                 <li>
-                    <a href="duyurular.html" class="text-slate-200 font-bold transition-colors hover:text-white">Duyurular</a>
+                    <a href="duyurular.html" class="text-slate-200 font-bold transition-colors hover:text-white hover:underline hover:decoration-2 hover:underline-offset-8">Duyurular</a>
                 </li>
                 <li>
                     <a href="contact.html" class="text-slate-200 font-bold transition-colors hover:text-white">İletişim</a>
                 </li>
             </ul>
 
-            <div>
-                <a href="login.html" class="bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] hover:from-[#27364B] hover:to-[#1E40AF] text-white font-semibold text-sm px-7 py-2.5 rounded-full transition-all duration-300 shadow-lg shadow-slate-900/30 flex items-center gap-2 group">
+            <div class="shrink-0">
+                <a href="login.html" class="whitespace-nowrap bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] hover:from-[#27364B] hover:to-[#1E40AF] text-white font-semibold text-sm px-4 py-2.5 sm:px-7 rounded-full transition-all duration-300 shadow-lg shadow-slate-900/30 flex items-center gap-2 group">
                     <span>Giriş Yap</span>
                     <i class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
                 </a>
             </div>
 
+            <ul class="flex w-full items-center justify-center gap-x-4 gap-y-2 text-xs font-medium md:hidden" aria-label="Ana menü">
+                <li><a href="index.html" aria-current="page" class="font-bold text-white underline decoration-2 underline-offset-8">Anasayfa</a></li>
+                <li><a href="events.html" class="text-slate-200 font-bold transition-colors hover:text-white">Etkinlikler</a></li>
+                <li><a href="duyurular.html" class="text-slate-200 font-bold transition-colors hover:text-white">Duyurular</a></li>
+                <li><a href="contact.html" class="text-slate-200 font-bold transition-colors hover:text-white">İletişim</a></li>
+            </ul>
+
         </div>
     </nav>
     <main class="max-w-7xl mx-auto p-6">
         <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-stretch">
-            <section id="upcoming-event-countdown" class="w-full max-w-sm shrink-0 rounded-2xl border border-slate-300 bg-gradient-to-br from-slate-200 via-blue-100 to-[#748BB8] p-4 text-slate-900 shadow-lg shadow-slate-900/10" aria-labelledby="countdown-title">
+            <section id="upcoming-event-countdown" class="w-full rounded-2xl border border-slate-300 bg-gradient-to-br from-slate-200 via-blue-100 to-[#748BB8] p-4 text-slate-900 shadow-lg shadow-slate-900/10 md:flex-1" aria-labelledby="countdown-title">
                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-700">En Yakın Etkinlik</p>
                 <h2 id="countdown-title" class="mt-1 text-lg font-bold text-slate-900">Yükleniyor...</h2>
                 <p id="countdown-date" class="mt-1 text-xs text-slate-700"></p>
@@ -81,32 +88,31 @@
                 <p id="countdown-status" class="mt-3 text-xs font-semibold text-orange-800" aria-live="polite"></p>
             </section>
 
-            <section class="relative flex-1 overflow-hidden rounded-2xl border border-blue-200/80 bg-gradient-to-br from-white via-blue-50 to-indigo-100 p-5 shadow-lg shadow-blue-900/10" aria-labelledby="attendance-title">
-                <span aria-hidden="true" class="pointer-events-none absolute -right-10 -top-14 h-44 w-44 rounded-full bg-blue-200/30"></span>
-                <div class="relative flex h-full flex-col">
-                    <div class="flex items-center gap-3">
-                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1E3A8A] text-white shadow-md shadow-blue-900/20" aria-hidden="true">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m16 0v-2a4 4 0 00-3-3.87M14 3.13a4 4 0 010 7.75M14 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                            </svg>
-                        </span>
-                        <div>
-                            <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-blue-800">Yaklaşan Etkinlik</p>
-                            <h2 id="attendance-title" class="mt-0.5 text-lg font-bold text-[#0F172A]">Etkinlik Kontenjanı</h2>
-                        </div>
+            <section class="relative w-full overflow-hidden rounded-2xl border border-blue-200/80 bg-gradient-to-br from-white via-blue-50 to-indigo-100 p-5 shadow-lg shadow-blue-900/10 md:flex-1" aria-labelledby="event-info-title">
+                <div class="flex items-center gap-3">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1E3A8A] text-white shadow-md shadow-blue-900/20" aria-hidden="true">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </span>
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-blue-800">Etkinlik Detayı</p>
+                        <h2 id="event-info-title" class="mt-0.5 text-lg font-bold text-[#0F172A]">Katılım Bilgileri</h2>
                     </div>
-                    <div class="mt-5 flex flex-1 flex-col justify-between gap-4 rounded-xl border border-white/80 bg-white/70 p-4 shadow-sm backdrop-blur-sm sm:flex-row sm:items-center">
-                        <p id="attendance-event-title" class="text-sm font-semibold leading-snug text-slate-700">Etkinlik bilgisi yükleniyor...</p>
-                        <div class="shrink-0 sm:text-right">
-                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Kontenjan</p>
-                            <p id="attendance-count" class="mt-0.5 text-2xl font-extrabold leading-none text-blue-900" aria-live="polite"></p>
-                        </div>
-                    </div>
-                    <a href="events.html" class="mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-blue-900 transition-colors hover:text-blue-700">
-                        Tüm etkinlikleri gör <span aria-hidden="true">→</span>
-                    </a>
                 </div>
+                <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                    <div class="rounded-xl border border-white/80 bg-white/70 p-4 shadow-sm">
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Konum</p>
+                        <p id="event-location" class="mt-2 text-sm font-bold text-slate-800" aria-live="polite">Yükleniyor...</p>
+                    </div>
+                    <div class="rounded-xl border border-white/80 bg-white/70 p-4 shadow-sm">
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Kontenjan</p>
+                        <p id="event-capacity" class="mt-2 text-sm font-bold text-blue-900" aria-live="polite">Yükleniyor...</p>
+                    </div>
+                </div>
+                <a href="events.html" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-900 transition-colors hover:text-blue-700">
+                    Etkinliklere kayıt ol <span aria-hidden="true">→</span>
+                </a>
             </section>
+
         </div>
 
         <section class="mt-6 grid gap-4 lg:grid-cols-[1.15fr_0.95fr]" aria-label="Etkinlik takvimi ve motivasyon">
@@ -134,7 +140,7 @@
                 </div>
                 <div id="calendar-days" class="mt-1 grid grid-cols-7 gap-y-0 text-center" role="group" aria-label="Ayın günleri"></div>
                 <div class="mt-2 min-h-8 border-t border-slate-400/50 pt-2">
-                    <p id="calendar-selection" class="text-xs text-slate-800" aria-live="polite"></p>
+                    <div id="calendar-selection" class="text-xs text-slate-800" aria-live="polite"></div>
                 </div>
             </div>
 
@@ -158,8 +164,7 @@
                     Tüm etkinlikler <span aria-hidden="true">→</span>
                 </a>
             </div>
-            <ul id="backend-event-list" class="grid gap-4 md:grid-cols-3" aria-live="polite"></ul>
-            <p id="backend-events-status" class="mt-2 text-sm text-slate-600 font-semibold"></p>
+            <ul id="featured-event-list" class="grid gap-4 md:grid-cols-3" aria-live="polite"></ul>
         </section>
 
         <section class="mt-8" aria-labelledby="recent-announcements-title">
@@ -205,9 +210,9 @@
 
     </main>
 
-    <div id="event-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+    <div id="event-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
-            <button id="close-modal-btn" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700">
+            <button id="close-modal-btn" type="button" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700" aria-label="Etkinlik detaylarını kapat">
                 <i class="fa-solid fa-xmark text-xl"></i>
             </button>
 
@@ -231,6 +236,19 @@
             </div>
         </div>
     </div>
+
+    <footer class="mt-10 bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] px-6 py-6 text-slate-300">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+            <p class="text-sm font-semibold text-white">Eğitim ve Etkinlik Duyuru Portalı</p>
+            <nav class="flex flex-col items-center gap-2 text-xs" aria-label="Alt gezinme">
+                <a href="index.html" class="transition hover:text-white">Anasayfa</a>
+                <a href="events.html" class="transition hover:text-white">Etkinlikler</a>
+                <a href="duyurular.html" class="transition hover:text-white">Duyurular</a>
+                <a href="contact.html" class="transition hover:text-white">İletişim</a>
+            </nav>
+            <p class="text-xs">&copy; 2026 Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
 
     <script src="js/countdown.js"></script>
     <script src="js/events.js"></script>

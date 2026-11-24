@@ -3,24 +3,39 @@ document.addEventListener("DOMContentLoaded", () => {
     const filterButtons = document.querySelectorAll(".category-filter");
     const eventGrid = document.getElementById("event-cards");
     const resultCount = document.getElementById("event-results");
+    const apiStatus = document.getElementById("event-api-status");
 
-    let allEvents = [];
-    let selectedCategory = "tümü";
+    let selectedCategory = "all";
 
     const fetchEvents = async () => {
+        if (!eventGrid || window.location.protocol === "file:") return;
+
         try {
             const response = await fetch("https://localhost:7217/api/events");
             if (!response.ok) throw new Error(`Sunucu hatası: ${response.status}`);
 
             const result = await response.json();
-            allEvents = result.data || result;
+            const allEvents = result.data || result;
 
-            if (Array.isArray(allEvents) && allEvents.length > 0) {
-                renderDynamicCards(allEvents);
-            }
+            if (!Array.isArray(allEvents)) throw new Error("Etkinlik yanıtı geçersiz.");
+            if (allEvents.length > 0) renderDynamicCards(allEvents);
+            if (apiStatus) apiStatus.textContent = "";
         } catch (error) {
-            console.error("Backend etkinlikleri alınamadı:", error);
+            if (apiStatus) apiStatus.textContent = "Canlı etkinlikler yüklenemedi; mevcut etkinlik listesi gösteriliyor.";
+            console.warn("Canlı etkinlikler alınamadı:", error);
         }
+    };
+
+    const inferEventType = (category, title) => {
+        const searchableText = `${category} ${title}`.toLocaleLowerCase("tr-TR");
+
+        if (/konferans|conference/.test(searchableText)) return "conference";
+        if (/seminer|seminar|sohbet|buluşma|talk/.test(searchableText)) return "seminar";
+        if (/eğitim|education|workshop|atölye|kurs|course|geliştirme|yazılım|software|technology|teknoloji|mobile|mobil|developer|web/.test(searchableText)) {
+            return "education";
+        }
+
+        return "";
     };
 
     const renderDynamicCards = (events) => {
@@ -32,12 +47,13 @@ document.addEventListener("DOMContentLoaded", () => {
             const category = item.categoryName || item.category || "Genel";
             const location = item.location || "Kampüs";
             const quota = item.quota || item.capacity || "100";
+            const eventType = inferEventType(category, title);
 
             const imageClasses = ["event-image--software", "event-image--javascript", "event-image--mobile", "event-image--git", "event-image--tailwind", "event-image--ai", "event-image--cybersecurity", "event-image--engineering"];
             const imgClass = imageClasses[index % imageClasses.length];
 
             const cardHTML = `
-                <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="${category.trim().toLocaleLowerCase("tr-TR")}" data-title="${title.trim().toLocaleLowerCase("tr-TR")}">
+                <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="${category.trim().toLocaleLowerCase("tr-TR")}" data-title="${title.trim().toLocaleLowerCase("tr-TR")}" data-type="${eventType}">
                     <div>
                         <div class="event-image ${imgClass} bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="${title} görseli">
                             <span class="text-xs font-semibold">Etkinlik Görseli</span>
@@ -65,29 +81,18 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const filterAndDisplay = () => {
-        const eventCards = document.querySelectorAll(".event-card");
         if (!eventGrid) return;
 
         const searchTerm = searchInput ? searchInput.value.trim().toLocaleLowerCase("tr-TR") : "";
         let visibleCount = 0;
 
-        eventCards.forEach(card => {
+        eventGrid.querySelectorAll(".event-card").forEach(card => {
+            const eventType = card.getAttribute("data-type") || "";
             const cardCategory = card.getAttribute("data-category") || "";
             const cardTitle = card.getAttribute("data-title") || "";
-
-            let matchesCategory = false;
-
-            if (selectedCategory === "tümü" || selectedCategory === "all") {
-                matchesCategory = true;
-            } else if (selectedCategory === "eğitim") {
-                matchesCategory = cardCategory.includes("eğitim") || cardCategory.includes("teknoloji") || cardCategory.includes("yazılım") || cardTitle.includes("bootcamp") || cardTitle.includes("temelleri");
-            } else if (selectedCategory === "seminar") {
-                matchesCategory = cardCategory.includes("seminar") || cardCategory.includes("optimizasyon") || cardCategory.includes("güvenlik");
-            } else if (selectedCategory === "konferans") {
-                matchesCategory = cardCategory.includes("konferans") || cardCategory.includes("toplantı") || cardTitle.includes("sunum");
-            } else {
-                matchesCategory = cardCategory.includes(selectedCategory) || cardTitle.includes(selectedCategory);
-            }
+            const matchesCategory = selectedCategory === "all"
+                || eventType === selectedCategory
+                || (!eventType && inferEventType(cardCategory, cardTitle) === selectedCategory);
 
             const matchesSearch = card.textContent.toLocaleLowerCase("tr-TR").includes(searchTerm);
             const shouldShow = matchesCategory && matchesSearch;
@@ -109,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (filterButtons.length > 0) {
         filterButtons.forEach(button => {
             button.addEventListener("click", () => {
-                selectedCategory = button.textContent.trim().toLocaleLowerCase("tr-TR");
+                selectedCategory = button.dataset.type || "all";
 
                 filterButtons.forEach(filterButton => {
                     const isSelected = filterButton === button;
@@ -121,5 +126,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    filterAndDisplay();
     fetchEvents();
 });

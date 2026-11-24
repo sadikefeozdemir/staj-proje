@@ -22,7 +22,7 @@ builder.Services.AddCors(options =>
         {
             policy.AllowAnyOrigin()   
                   .AllowAnyMethod()   
-                  .AllowAnyHeader();  
+                  .AllowAnyHeader();
         });
 });
 
@@ -66,6 +66,6 @@ try
 }
 catch (Exception ex)
 {
-    Console.WriteLine("KRÝTÝK HATA: " + (ex.InnerException?.Message ?? ex.Message));
+    Console.WriteLine("KRï¿½Tï¿½K HATA: " + (ex.InnerException?.Message ?? ex.Message));
     throw;
 }

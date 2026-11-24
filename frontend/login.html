@@ -20,10 +20,13 @@
                     <span class="mt-1 text-[10px] uppercase tracking-widest text-slate-300">Etkinlik & Kulüpler</span>
                 </span>
             </a>
-            <a href="index.html" class="flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/30 transition-all hover:from-[#27364B] hover:to-[#1E40AF] sm:px-6">
-                <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
-                <span>Ana Sayfa</span>
-            </a>
+            <nav class="flex flex-wrap items-center justify-center gap-4 text-xs font-medium sm:gap-6 sm:text-sm" aria-label="Ana menü">
+                <a href="index.html" class="text-slate-200 transition-colors hover:text-white">Anasayfa</a>
+                <a href="events.html" class="text-slate-200 transition-colors hover:text-white">Etkinlikler</a>
+                <a href="duyurular.html" class="text-slate-200 transition-colors hover:text-white">Duyurular</a>
+                <a href="contact.html" class="text-slate-200 transition-colors hover:text-white">İletişim</a>
+                <a href="login.html" aria-current="page" class="font-bold text-white underline decoration-2 underline-offset-8">Giriş Yap</a>
+            </nav>
         </div>
     </nav>
 
@@ -62,7 +65,7 @@
                         <input type="checkbox" name="remember" class="mr-2 rounded border-slate-300 text-slate-700 focus:ring-slate-500">
                         Beni Hatırla
                     </label>
-                    <a href="#" class="text-blue-700 transition hover:text-blue-800 hover:underline">Şifremi Unuttum</a>
+                    <button id="forgot-password" type="button" class="text-blue-700 transition hover:text-blue-800 hover:underline">Şifremi Unuttum</button>
                 </div>
 
                 <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] py-3 font-semibold text-white shadow-lg shadow-slate-900/20 transition-all hover:from-[#27364B] hover:to-[#1E40AF]">
@@ -128,12 +131,25 @@
             </p>
         </section>
     </main>
+    <footer class="bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] px-6 py-6 text-slate-300">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+            <p class="text-sm font-semibold text-white">Eğitim ve Etkinlik Duyuru Portalı</p>
+            <nav class="flex flex-col items-center gap-2 text-xs" aria-label="Alt gezinme">
+                <a href="index.html" class="transition hover:text-white">Anasayfa</a>
+                <a href="events.html" class="transition hover:text-white">Etkinlikler</a>
+                <a href="duyurular.html" class="transition hover:text-white">Duyurular</a>
+                <a href="contact.html" class="transition hover:text-white">İletişim</a>
+            </nav>
+            <p class="text-xs">&copy; 2026 Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
     <script>
         const loginTab = document.getElementById('show-login');
         const signupTab = document.getElementById('show-signup');
         const loginForm = document.getElementById('login-form');
         const signupForm = document.getElementById('signup-form');
         const accountFeedback = document.getElementById('account-feedback');
+        const forgotPassword = document.getElementById('forgot-password');
 
         const showAccountForm = (mode) => {
             const isLogin = mode === 'login';
@@ -152,6 +168,9 @@
 
         loginTab.addEventListener('click', () => showAccountForm('login'));
         signupTab.addEventListener('click', () => showAccountForm('signup'));
+        forgotPassword.addEventListener('click', () => {
+            accountFeedback.textContent = 'Şifre yenileme henüz etkin değil. Bilgileriniz kaydedilmedi.';
+        });
 
         [loginForm, signupForm].forEach((form) => {
             form.addEventListener('submit', (event) => {

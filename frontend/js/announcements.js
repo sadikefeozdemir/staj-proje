@@ -4,13 +4,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const announcementGrid = document.getElementById("current-announcements");
     const resultCount = document.getElementById("announcement-result-count");
     const emptyState = document.getElementById("announcement-empty-state");
+    const apiStatus = document.getElementById("announcement-api-status");
 
-    let allAnnouncements = [];
     let selectedCategory = "all";
 
     const fetchAnnouncements = async () => {
-        if (announcementGrid) {
-            announcementGrid.innerHTML = '<p class="col-span-full text-center text-slate-500 py-10 font-semibold">Duyurular yükleniyor...</p>';
+        filterAndDisplay();
+
+        if (window.location.protocol === "file:") {
+            return;
         }
 
         try {
@@ -18,16 +20,24 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!response.ok) throw new Error(`Sunucu hatası: ${response.status}`);
 
             const result = await response.json();
-            allAnnouncements = result.data || result; 
+            const announcements = result.data || result;
+            if (!Array.isArray(announcements)) throw new Error("Duyuru yanıtı geçersiz.");
 
-            renderCards(allAnnouncements);
+            renderCards(announcements);
             filterAndDisplay();
+            if (apiStatus) apiStatus.textContent = "";
         } catch (error) {
-            console.error("Duyurular yüklenemedi:", error);
-            if (announcementGrid) {
-                announcementGrid.innerHTML = '<p class="col-span-full text-center text-red-500 py-10 font-bold">Duyurular sunucudan alınamadı. Backend bağlantısını kontrol edin.</p>';
-            }
+            if (apiStatus) apiStatus.textContent = "Canlı duyurular yüklenemedi; mevcut duyurular gösteriliyor.";
+            console.warn("Canlı duyurular alınamadı:", error);
         }
+    };
+
+    const inferCategory = (title, description) => {
+        const searchableText = `${title} ${description}`.toLocaleLowerCase("tr-TR");
+
+        if (/etkinlik|seminer|konferans|eğitim|workshop|atölye/.test(searchableText)) return "Etkinlik";
+        if (/akademik|proje|teslim|ödev/.test(searchableText)) return "Akademik";
+        return "Genel";
     };
 
     const renderCards = (announcements) => {
@@ -42,9 +52,9 @@ document.addEventListener("DOMContentLoaded", () => {
             const cardColors = ["announcement-card--blue", "announcement-card--violet", "announcement-card--green"];
             const colorClass = cardColors[index % cardColors.length];
 
-            const category = item.categoryName || item.category || "Genel";
             const title = item.title || "Başlıksız Duyuru";
             const description = item.content || item.description || "";
+            const category = item.categoryName || item.category || inferCategory(title, description);
             const footerText = item.footerText || item.date || "Güncel duyuru";
 
             const cardHTML = `
@@ -79,8 +89,8 @@ document.addEventListener("DOMContentLoaded", () => {
         let visibleCount = 0;
 
         announcementCards.forEach(card => {
-            const cardCategory = (card.getAttribute("data-category") || "").trim().toLowerCase();
-            const filterCategory = selectedCategory.trim().toLowerCase();
+            const cardCategory = (card.getAttribute("data-category") || "").trim().toLocaleLowerCase("tr-TR");
+            const filterCategory = selectedCategory.trim().toLocaleLowerCase("tr-TR");
 
             const matchesCategory = filterCategory === "all" || cardCategory === filterCategory;
             const matchesSearch = card.textContent.toLocaleLowerCase("tr-TR").includes(searchTerm);
