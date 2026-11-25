@@ -3,13 +3,13 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!countdown) return;
 
   const events = [
-    { title: "Siber Güvenlik", category: "Seminer", startsAt: "2026-11-28T14:00", capacity: 125, location: "Konferans Salonu C", description: "Siber güvenliğin temel kavramlarını ve dijital dünyada güvenli kalmanın yollarını keşfedin." },
-    { title: "Yazılıma Giriş", category: "Eğitim", startsAt: "2026-12-05T10:00", capacity: 120, location: "Amfi 1", description: "Yazılım geliştirmeye yeni başlayanlar için temel kavramlar ve ilk uygulama adımları." },
-    { title: "JavaScript ile Web Geliştirme", category: "Eğitim", startsAt: "2026-12-15T13:30", capacity: 300, location: "Laboratuvar C", description: "JavaScript kullanarak etkileşimli web sayfaları oluşturmanın temellerini öğrenin." },
-    { title: "Mobil Uygulama Geliştirme", category: "Eğitim", startsAt: "2026-12-23T11:00", capacity: 100, location: "Konferans Salonu B", description: "Mobil uygulama geliştirme süreçlerini ve güncel araçları tanıtan uygulamalı eğitim." },
-    { title: "Git & GitHub Eğitimi", category: "Atölye", startsAt: "2027-01-09T14:00", capacity: 60, location: "Laboratuvar A", description: "Git ile sürüm kontrolü ve GitHub üzerinde ekip çalışmasının temel adımları." },
-    { title: "Mühendislik ve Yazılım Kariyer", category: "Söyleşi", startsAt: "2027-01-16T10:00", capacity: 150, location: "Konferans Salonu A", description: "Mühendislik ve yazılım alanındaki kariyer yolları üzerine deneyim paylaşımı." },
-    { title: "Yapay Zeka", category: "Konferans", startsAt: "2027-01-23T13:00", capacity: 300, location: "Salon 1", description: "Yapay zeka alanındaki güncel gelişmeleri ve uygulama örneklerini ele alan konferans." }
+    { slug: "siber-guvenlik", title: "Siber Güvenlik", category: "Seminer", startsAt: "2026-11-28T14:00", capacity: 125, location: "Konferans Salonu C", description: "Siber güvenliğin temel kavramlarını ve dijital dünyada güvenli kalmanın yollarını keşfedin." },
+    { slug: "yazilima-giris", title: "Yazılıma Giriş", category: "Eğitim", startsAt: "2026-12-05T10:00", capacity: 120, location: "Amfi 1", description: "Yazılım geliştirmeye yeni başlayanlar için temel kavramlar ve ilk uygulama adımları." },
+    { slug: "javascript-ile-web-gelistirme", title: "JavaScript ile Web Geliştirme", category: "Eğitim", startsAt: "2026-12-15T13:30", capacity: 300, location: "Laboratuvar C", description: "JavaScript kullanarak etkileşimli web sayfaları oluşturmanın temellerini öğrenin." },
+    { slug: "mobil-uygulama-gelistirme", title: "Mobil Uygulama Geliştirme", category: "Eğitim", startsAt: "2026-12-23T11:00", capacity: 100, location: "Konferans Salonu B", description: "Mobil uygulama geliştirme süreçlerini ve güncel araçları tanıtan uygulamalı eğitim." },
+    { slug: "git-github-egitimi", title: "Git & GitHub Eğitimi", category: "Atölye", startsAt: "2027-01-09T14:00", capacity: 60, location: "Laboratuvar A", description: "Git ile sürüm kontrolü ve GitHub üzerinde ekip çalışmasının temel adımları." },
+    { slug: "muhendislik-ve-yazilim-kariyer", title: "Mühendislik ve Yazılım Kariyer", category: "Söyleşi", startsAt: "2027-01-16T10:00", capacity: 150, location: "Konferans Salonu A", description: "Mühendislik ve yazılım alanındaki kariyer yolları üzerine deneyim paylaşımı." },
+    { slug: "yapay-zeka", title: "Yapay Zeka", category: "Konferans", startsAt: "2027-01-23T13:00", capacity: 300, location: "Salon 1", description: "Yapay zeka alanındaki güncel gelişmeleri ve uygulama örneklerini ele alan konferans." }
   ];
   const scheduledEvents = events.map(event => {
     const [date, time] = event.startsAt.split("T");
@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const title = document.getElementById("countdown-title");
   const dateLabel = document.getElementById("countdown-date");
   const status = document.getElementById("countdown-status");
+  const eventPoster = document.getElementById("event-detail-poster");
   const eventLocation = document.getElementById("event-location");
   const eventCapacity = document.getElementById("event-capacity");
   const units = {
@@ -39,38 +40,32 @@ document.addEventListener("DOMContentLoaded", () => {
     minute: "2-digit"
   });
   const detailModal = document.getElementById("event-detail-modal");
-  const modalStatus = document.getElementById("modal-status-message");
-  const modalContent = document.getElementById("modal-content");
   const closeModalButton = document.getElementById("close-modal-btn");
-  const openEventDetails = event => {
-    if (!detailModal || !modalStatus || !modalContent) return;
 
-    document.getElementById("modal-category").textContent = event.category;
-    document.getElementById("modal-title").textContent = event.title;
-    document.getElementById("modal-date").textContent = `${formatDate.format(event.eventDate)} · ${formatTime.format(event.eventDate)}`;
-    document.getElementById("modal-location").textContent = `${event.location} · Kontenjan: ${event.capacity} kişi`;
-    document.getElementById("modal-description").textContent = event.description;
-    modalStatus.hidden = true;
-    modalContent.classList.remove("hidden");
-    detailModal.classList.remove("hidden");
-    detailModal.classList.add("flex");
-    closeModalButton.focus();
-  };
   const closeEventDetails = () => {
     if (!detailModal) return;
     detailModal.classList.add("hidden");
     detailModal.classList.remove("flex");
   };
 
-  if (closeModalButton) {
-    closeModalButton.addEventListener("click", closeEventDetails);
-  }
+  const openEventDetails = event => {
+    if (!detailModal) return;
+
+    document.getElementById("modal-category").textContent = event.category;
+    document.getElementById("modal-title").textContent = event.title;
+    document.getElementById("modal-date").textContent =
+      `${formatDate.format(event.eventDate || new Date(event.startsAt))} · ${formatTime.format(event.eventDate || new Date(event.startsAt))}`;
+    document.getElementById("modal-location").textContent = event.location;
+    document.getElementById("modal-description").textContent = event.description;
+
+    detailModal.classList.remove("hidden");
+    detailModal.classList.add("flex");
+  };
+
+  if (closeModalButton) closeModalButton.addEventListener("click", closeEventDetails);
   if (detailModal) {
     detailModal.addEventListener("click", event => {
       if (event.target === detailModal) closeEventDetails();
-    });
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeEventDetails();
     });
   }
 
@@ -89,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       upcomingEvents.forEach(event => {
         const card = document.createElement("article");
-        card.className = "flex flex-col rounded-2xl border border-slate-300 bg-gradient-to-br from-white via-blue-50 to-indigo-100 p-5 shadow-sm";
+        card.className = "flex flex-col rounded-2xl border border-slate-300 bg-gradient-to-br from-white via-[#EAF2FF] to-[#D6E7FF] p-5 shadow-sm";
 
         const date = document.createElement("p");
         date.className = "text-xs font-semibold uppercase tracking-wide text-blue-800";
@@ -140,11 +135,14 @@ document.addEventListener("DOMContentLoaded", () => {
       status.textContent = "";
       if (eventLocation) eventLocation.textContent = "Belirtilmedi";
       if (eventCapacity) eventCapacity.textContent = "Belirtilmedi";
+      if (eventPoster) eventPoster.classList.add("hidden");
       document.getElementById("countdown-timer").hidden = true;
       return;
     }
 
     document.getElementById("countdown-timer").hidden = false;
+    const showCybersecurityPoster = /siber güvenlik/i.test(nextEvent.title);
+    if (eventPoster) eventPoster.classList.toggle("hidden", !showCybersecurityPoster);
     title.textContent = nextEvent.title;
     if (eventLocation) eventLocation.textContent = nextEvent.location;
     if (eventCapacity) eventCapacity.textContent = `${nextEvent.capacity} kişi`;

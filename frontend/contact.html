@@ -9,27 +9,37 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="min-h-screen bg-gradient-to-br from-[#F8FAFC] via-slate-100 to-slate-200 font-sans text-slate-800">
-    <header class="w-full bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] px-6 py-4 shadow-sm">
-        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
-            <a href="index.html" class="flex items-center gap-3 text-white no-underline">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-xl font-bold text-white shadow-md shadow-blue-900/30">
+    <nav class="w-full bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] shadow-sm px-6 py-4">
+        <div class="mx-auto flex w-full flex-wrap items-center justify-between gap-3">
+            <div class="flex min-w-0 items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] flex items-center justify-center font-bold text-white text-xl shadow-md shadow-blue-900/30">
                     <i class="fa-solid fa-graduation-cap"></i>
-                </span>
-                <span class="flex flex-col">
-                    <span class="text-center text-base font-bold tracking-wide sm:text-lg">EĞİTİM VE ETKİNLİK DUYURU PORTALI</span>
-                    <span class="mt-1 text-center text-[10px] uppercase tracking-widest text-slate-300">Etkinlik & Kulüpler</span>
-                </span>
-            </a>
-
-            <nav class="flex flex-wrap items-center justify-center gap-5 text-sm font-medium sm:gap-8">
-                <a href="index.html" class="text-slate-200 transition-colors hover:text-white">Anasayfa</a>
-                <a href="events.html" class="text-slate-200 transition-colors hover:text-white">Etkinlikler</a>
-                <a href="duyurular.html" class="text-slate-200 transition-colors hover:text-white">Duyurular</a>
-                <a href="contact.html" aria-current="page" class="font-bold text-white underline decoration-2 underline-offset-8 transition-colors">İletişim</a>
-                <a href="login.html" class="rounded-full bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] px-6 py-2.5 font-semibold text-white shadow-lg shadow-slate-900/30 transition-all hover:from-[#27364B] hover:to-[#1E40AF]">Giriş Yap</a>
-            </nav>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-lg tracking-wider text-white leading-none">EĞİTİM VE ETKİNLİK DUYURU PORTALI</span>
+                    <span class="text-[10px] text-slate-300 tracking-widest uppercase mt-1">Etkinlik & Kulüpler</span>
+                </div>
+            </div>
+            <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <li><a href="index.html" class="text-slate-200 font-bold transition-colors hover:text-white">Anasayfa</a></li>
+                <li><a href="events.html" class="text-slate-200 font-bold transition-colors hover:text-white">Etkinlikler</a></li>
+                <li><a href="duyurular.html" class="text-slate-200 font-bold transition-colors hover:text-white">Duyurular</a></li>
+                <li><a href="contact.html" aria-current="page" class="font-bold text-white underline decoration-2 underline-offset-8">İletişim</a></li>
+            </ul>
+            <div class="shrink-0">
+                <a href="login.html" class="whitespace-nowrap bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] hover:from-[#27364B] hover:to-[#1E40AF] text-white font-semibold text-sm px-4 py-2.5 sm:px-7 rounded-full transition-all duration-300 shadow-lg shadow-slate-900/30 flex items-center gap-2 group">
+                    <span>Giriş Yap</span>
+                    <i class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
+                </a>
+            </div>
+            <ul class="flex w-full items-center justify-center gap-x-4 gap-y-2 text-xs font-medium md:hidden" aria-label="Ana menü">
+                <li><a href="index.html" class="text-slate-200 font-bold transition-colors hover:text-white">Anasayfa</a></li>
+                <li><a href="events.html" class="text-slate-200 font-bold transition-colors hover:text-white">Etkinlikler</a></li>
+                <li><a href="duyurular.html" class="text-slate-200 font-bold transition-colors hover:text-white">Duyurular</a></li>
+                <li><a href="contact.html" aria-current="page" class="font-bold text-white underline decoration-2 underline-offset-8">İletişim</a></li>
+            </ul>
         </div>
-    </header>
+    </nav>
 
     <main class="mx-auto max-w-5xl px-4 py-10">
         <section class="mb-8 text-center">
@@ -40,7 +50,7 @@
         </section>
 
         <div class="grid gap-6 md:grid-cols-3">
-            <section class="rounded-2xl border border-slate-300 bg-gradient-to-br from-slate-200 via-blue-100 to-[#748BB8] p-6 text-[#0F172A] shadow-xl shadow-slate-900/5">
+            <section class="rounded-2xl border border-slate-300 bg-gradient-to-br from-[#EFF6FF] via-[#DBEAFE] to-[#C7DDFF] p-6 text-[#0F172A] shadow-xl shadow-slate-900/5">
                 <h3 class="mb-4 text-xl font-bold">İletişim Bilgileri</h3>
                 <p class="mb-3">
                     <strong class="block text-slate-600">E-posta:</strong>
@@ -56,7 +66,7 @@
                 </p>
             </section>
 
-            <form id="contactForm" novalidate class="rounded-2xl border border-slate-300 bg-gradient-to-br from-slate-200 via-blue-100 to-[#748BB8] p-6 shadow-xl shadow-slate-900/5 md:col-span-2">
+            <form id="contactForm" novalidate class="rounded-2xl border border-slate-300 bg-gradient-to-br from-[#EFF6FF] via-[#DBEAFE] to-[#C7DDFF] p-6 shadow-xl shadow-slate-900/5 md:col-span-2">
                 <div class="mb-4">
                     <label for="fullname" class="mb-1 block font-semibold text-slate-700">Ad Soyad:</label>
                     <input id="fullname" name="fullname" type="text" required aria-describedby="fullname-error"
@@ -103,16 +113,15 @@
         </div>
     </main>
 
-    <footer class="mt-10 bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] px-6 py-6 text-slate-300">
-        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
-            <p class="text-sm font-semibold text-white">Eğitim ve Etkinlik Duyuru Portalı</p>
-            <nav class="flex flex-col items-center gap-2 text-xs" aria-label="Alt gezinme">
-                <a href="index.html" class="transition hover:text-white">Anasayfa</a>
-                <a href="events.html" class="transition hover:text-white">Etkinlikler</a>
-                <a href="duyurular.html" class="transition hover:text-white">Duyurular</a>
-                <a href="contact.html" class="transition hover:text-white">İletişim</a>
+    <footer class="mt-8 bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] px-6 py-2 text-slate-300">
+        <div class="mx-auto flex max-w-7xl flex-col items-center gap-1 text-center">
+            <nav class="flex items-center justify-center gap-4 text-sm font-semibold text-white" aria-label="Alt gezinme">
+                <a href="index.html" class="text-white transition hover:text-white">Anasayfa</a>
+                <a href="events.html" class="text-white transition hover:text-white">Etkinlikler</a>
+                <a href="duyurular.html" class="text-white transition hover:text-white">Duyurular</a>
+                <a href="contact.html" class="text-white transition hover:text-white">İletişim</a>
             </nav>
-            <p class="text-xs">&copy; 2026 Tüm hakları saklıdır.</p>
+            <p class="text-sm font-semibold text-white">&copy; 2026 Tüm hakları saklıdır.</p>
         </div>
     </footer>
 

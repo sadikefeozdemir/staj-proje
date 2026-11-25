@@ -5,8 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const resultCount = document.getElementById("announcement-result-count");
     const emptyState = document.getElementById("announcement-empty-state");
     const apiStatus = document.getElementById("announcement-api-status");
-
-    let selectedCategory = "all";
+    const clearFiltersButton = document.getElementById("clear-announcement-filters");
 
     const fetchAnnouncements = async () => {
         filterAndDisplay();
@@ -86,13 +85,18 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!searchInput || !resultCount || !emptyState) return;
 
         const searchTerm = searchInput.value.trim().toLocaleLowerCase("tr-TR");
+        const selectedCategories = new Set(
+            Array.from(filterButtons)
+                .filter(button => button.checked)
+                .map(button => button.getAttribute("data-filter"))
+        );
         let visibleCount = 0;
 
         announcementCards.forEach(card => {
             const cardCategory = (card.getAttribute("data-category") || "").trim().toLocaleLowerCase("tr-TR");
-            const filterCategory = selectedCategory.trim().toLocaleLowerCase("tr-TR");
-
-            const matchesCategory = filterCategory === "all" || cardCategory === filterCategory;
+            const matchesCategory = selectedCategories.size === 0
+                || Array.from(selectedCategories).some(category =>
+                    category.toLocaleLowerCase("tr-TR") === cardCategory);
             const matchesSearch = card.textContent.toLocaleLowerCase("tr-TR").includes(searchTerm);
 
             const shouldShow = matchesCategory && matchesSearch;
@@ -101,6 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         resultCount.textContent = `${visibleCount} duyuru gösteriliyor`;
+        resultCount.setAttribute("data-empty", visibleCount === 0 ? "true" : "false");
         emptyState.hidden = visibleCount > 0;
     };
 
@@ -110,17 +115,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (filterButtons.length > 0) {
         filterButtons.forEach(button => {
-            button.addEventListener("click", () => {
-                selectedCategory = button.getAttribute("data-filter") || "all";
+            button.addEventListener("change", filterAndDisplay);
+        });
+    }
 
-                filterButtons.forEach(filterButton => {
-                    const isSelected = filterButton === button;
-                    filterButton.classList.toggle("is-active", isSelected);
-                    filterButton.setAttribute("aria-pressed", String(isSelected));
-                });
-
-                filterAndDisplay();
-            });
+    if (clearFiltersButton) {
+        clearFiltersButton.addEventListener("click", () => {
+            if (searchInput) searchInput.value = "";
+            filterButtons.forEach(button => { button.checked = false; });
+            filterAndDisplay();
         });
     }
 

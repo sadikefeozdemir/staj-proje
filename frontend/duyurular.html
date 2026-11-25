@@ -10,50 +10,64 @@
     <link rel="stylesheet" href="css/announcements.css">
 </head>
 <body>
-    <header class="site-header">
-        <div class="header-content">
-            <a href="index.html" class="brand">
-                <span class="brand-icon" aria-hidden="true">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </span>
-                <span class="brand-copy">
-                    <span class="brand-title">EĞİTİM VE ETKİNLİK DUYURU PORTALI</span>
-                    <span class="brand-subtitle">Etkinlik &amp; Kulüpler</span>
-                </span>
-            </a>
-
-            <nav class="main-nav" aria-label="Ana menü">
-                <a href="index.html">Anasayfa</a>
-                <a href="events.html">Etkinlikler</a>
-                <a href="duyurular.html" aria-current="page">Duyurular</a>
-                <a href="contact.html">İletişim</a>
-                <a href="login.html" class="login-link">Giriş Yap</a>
-            </nav>
+    <nav class="w-full bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] shadow-sm px-6 py-4 font-sans">
+        <div class="mx-auto flex w-full flex-wrap items-center justify-between gap-3">
+            <div class="flex min-w-0 items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] flex items-center justify-center font-bold text-white text-xl shadow-md shadow-blue-900/30">
+                    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-lg tracking-wider text-white leading-none">EĞİTİM VE ETKİNLİK DUYURU PORTALI</span>
+                    <span class="text-[10px] text-slate-300 tracking-widest uppercase mt-1">Etkinlik &amp; Kulüpler</span>
+                </div>
+            </div>
+            <ul class="hidden md:flex items-center gap-8 text-sm font-medium" aria-label="Ana menü">
+                <li><a href="index.html" class="text-slate-200 font-bold transition-colors hover:text-white">Anasayfa</a></li>
+                <li><a href="events.html" class="text-slate-200 font-bold transition-colors hover:text-white">Etkinlikler</a></li>
+                <li><a href="duyurular.html" aria-current="page" class="font-bold text-white underline decoration-2 underline-offset-8">Duyurular</a></li>
+                <li><a href="contact.html" class="text-slate-200 font-bold transition-colors hover:text-white">İletişim</a></li>
+            </ul>
+            <div class="shrink-0">
+                <a href="login.html" class="whitespace-nowrap bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] hover:from-[#27364B] hover:to-[#1E40AF] text-white font-semibold text-sm px-4 py-2.5 sm:px-7 rounded-full transition-all duration-300 shadow-lg shadow-slate-900/30 flex items-center gap-2 group">
+                    <span>Giriş Yap</span>
+                    <i class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
+                </a>
+            </div>
+            <ul class="flex w-full items-center justify-center gap-x-4 gap-y-2 text-xs font-medium md:hidden" aria-label="Ana menü">
+                <li><a href="index.html" class="text-slate-200 font-bold transition-colors hover:text-white">Anasayfa</a></li>
+                <li><a href="events.html" class="text-slate-200 font-bold transition-colors hover:text-white">Etkinlikler</a></li>
+                <li><a href="duyurular.html" aria-current="page" class="font-bold text-white underline decoration-2 underline-offset-8">Duyurular</a></li>
+                <li><a href="contact.html" class="text-slate-200 font-bold transition-colors hover:text-white">İletişim</a></li>
+            </ul>
         </div>
-    </header>
+    </nav>
 
     <main class="page-content">
-        <section class="mb-8 text-center">
-            <h1 id="announcements-title" class="mb-3 bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] bg-clip-text text-3xl font-bold text-transparent">Tüm Duyurular</h1>
-            <p class="mx-auto max-w-2xl text-gray-500">Kulüp başvuruları, proje teslimleri ve yaklaşan etkinliklerle ilgili duyuruları ara veya kategoriye göre filtrele.</p>
-        </section>
-
-        <div class="mb-6">
-            <section class="flex flex-col rounded-2xl border border-slate-300 bg-gradient-to-br from-slate-200 via-blue-100 to-[#748BB8] p-4 shadow-sm" aria-label="Duyuru arama">
-                <label for="announcement-search" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700">Duyurularda ara</label>
-                <input id="announcement-search" type="search" placeholder="Duyuru adı yazın" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-500/20">
-                <div id="announcement-filters" class="mt-4 flex flex-wrap items-center gap-2" aria-label="Duyuru türleri">
-                    <span class="mr-1 text-xs font-semibold uppercase tracking-wider text-slate-700">Duyuru türü:</span>
-                    <button type="button" class="filter-button is-active rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition" data-filter="all" aria-pressed="true">Tümü</button>
-                    <button type="button" class="filter-button rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition" data-filter="Etkinlik" aria-pressed="false">Etkinlik</button>
-                    <button type="button" class="filter-button rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition" data-filter="Genel" aria-pressed="false">Genel</button>
-                    <button type="button" class="filter-button rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition" data-filter="Akademik" aria-pressed="false">Akademik</button>
+        <div class="announcement-layout">
+            <aside class="announcement-tools" aria-label="Duyuru filtreleri">
+                <div class="announcement-search">
+                    <label for="announcement-search" class="announcement-search-label">Duyuru ara</label>
+                    <input id="announcement-search" type="search" placeholder="Duyuru adı yazın">
                 </div>
-                <p id="announcement-result-count" class="mt-3 text-xs text-slate-700" data-empty="false" role="status" aria-live="polite"></p>
-                <p id="announcement-api-status" class="mt-2 text-xs font-semibold text-amber-900" role="status" aria-live="polite"></p>
-            </section>
-        </div>
-        <section id="current-announcements" class="announcement-grid" aria-label="Güncel duyurular">
+
+                <details class="announcement-filter-section" open>
+                    <summary>
+                        Duyuru türü
+                        <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+                    </summary>
+                    <div id="announcement-filters" class="announcement-filters" aria-label="Duyuru türleri">
+                        <label><input class="filter-button" type="checkbox" data-filter="Etkinlik"><span>Etkinlik</span></label>
+                        <label><input class="filter-button" type="checkbox" data-filter="Genel"><span>Genel</span></label>
+                        <label><input class="filter-button" type="checkbox" data-filter="Akademik"><span>Akademik</span></label>
+                    </div>
+                </details>
+
+                <button id="clear-announcement-filters" type="button" class="clear-announcement-filters">Filtreleri temizle</button>
+                <p id="announcement-result-count" class="announcement-result-count" data-empty="false" role="status" aria-live="polite"></p>
+                <p id="announcement-api-status" class="announcement-api-status" role="status" aria-live="polite"></p>
+            </aside>
+
+            <section id="current-announcements" class="announcement-grid" aria-label="Güncel duyurular">
             <article class="announcement-card announcement-card--blue" data-category="Genel">
                 <div class="card-top-line" aria-hidden="true"></div>
                 <div class="card-meta">
@@ -186,12 +200,12 @@
                     23 Ocak · 13.00
                 </div>
             </article>
-        </section>
+            </section>
+        </div>
         <p id="announcement-empty-state" class="announcement-empty-state" hidden>Aramanla eşleşen bir duyuru bulunamadı. Farklı bir kelime veya kategori deneyebilirsin.</p>
     </main>
     <footer class="site-footer">
         <div class="footer-content">
-            <p class="footer-brand">Eğitim ve Etkinlik Duyuru Portalı</p>
             <nav class="footer-nav" aria-label="Alt gezinme">
                 <a href="index.html">Anasayfa</a>
                 <a href="events.html">Etkinlikler</a>
