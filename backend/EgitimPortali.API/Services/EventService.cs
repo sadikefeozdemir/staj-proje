@@ -33,7 +33,8 @@ namespace EgitimPortali.API.Services
                 Title = e.Title,
                 Slug = e.Slug,
                 StartDate = e.StartDate,
-                CategoryName = e.Category?.Name ?? "Kategorisiz"
+                CategoryName = e.Category?.Name ?? "Kategorisiz",
+                OrganizerUnitName = e.OrganizerUnit?.Name
             }).ToList();
 
             _logger.LogInformation("{Count} adet etkinlik başarıyla getirildi.", dtoList.Count);
@@ -107,18 +108,21 @@ namespace EgitimPortali.API.Services
 
             await _repository.EtkinlikEkleAsync(newEvent);
 
-            _logger.LogInformation("Etkinlik başarıyla eklendi. ID: {EventId}", newEvent.Id);
+            var eklenenEtkinlik = await _repository.IdIleGetirAsync(newEvent.Id) ?? newEvent;
+
+            _logger.LogInformation("Etkinlik başarıyla eklendi. ID: {EventId}", eklenenEtkinlik.Id);
 
             return new EventDetailDto
             {
-                Id = newEvent.Id,
-                Slug = newEvent.Slug,
-                Title = newEvent.Title,
-                Description = newEvent.Description,
-                StartDate = newEvent.StartDate,
-                EndDate = newEvent.EndDate,
-                LocationType = newEvent.LocationType,
-                Quota = newEvent.Quota ?? 0
+                Id = eklenenEtkinlik.Id,
+                Slug = eklenenEtkinlik.Slug,
+                Title = eklenenEtkinlik.Title,
+                Description = eklenenEtkinlik.Description,
+                StartDate = eklenenEtkinlik.StartDate,
+                EndDate = eklenenEtkinlik.EndDate,
+                LocationType = eklenenEtkinlik.LocationType,
+                Quota = eklenenEtkinlik.Quota ?? 0,
+                OrganizerUnitName = eklenenEtkinlik.OrganizerUnit?.Name
             };
         }
 

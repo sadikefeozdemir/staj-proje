@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -22,7 +23,10 @@ namespace EgitimPortali.Core
             return _categories.Where(c => !c.IsDeleted).ToList();
         }
 
-        public async Task<List<Category>> TumKategorileriGetirAsync() => await GetAllAsync();
+        public async Task<List<Category>> TumKategorileriGetirAsync()
+        {
+            return await GetAllAsync();
+        }
 
         public Category? GetByName(string name)
         {
@@ -57,16 +61,34 @@ namespace EgitimPortali.Core
             Add(category);
         }
 
-        public async Task KategoriEkleAsync(Category yeniKategori) => await AddAsync(yeniKategori);
+        public async Task KategoriEkleAsync(Category yeniKategori)
+        {
+            await AddAsync(yeniKategori);
+        }
 
+        public Task UpdateAsync(Category category)
+        {
+            var mevcutKategori = _categories.FirstOrDefault(c => c.Id == category.Id);
+
+            if (mevcutKategori != null)
+            {
+                mevcutKategori.Name = category.Name;
+                mevcutKategori.IsActive = category.IsActive;
+                mevcutKategori.IsDeleted = category.IsDeleted;
+            }
+
+            return Task.CompletedTask;
+        }
 
         public Task DeleteAsync(int id)
         {
             var category = _categories.FirstOrDefault(c => c.Id == id);
+
             if (category != null)
             {
                 category.IsDeleted = true;
             }
+
             return Task.CompletedTask;
         }
     }

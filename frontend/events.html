@@ -6,6 +6,7 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <title>Etkinlikler - EĞİTİM VE ETKİNLİK PORTALI</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="js/events.js"></script>
 
     <style>
@@ -51,19 +52,17 @@
             background-image: url("images/engineering-career.svg");
         }
 
-        #type-filters [aria-pressed="true"] {
-            background: linear-gradient(to right, #2563EB, #1D4ED8);
-            color: #fff;
+        .filter-section > summary {
+            list-style: none;
         }
 
-        #type-filters .category-filter {
-            background: linear-gradient(to right, #fff, #e2e8f0);
-            color: #0F172A;
+        .filter-section > summary::-webkit-details-marker {
+            display: none;
         }
 
-            #type-filters .category-filter:hover {
-                background: linear-gradient(to right, #f8fafc, #cbd5e1);
-            }
+        .filter-section:not([open]) > summary i {
+            transform: rotate(180deg);
+        }
 
         #event-cards .event-card > button {
             background: linear-gradient(to right, #1E293B, #1E3A8A);
@@ -76,8 +75,8 @@
             }
 
         #event-cards .event-card {
-            background-color: #dbeafe;
-            background-image: linear-gradient(to bottom right, #e2e8f0, #dbeafe, #748BB8);
+            background-color: #eff6ff;
+            background-image: linear-gradient(to bottom right, #eff6ff, #dbeafe, #c7ddff);
             transition: transform 200ms ease, box-shadow 200ms ease;
             cursor: pointer; 
         }
@@ -129,35 +128,204 @@
             font-size: 0.875rem;
             font-weight: 600;
         }
+
+        .custom-calendar {
+            margin-top: 10px;
+            padding: 12px;
+            border: 1px solid #dbe3ef;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 12px 28px rgb(15 23 42 / 12%);
+        }
+
+        .calendar-header {
+            display: grid;
+            grid-template-columns: 32px 1fr 32px;
+            align-items: center;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .calendar-header button {
+            width: 32px;
+            height: 32px;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: #475569;
+            cursor: pointer;
+        }
+
+        .calendar-header button:hover {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .calendar-month {
+            font-size: 14px;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .calendar-weekdays,
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 3px;
+        }
+
+        .calendar-weekdays span {
+            padding: 5px 0;
+            color: #64748b;
+            font-size: 10px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .calendar-day,
+        .calendar-empty {
+            aspect-ratio: 1;
+            border: 0;
+            border-radius: 9px;
+            background: transparent;
+            color: #334155;
+            font-size: 12px;
+        }
+
+        .calendar-day {
+            cursor: pointer;
+        }
+
+        .calendar-day:hover {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .calendar-day.is-selected {
+            background: linear-gradient(to right, #2563eb, #1e40af);
+            color: #fff;
+            font-weight: 800;
+            box-shadow: 0 4px 10px rgb(37 99 235 / 22%);
+        }
+
+        .calendar-day.is-today {
+            box-shadow: inset 0 0 0 1px #93c5fd;
+        }
+
+        .calendar-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 8px;
+        }
+
+        .calendar-actions button {
+            border: 0;
+            background: transparent;
+            color: #2563eb;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+        }
     </style>
 </head>
 <body class="min-h-screen bg-gradient-to-br from-[#F8FAFC] via-slate-100 to-slate-200 font-sans text-slate-800">
 
-    <main class="mx-auto max-w-7xl px-6 py-10">
-        <a href="index.html" class="mb-6 inline-flex rounded-full bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-slate-900/20 transition hover:from-[#27364B] hover:to-[#1E40AF]">
-            Ana Sayfaya Dön
-        </a>
-        <section class="mb-8 text-center">
-            <h2 class="mb-3 bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] bg-clip-text text-3xl font-bold text-transparent">Tüm Etkinlikler</h2>
-            <p class="mx-auto max-w-2xl text-gray-500">Gençlerin ve öğrencilerin eğitimler, seminerler ve sosyal etkinliklerden anında haberdar olmasını sağlayan duyuru platformu.</p>
-        </section>
-
-        <div class="mb-6">
-            <section class="flex flex-col rounded-2xl border border-slate-300 bg-gradient-to-br from-slate-200 via-blue-100 to-[#748BB8] p-4 shadow-sm" aria-label="Etkinlik arama">
-                <label for="event-search" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700">Etkinliklerde ara</label>
-                <input id="event-search" type="search" placeholder="Etkinlik adı yazın" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-500/20">
-                <div id="type-filters" class="mt-4 flex flex-wrap items-center gap-2" aria-label="Etkinlik türleri">
-                    <span class="mr-1 text-xs font-semibold uppercase tracking-wider text-slate-700">Etkinlik türü:</span>
-                    <button type="button" class="category-filter rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition" data-type="all" aria-pressed="true">Tümü</button>
-                    <button type="button" class="category-filter rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition" data-type="education" aria-pressed="false">Eğitim</button>
-                    <button type="button" class="category-filter rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition" data-type="seminar" aria-pressed="false">Seminer</button>
-                    <button type="button" class="category-filter rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition" data-type="conference" aria-pressed="false">Konferans</button>
+    <nav class="w-full bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] shadow-sm px-6 py-4">
+        <div class="mx-auto flex w-full flex-wrap items-center justify-between gap-3">
+            <div class="flex min-w-0 items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] flex items-center justify-center font-bold text-white text-xl shadow-md shadow-blue-900/30">
+                    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
                 </div>
-                <p id="event-results" class="mt-3 text-xs text-slate-700" data-empty="false" role="status" aria-live="polite"></p>
-            </section>
+                <div class="flex flex-col">
+                    <span class="font-bold text-lg tracking-wider text-white leading-none">EĞİTİM VE ETKİNLİK DUYURU PORTALI</span>
+                    <span class="text-[10px] text-slate-300 tracking-widest uppercase mt-1">Etkinlik &amp; Kulüpler</span>
+                </div>
+            </div>
+            <ul class="hidden md:flex items-center gap-8 text-sm font-medium" aria-label="Ana menü">
+                <li><a href="index.html" class="text-slate-200 font-bold transition-colors hover:text-white">Anasayfa</a></li>
+                <li><a href="events.html" aria-current="page" class="font-bold text-white underline decoration-2 underline-offset-8">Etkinlikler</a></li>
+                <li><a href="duyurular.html" class="text-slate-200 font-bold transition-colors hover:text-white">Duyurular</a></li>
+                <li><a href="contact.html" class="text-slate-200 font-bold transition-colors hover:text-white">İletişim</a></li>
+            </ul>
+            <div class="shrink-0">
+                <a href="login.html" class="whitespace-nowrap bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] hover:from-[#27364B] hover:to-[#1E40AF] text-white font-semibold text-sm px-4 py-2.5 sm:px-7 rounded-full transition-all duration-300 shadow-lg shadow-slate-900/30 flex items-center gap-2 group">
+                    <span>Giriş Yap</span>
+                    <i class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
+                </a>
+            </div>
+            <ul class="flex w-full items-center justify-center gap-x-4 gap-y-2 text-xs font-medium md:hidden" aria-label="Ana menü">
+                <li><a href="index.html" class="text-slate-200 font-bold transition-colors hover:text-white">Anasayfa</a></li>
+                <li><a href="events.html" aria-current="page" class="font-bold text-white underline decoration-2 underline-offset-8">Etkinlikler</a></li>
+                <li><a href="duyurular.html" class="text-slate-200 font-bold transition-colors hover:text-white">Duyurular</a></li>
+                <li><a href="contact.html" class="text-slate-200 font-bold transition-colors hover:text-white">İletişim</a></li>
+            </ul>
         </div>
-        <div id="event-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-6">
-            <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="technology" data-slug="yazilima-giris">
+    </nav>
+
+    <main class="mx-auto max-w-7xl px-6 py-8">
+        <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
+            <aside class="self-start rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto" aria-label="Etkinlik filtreleri">
+                <div class="mb-4">
+                    <label for="event-search" class="mb-2 block text-sm font-semibold text-slate-800">Etkinlik ara</label>
+                    <input id="event-search" type="search" placeholder="Etkinlik adı yazın" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                </div>
+
+                <details class="filter-section border-t border-slate-200 py-3" open>
+                    <summary class="flex cursor-pointer items-center justify-between text-sm font-semibold text-slate-800">
+                        Tarih
+                        <i class="fa-solid fa-chevron-up text-xs text-slate-500 transition-transform" aria-hidden="true"></i>
+                    </summary>
+                    <div class="pt-3">
+                        <label for="event-date" class="sr-only">Etkinlik tarihi seçin</label>
+                        <input id="event-date" type="hidden">
+                        <div class="relative">
+                            <input id="event-date-input" type="text" inputmode="numeric" maxlength="10" placeholder="gg.aa.yyyy" class="w-full rounded-xl border border-slate-200 px-3 py-2 pr-10 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 hover:border-blue-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100" aria-label="Etkinlik tarihi">
+                            <button id="event-date-trigger" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-500 transition hover:bg-blue-50 hover:text-blue-700" aria-expanded="false" aria-label="Takvimi aç">
+                                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div id="custom-calendar" class="custom-calendar" hidden></div>
+                        <div class="mt-3 flex gap-4 text-xs font-medium text-slate-600">
+                            <button type="button" class="date-preset underline underline-offset-4 hover:text-blue-700" data-preset="today" aria-pressed="false">Bugün</button>
+                            <button type="button" class="date-preset underline underline-offset-4 hover:text-blue-700" data-preset="week" aria-pressed="false">Bu hafta</button>
+                        </div>
+                    </div>
+                </details>
+
+                <details id="type-filters" class="filter-section border-t border-slate-200 py-3" open>
+                    <summary class="flex cursor-pointer items-center justify-between text-sm font-semibold text-slate-800">
+                        Etkinlik türü
+                        <i class="fa-solid fa-chevron-up text-xs text-slate-500 transition-transform" aria-hidden="true"></i>
+                    </summary>
+                    <div class="mt-3 space-y-2.5 text-sm text-slate-700">
+                        <label class="flex cursor-pointer items-center gap-2"><input class="category-filter rounded border-slate-300 text-blue-700 focus:ring-blue-500" type="checkbox" data-type="education"><span>Eğitim</span></label>
+                        <label class="flex cursor-pointer items-center gap-2"><input class="category-filter rounded border-slate-300 text-blue-700 focus:ring-blue-500" type="checkbox" data-type="seminar"><span>Seminer</span></label>
+                        <label class="flex cursor-pointer items-center gap-2"><input class="category-filter rounded border-slate-300 text-blue-700 focus:ring-blue-500" type="checkbox" data-type="conference"><span>Konferans</span></label>
+                    </div>
+                </details>
+
+                <details class="filter-section border-t border-slate-200 py-3" open>
+                    <summary class="flex cursor-pointer items-center justify-between text-sm font-semibold text-slate-800">
+                        Mekan
+                        <i class="fa-solid fa-chevron-up text-xs text-slate-500 transition-transform" aria-hidden="true"></i>
+                    </summary>
+                    <div class="pt-3">
+                        <label for="event-location-search" class="sr-only">Mekan ara</label>
+                        <input id="event-location-search" type="search" placeholder="Mekan ara..." class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                        <div id="event-location-options" class="mt-3 max-h-56 space-y-2 overflow-y-auto text-sm text-slate-700"></div>
+                    </div>
+                </details>
+
+                <button id="clear-event-filters" type="button" class="mt-2 w-full rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800">Filtreleri temizle</button>
+                <p id="event-results" class="mt-3 text-xs text-slate-600" data-empty="false" role="status" aria-live="polite"></p>
+                <p id="event-api-status" class="mt-2 text-xs font-semibold text-amber-900" role="status" aria-live="polite"></p>
+            </aside>
+
+            <section aria-label="Etkinlik listesi">
+                <div id="event-cards" class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+            <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="technology" data-type="seminar" data-slug="yazilima-giris" data-event-date="2026-12-05T10:00">
                 <div>
                     <div class="event-image event-image--software bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="Yazılıma giriş semineri görseli">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -181,7 +349,7 @@
                 <button class="w-fit bg-gradient-to-r from-[#8E9AAF] via-[#34495E] to-[#2C3E50] text-[#F4F7F6] text-xs font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#8E9AAF]/30 hover:from-[#A8B1C0] hover:to-[#34495E] transition-all">Detayları Gör</button>
             </div>
 
-            <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="web" data-slug="javascript-ile-web-gelistirme">
+            <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="web" data-type="education" data-slug="javascript-ile-web-gelistirme" data-event-date="2026-12-15T13:30">
                 <div>
                     <div class="event-image event-image--javascript bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="JavaScript ile web geliştirme görseli">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
@@ -203,7 +371,7 @@
                 <button class="w-fit bg-gradient-to-r from-[#8E9AAF] via-[#34495E] to-[#2C3E50] text-[#F4F7F6] text-xs font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#8E9AAF]/30 hover:from-[#A8B1C0] hover:to-[#34495E] transition-all">Detayları Gör</button>
             </div>
 
-            <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="mobile" data-slug="mobil-uygulama-gelistirme">
+            <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="mobile" data-type="education" data-slug="mobil-uygulama-gelistirme" data-event-date="2026-12-23T11:00">
                 <div>
                     <div class="event-image event-image--mobile bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="Mobil uygulama geliştirme görseli">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
@@ -225,7 +393,7 @@
                 <button class="w-fit bg-gradient-to-r from-[#8E9AAF] via-[#34495E] to-[#2C3E50] text-[#F4F7F6] text-xs font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#8E9AAF]/30 hover:from-[#A8B1C0] hover:to-[#34495E] transition-all">Detayları Gör</button>
             </div>
 
-            <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="developer" data-slug="git-github-egitimi">
+            <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="developer" data-type="education" data-slug="git-github-egitimi" data-event-date="2027-01-09T14:00">
                 <div>
                     <div class="event-image event-image--git bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="Git ve GitHub eğitimi görseli">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
@@ -247,7 +415,7 @@
                 <button class="w-fit bg-gradient-to-r from-[#8E9AAF] via-[#34495E] to-[#2C3E50] text-[#F4F7F6] text-xs font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#8E9AAF]/30 hover:from-[#A8B1C0] hover:to-[#34495E] transition-all">Detayları Gör</button>
             </div>
 
-            <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="web" data-slug="tailwind-css">
+            <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="web" data-type="education" data-slug="tailwind-css">
                 <div>
                     <div class="event-image event-image--tailwind bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="Tailwind CSS workshop görseli">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
@@ -268,7 +436,7 @@
                 </div>
                 <button class="w-fit bg-gradient-to-r from-[#8E9AAF] via-[#34495E] to-[#2C3E50] text-[#F4F7F6] text-xs font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#8E9AAF]/30 hover:from-[#A8B1C0] hover:to-[#34495E] transition-all">Detayları Gör</button>
             </div>
-            <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="technology" data-slug="yapay-zeka">
+            <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="technology" data-type="conference" data-slug="yapay-zeka" data-event-date="2027-01-23T13:00">
                 <div>
                     <div class="event-image event-image--ai bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="Yapay zeka konferansı görseli">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
@@ -290,7 +458,7 @@
                 <button class="w-fit bg-gradient-to-r from-[#8E9AAF] via-[#34495E] to-[#2C3E50] text-[#F4F7F6] text-xs font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#8E9AAF]/30 hover:from-[#A8B1C0] hover:to-[#34495E] transition-all">Detayları Gör</button>
             </div>
 
-            <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="security" data-slug="siber-guvenlik">
+            <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="security" data-type="seminar" data-slug="siber-guvenlik" data-event-date="2026-11-28T14:00">
                 <div>
                     <div class="event-image event-image--cybersecurity bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="Siber güvenlik görseli">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
@@ -312,7 +480,7 @@
                 <button class="w-fit bg-gradient-to-r from-[#8E9AAF] via-[#34495E] to-[#2C3E50] text-[#F4F7F6] text-xs font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#8E9AAF]/30 hover:from-[#A8B1C0] hover:to-[#34495E] transition-all">Detayları Gör</button>
             </div>
 
-            <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="engineering" data-slug="muhendislik-ve-yazilim-kariyer">
+            <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="engineering" data-type="seminar" data-slug="muhendislik-ve-yazilim-kariyer" data-event-date="2027-01-16T10:00">
                 <div>
                     <div class="event-image event-image--engineering bg-slate-100 rounded-xl h-48 flex items-center justify-center text-slate-400 gap-2 mb-4" role="img" aria-label="Mühendislik ve yazılım kariyer etkinliği görseli">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
@@ -333,9 +501,11 @@
                 </div>
                 <button class="w-fit bg-gradient-to-r from-[#8E9AAF] via-[#34495E] to-[#2C3E50] text-[#F4F7F6] text-xs font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#8E9AAF]/30 hover:from-[#A8B1C0] hover:to-[#34495E] transition-all">Detayları Gör</button>
             </div>
+                </div>
+            </section>
         </div>
 
-        <dialog id="auth-dialog" class="w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-slate-300 bg-gradient-to-br from-slate-200 via-blue-100 to-[#748BB8] p-0 shadow-2xl backdrop:bg-slate-900/50" aria-labelledby="auth-dialog-title">
+        <dialog id="auth-dialog" class="w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-slate-300 bg-gradient-to-br from-[#EFF6FF] via-[#DBEAFE] to-[#C7DDFF] p-0 shadow-2xl backdrop:bg-slate-900/50" aria-labelledby="auth-dialog-title">
             <div class="p-6 text-center">
                 <button id="close-auth-dialog" type="button" class="float-right -mt-2 -mr-2 rounded-full px-3 py-1 text-xl leading-6 text-slate-500 hover:bg-slate-100" aria-label="Pencereyi kapat">×</button>
                 <h2 id="auth-dialog-title" class="mb-2 text-xl font-bold text-slate-900">Katılmak için giriş yapın</h2>
@@ -346,34 +516,46 @@
                 </div>
             </div>
         </dialog>
-    </main>
 
-    <div id="event-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
-        <div class="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
-            <button id="close-modal-btn" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700">
-                <i class="fa-solid fa-xmark text-xl"></i>
-            </button>
+        <div id="event-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+            <div class="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+                <button id="close-modal-btn" type="button" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700" aria-label="Pencereyi kapat">
+                    <i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i>
+                </button>
 
-            <div id="modal-status-message" class="py-10 text-center font-semibold text-slate-600">
-                Etkinlik detayları yükleniyor...
-            </div>
-
-            <div id="modal-content" class="hidden">
-                <span id="modal-category" class="text-xs font-bold text-blue-600 uppercase tracking-wider">Kategori</span>
-                <h2 id="modal-title" class="mt-2 text-2xl font-bold text-slate-900">Etkinlik Başlığı</h2>
-
-                <div class="mt-4 space-y-2 text-sm text-slate-700">
-                    <p><i class="fa-regular fa-calendar-days mr-2"></i><span id="modal-date">Tarih</span></p>
-                    <p><i class="fa-solid fa-location-dot mr-2"></i><span id="modal-location">Konum</span></p>
+                <div id="modal-status-message" class="py-10 text-center font-semibold text-slate-600">
+                    Etkinlik detayları yükleniyor...
                 </div>
 
-                <div class="mt-6 border-t border-slate-200 pt-4">
-                    <h3 class="text-sm font-semibold text-slate-900 mb-2">Açıklama</h3>
-                    <p id="modal-description" class="text-sm text-slate-600 leading-relaxed">Açıklama metni burada yer alacak.</p>
+                <div id="modal-content" class="hidden">
+                    <span id="modal-category" class="text-xs font-bold uppercase tracking-wider text-blue-600">Kategori</span>
+                    <h2 id="modal-title" class="mt-2 text-2xl font-bold text-slate-900">Etkinlik Başlığı</h2>
+
+                    <div class="mt-4 space-y-2 text-sm text-slate-700">
+                        <p><i class="fa-regular fa-calendar-days mr-2" aria-hidden="true"></i><span id="modal-date">Tarih</span></p>
+                        <p><i class="fa-solid fa-location-dot mr-2" aria-hidden="true"></i><span id="modal-location">Konum</span></p>
+                    </div>
+
+                    <div class="mt-6 border-t border-slate-200 pt-4">
+                        <h3 class="mb-2 text-sm font-semibold text-slate-900">Açıklama</h3>
+                        <p id="modal-description" class="text-sm leading-relaxed text-slate-600">Açıklama metni burada yer alacak.</p>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+    </main>
+
+    <footer class="mt-8 bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] px-6 py-2 text-slate-300">
+        <div class="mx-auto flex max-w-7xl flex-col items-center gap-1 text-center">
+            <nav class="flex items-center justify-center gap-4 text-sm font-semibold text-white" aria-label="Alt gezinme">
+                <a href="index.html" class="text-white transition hover:text-white">Anasayfa</a>
+                <a href="events.html" class="text-white transition hover:text-white">Etkinlikler</a>
+                <a href="duyurular.html" class="text-white transition hover:text-white">Duyurular</a>
+                <a href="contact.html" class="text-white transition hover:text-white">İletişim</a>
+            </nav>
+            <p class="text-sm font-semibold text-white">&copy; 2026 Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
 
 </body>
 </html>

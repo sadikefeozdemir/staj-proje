@@ -49,7 +49,6 @@ namespace EgitimPortali.API.Controllers
             {
                 return BadRequest(ModelState);
             }
-
             var yeniEtkinlikDto = await _eventService.EtkinlikEkleAsync(dto);
             return CreatedAtAction(nameof(GetById), new { id = yeniEtkinlikDto.Id }, yeniEtkinlikDto);
         }

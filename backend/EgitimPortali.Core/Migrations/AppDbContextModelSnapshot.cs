@@ -35,9 +35,13 @@ namespace EgitimPortali.Core.Migrations
 
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(4000)
+                        .HasColumnType("varchar(4000)");
 
                     b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("datetime(6)");
 
                     b.Property<bool>("IsActive")
@@ -48,43 +52,14 @@ namespace EgitimPortali.Core.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Announcements");
+                    b.HasIndex("CategoryId");
 
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CategoryId = 1,
-                            Content = "Kurum içi tüm eğitim ve etkinlik kayıtlarını artık bu sistem üzerinden yapabilirsiniz.",
-                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsActive = false,
-                            IsDeleted = false,
-                            Title = "Yeni Eğitim Portalı Yayında!"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            CategoryId = 1,
-                            Content = "Backend yeteneklerinizi geliştirmek için planlanan .NET Bootcamp kayıtlarını kaçırmayın.",
-                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsActive = false,
-                            IsDeleted = false,
-                            Title = "C# Kampı Kayıtları Başladı"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            CategoryId = 1,
-                            Content = "Yıl sonu proje demoları 31 Aralık tarihinde BİM Ana Konferans Salonunda gerçekleştirilecektir.",
-                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsActive = false,
-                            IsDeleted = false,
-                            Title = "Stajyer Sunumları Geri Sayım"
-                        });
+                    b.ToTable("Announcements");
                 });
 
             modelBuilder.Entity("EgitimPortali.Core.Models.Category", b =>
@@ -112,29 +87,6 @@ namespace EgitimPortali.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            IsActive = true,
-                            IsDeleted = false,
-                            Name = "Eğitim"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            IsActive = true,
-                            IsDeleted = false,
-                            Name = "Seminer"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            IsActive = true,
-                            IsDeleted = false,
-                            Name = "Toplantı"
-                        });
                 });
 
             modelBuilder.Entity("EgitimPortali.Core.Models.ContactMessage", b =>
@@ -156,19 +108,23 @@ namespace EgitimPortali.Core.Migrations
 
                     b.Property<string>("Message")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(2000)
+                        .HasColumnType("varchar(2000)");
 
                     b.Property<string>("SenderEmail")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
 
                     b.Property<string>("SenderName")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
 
                     b.Property<string>("Subject")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
 
                     b.HasKey("Id");
 
@@ -237,83 +193,7 @@ namespace EgitimPortali.Core.Migrations
                     b.HasIndex("Slug")
                         .IsUnique();
 
-                    b.ToTable("Events", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CategoryId = 1,
-                            Description = "Sıfırdan ileri seviyeye .NET eğitimi.",
-                            EndDate = new DateTime(2026, 12, 5, 17, 0, 0, 0, DateTimeKind.Utc),
-                            IsDeleted = false,
-                            LocationType = "Fiziksel",
-                            OrganizerUnitId = 1,
-                            PhysicalAddress = "BİM Ana Konferans Salonu",
-                            Quota = 50,
-                            Slug = "csharp-net-bootcamp",
-                            StartDate = new DateTime(2026, 12, 1, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Title = "C# ve .NET Bootcamp"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            CategoryId = 2,
-                            Description = "EF Core ve MySQL performans ipuçları.",
-                            EndDate = new DateTime(2026, 12, 20, 15, 0, 0, 0, DateTimeKind.Utc),
-                            IsDeleted = false,
-                            LocationType = "Online",
-                            OnlineMeetingUrl = "https://zoom.us/j/987654",
-                            OrganizerUnitId = 1,
-                            Slug = "veritabani-optimizasyonu",
-                            StartDate = new DateTime(2026, 12, 20, 13, 0, 0, 0, DateTimeKind.Utc),
-                            Title = "Veritabanı Optimizasyonu"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            CategoryId = 1,
-                            Description = "Konteyner mimarisine giriş.",
-                            EndDate = new DateTime(2026, 12, 22, 12, 0, 0, 0, DateTimeKind.Utc),
-                            IsDeleted = false,
-                            LocationType = "Fiziksel",
-                            OrganizerUnitId = 1,
-                            PhysicalAddress = "Eğitim Sınıfı 1",
-                            Quota = 40,
-                            Slug = "docker-temelleri",
-                            StartDate = new DateTime(2026, 12, 22, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Title = "Docker Temelleri"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            CategoryId = 2,
-                            Description = "Kurum içi güvenlik kuralları.",
-                            EndDate = new DateTime(2026, 12, 28, 16, 0, 0, 0, DateTimeKind.Utc),
-                            IsDeleted = false,
-                            LocationType = "Online",
-                            OnlineMeetingUrl = "https://zoom.us/j/112233",
-                            OrganizerUnitId = 2,
-                            Quota = 500,
-                            Slug = "siber-guvenlik-farkindaligi",
-                            StartDate = new DateTime(2026, 12, 28, 14, 0, 0, 0, DateTimeKind.Utc),
-                            Title = "Siber Güvenlik Farkındalığı"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            CategoryId = 3,
-                            Description = "Stajyerlerin geliştirdiği Eğitim Portalı demosu.",
-                            EndDate = new DateTime(2026, 12, 31, 14, 0, 0, 0, DateTimeKind.Utc),
-                            IsDeleted = false,
-                            LocationType = "Fiziksel",
-                            OrganizerUnitId = 1,
-                            PhysicalAddress = "BİM Ana Konferans Salonu",
-                            Quota = 150,
-                            Slug = "stajyer-proje-sunumlari",
-                            StartDate = new DateTime(2026, 12, 31, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Title = "Stajyer Proje Sunumları"
-                        });
+                    b.ToTable("Events");
                 });
 
             modelBuilder.Entity("EgitimPortali.Core.Models.OrganizerUnit", b =>
@@ -334,21 +214,18 @@ namespace EgitimPortali.Core.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("OrganizerUnits", (string)null);
+                    b.ToTable("OrganizerUnits");
+                });
 
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            IsDeleted = false,
-                            Name = "İnsan Kaynakları"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            IsDeleted = false,
-                            Name = "Bilgi Teknolojileri"
-                        });
+            modelBuilder.Entity("EgitimPortali.Core.Models.Announcement", b =>
+                {
+                    b.HasOne("EgitimPortali.Core.Models.Category", "Category")
+                        .WithMany("Announcements")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Category");
                 });
 
             modelBuilder.Entity("EgitimPortali.Core.Models.Event", b =>
@@ -356,13 +233,13 @@ namespace EgitimPortali.Core.Migrations
                     b.HasOne("EgitimPortali.Core.Models.Category", "Category")
                         .WithMany("Events")
                         .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("EgitimPortali.Core.Models.OrganizerUnit", "OrganizerUnit")
                         .WithMany("Events")
                         .HasForeignKey("OrganizerUnitId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Category");
@@ -372,6 +249,8 @@ namespace EgitimPortali.Core.Migrations
 
             modelBuilder.Entity("EgitimPortali.Core.Models.Category", b =>
                 {
+                    b.Navigation("Announcements");
+
                     b.Navigation("Events");
                 });
 

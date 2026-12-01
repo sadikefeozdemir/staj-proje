@@ -22,6 +22,7 @@ namespace EgitimPortali.Core
             var query = _context.Events
                 .AsNoTracking()
                 .Include(e => e.Category)
+                .Include(e => e.OrganizerUnit)
                 .AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(search))
@@ -69,13 +70,17 @@ namespace EgitimPortali.Core
 
         public async Task<Event?> IdIleGetirAsync(int id)
         {
-            return await _context.Events.FirstOrDefaultAsync(e => e.Id == id);
+            return await _context.Events
+                .Include(e => e.Category)
+                .Include(e => e.OrganizerUnit)
+                .FirstOrDefaultAsync(e => e.Id == id);
         }
 
         public async Task<Event?> SlugIleGetirAsync(string slug)
         {
             return await _context.Events
                 .AsNoTracking()
+                .Include(e => e.Category)
                 .Include(e => e.OrganizerUnit)
                 .FirstOrDefaultAsync(e => e.Slug == slug);
         }

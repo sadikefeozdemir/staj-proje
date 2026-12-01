@@ -7,45 +7,161 @@
     <title>Giriş Yap - Eğitim ve Etkinlik Portalı</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .login-page {
+            position: relative;
+            isolation: isolate;
+            background-image: url("images/campus-login-background.png");
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .login-page::before {
+            content: none;
+        }
+
+        .login-card {
+            width: min(100%, 620px);
+            height: calc(100vh - 100px);
+            max-height: 820px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid rgb(255 255 255 / 78%);
+            border-radius: 24px;
+            background: rgb(248 250 252 / 92%);
+            box-shadow: 0 24px 64px rgb(15 23 42 / 28%);
+            backdrop-filter: blur(14px);
+            overflow-y: auto;
+        }
+
+        .login-card form {
+            flex-shrink: 0;
+        }
+
+        .account-form-slot {
+            height: 300px;
+            overflow-y: auto;
+            padding-right: 2px;
+            scrollbar-width: none;
+        }
+
+        .account-form-slot::-webkit-scrollbar,
+        .login-card::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+        }
+
+        .signup-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .signup-full {
+            grid-column: 1 / -1;
+        }
+
+        .password-rules {
+            margin: 8px 0 0;
+            padding-left: 18px;
+            color: #475569;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        #social-divider,
+        #social-actions {
+            width: min(100%, 480px);
+            margin-inline: auto;
+        }
+
+        #social-divider {
+            margin-top: 8px;
+            margin-bottom: 6px;
+        }
+
+        #social-actions {
+            gap: 4px;
+        }
+
+        #social-actions > button,
+        #social-actions > div > button {
+            min-height: 40px;
+            padding-top: 8px;
+            padding-bottom: 8px;
+        }
+
+        @media (max-width: 640px) {
+            .signup-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .signup-full {
+                grid-column: auto;
+            }
+
+            .account-form-slot {
+                height: 300px;
+            }
+        }
+    </style>
 </head>
 <body class="min-h-screen bg-gradient-to-br from-[#F8FAFC] via-slate-100 to-slate-200 text-slate-800">
-    <nav class="w-full bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] px-4 py-4 shadow-sm sm:px-6">
-        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
-            <a href="index.html" class="flex min-w-0 items-center gap-3">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-xl font-bold text-white shadow-md shadow-blue-900/30">
+    <nav class="w-full bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] shadow-sm px-6 py-4">
+        <div class="mx-auto flex w-full flex-wrap items-center justify-between gap-3">
+            <div class="flex min-w-0 items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] flex items-center justify-center font-bold text-white text-xl shadow-md shadow-blue-900/30">
                     <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-                </span>
-                <span class="flex min-w-0 flex-col">
-                    <span class="text-sm font-bold leading-tight tracking-wide text-white sm:text-lg">EĞİTİM VE ETKİNLİK DUYURU PORTALI</span>
-                    <span class="mt-1 text-[10px] uppercase tracking-widest text-slate-300">Etkinlik & Kulüpler</span>
-                </span>
-            </a>
-            <a href="index.html" class="flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/30 transition-all hover:from-[#27364B] hover:to-[#1E40AF] sm:px-6">
-                <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
-                <span>Ana Sayfa</span>
-            </a>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-lg tracking-wider text-white leading-none">EĞİTİM VE ETKİNLİK DUYURU PORTALI</span>
+                    <span class="text-[10px] text-slate-300 tracking-widest uppercase mt-1">Etkinlik & Kulüpler</span>
+                </div>
+            </div>
+            <ul class="hidden md:flex items-center gap-8 text-sm font-medium" aria-label="Ana menü">
+                <li><a href="index.html" class="text-white font-bold transition-colors hover:text-white">Anasayfa</a></li>
+                <li><a href="events.html" class="text-slate-200 font-bold transition-colors hover:text-white">Etkinlikler</a></li>
+                <li><a href="duyurular.html" class="text-slate-200 font-bold transition-colors hover:text-white">Duyurular</a></li>
+                <li><a href="contact.html" class="text-slate-200 font-bold transition-colors hover:text-white">İletişim</a></li>
+            </ul>
+            <div class="shrink-0">
+                <a href="login.html" aria-current="page" class="whitespace-nowrap bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] hover:from-[#27364B] hover:to-[#1E40AF] text-white font-semibold text-sm px-4 py-2.5 sm:px-7 rounded-full transition-all duration-300 shadow-lg shadow-slate-900/30 flex items-center gap-2 group">
+                    <span>Giriş Yap</span>
+                    <i class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
+                </a>
+            </div>
+            <ul class="flex w-full items-center justify-center gap-x-4 gap-y-2 text-xs font-medium md:hidden" aria-label="Ana menü">
+                <li><a href="index.html" class="text-white font-bold transition-colors hover:text-white">Anasayfa</a></li>
+                <li><a href="events.html" class="text-slate-200 font-bold transition-colors hover:text-white">Etkinlikler</a></li>
+                <li><a href="duyurular.html" class="text-slate-200 font-bold transition-colors hover:text-white">Duyurular</a></li>
+                <li><a href="contact.html" class="text-slate-200 font-bold transition-colors hover:text-white">İletişim</a></li>
+            </ul>
         </div>
     </nav>
 
-    <main class="flex min-h-[calc(100vh-73px)] items-center justify-center px-4 py-10 sm:px-6">
-        <section class="w-full max-w-md rounded-2xl border border-slate-300 bg-gradient-to-br from-slate-200 via-blue-100 to-[#748BB8] p-6 shadow-xl shadow-slate-900/10 sm:p-8">
-            <div class="mb-8 text-center">
-                <span class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-2xl text-white shadow-lg shadow-blue-900/25">
+    <main class="login-page flex min-h-[calc(100vh-73px)] items-center justify-center px-4 py-6 sm:px-6">
+        <section class="login-card p-6 sm:p-8">
+            <div class="mb-3 text-center">
+                <span class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-xl text-white shadow-lg shadow-blue-900/25">
                     <i class="fa-solid fa-user" aria-hidden="true"></i>
                 </span>
-                <h1 class="mb-2 bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] bg-clip-text text-3xl font-bold text-transparent">Hoş Geldiniz</h1>
-                <p class="text-sm text-slate-700">Eğitim ve Etkinlik Portalına giriş yapın</p>
+                <h1 class="mb-1 bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] bg-clip-text text-2xl font-bold text-transparent">Hoş Geldiniz</h1>
+                <p class="text-xs text-slate-700">Eğitim ve Etkinlik Portalına giriş yapın</p>
             </div>
 
-            <div class="mb-6 grid grid-cols-2 rounded-full bg-gradient-to-r from-slate-100 to-slate-200 p-1" aria-label="Hesap işlemi">
+            <div class="mb-3 grid grid-cols-2 rounded-full bg-gradient-to-r from-slate-100 to-slate-200 p-1" aria-label="Hesap işlemi">
                 <button id="show-login" type="button" class="rounded-full bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] px-4 py-2.5 text-sm font-semibold text-white shadow-sm" aria-pressed="true">Giriş Yap</button>
                 <button id="show-signup" type="button" class="rounded-full px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:text-slate-900" aria-pressed="false">Üye Ol</button>
             </div>
 
-            <form id="login-form" class="space-y-5">
+            <div class="account-form-slot">
+            <form id="login-form" class="space-y-3">
                 <div>
                     <label for="email" class="mb-1.5 block text-sm font-medium text-slate-700">E-posta Adresi</label>
                     <input id="email" name="email" type="email" autocomplete="email" required
+                        autofocus
                         class="w-full rounded-lg border border-slate-300 px-4 py-3 transition focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                         placeholder="ornek@email.com">
                 </div>
@@ -62,7 +178,7 @@
                         <input type="checkbox" name="remember" class="mr-2 rounded border-slate-300 text-slate-700 focus:ring-slate-500">
                         Beni Hatırla
                     </label>
-                    <a href="#" class="text-blue-700 transition hover:text-blue-800 hover:underline">Şifremi Unuttum</a>
+                    <button id="forgot-password" type="button" class="text-blue-700 transition hover:text-blue-800 hover:underline">Şifremi Unuttum</button>
                 </div>
 
                 <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] py-3 font-semibold text-white shadow-lg shadow-slate-900/20 transition-all hover:from-[#27364B] hover:to-[#1E40AF]">
@@ -71,26 +187,73 @@
                 </button>
             </form>
 
-            <form id="signup-form" class="space-y-5" hidden>
-                <div>
-                    <label for="signup-name" class="mb-1.5 block text-sm font-medium text-slate-700">Ad Soyad</label>
-                    <input id="signup-name" name="name" type="text" autocomplete="name" required
-                        class="w-full rounded-lg border border-slate-300 px-4 py-3 transition focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-                        placeholder="Adınızı ve soyadınızı girin">
-                </div>
-
-                <div>
-                    <label for="signup-email" class="mb-1.5 block text-sm font-medium text-slate-700">E-posta Adresi</label>
-                    <input id="signup-email" name="email" type="email" autocomplete="email" required
-                        class="w-full rounded-lg border border-slate-300 px-4 py-3 transition focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-                        placeholder="ornek@email.com">
-                </div>
-
-                <div>
-                    <label for="signup-password" class="mb-1.5 block text-sm font-medium text-slate-700">Şifre</label>
-                    <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required
-                        class="w-full rounded-lg border border-slate-300 px-4 py-3 transition focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-                        placeholder="En az 8 karakter">
+            <form id="signup-form" class="space-y-4" hidden>
+                <div class="signup-grid">
+                    <div>
+                        <label for="signup-first-name" class="mb-1.5 block text-sm font-medium text-slate-700">Ad</label>
+                        <input id="signup-first-name" name="firstName" type="text" autocomplete="given-name" required
+                            class="w-full rounded-lg border border-slate-300 px-4 py-3 transition placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                            placeholder="Ad">
+                    </div>
+                    <div>
+                        <label for="signup-last-name" class="mb-1.5 block text-sm font-medium text-slate-700">Soyad</label>
+                        <input id="signup-last-name" name="lastName" type="text" autocomplete="family-name" required
+                            class="w-full rounded-lg border border-slate-300 px-4 py-3 transition placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                            placeholder="Soyad">
+                    </div>
+                    <div>
+                        <label for="signup-email" class="mb-1.5 block text-sm font-medium text-slate-700">E-posta Adresi</label>
+                        <input id="signup-email" name="email" type="email" autocomplete="email" required
+                            class="w-full rounded-lg border border-slate-300 px-4 py-3 transition placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                            placeholder="E-posta adresi">
+                    </div>
+                    <div>
+                        <label for="signup-phone" class="mb-1.5 block text-sm font-medium text-slate-700">Cep Telefonu</label>
+                        <input id="signup-phone" name="phone" type="tel" autocomplete="tel" required
+                            class="w-full rounded-lg border border-slate-300 px-4 py-3 transition placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                            placeholder="Cep Telefonu">
+                    </div>
+                    <div class="signup-full">
+                        <label for="signup-gender" class="mb-1.5 block text-sm font-medium text-slate-700">Cinsiyet</label>
+                        <select id="signup-gender" name="gender" required
+                            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-500 transition focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+                            <option value="">Cinsiyet seçin</option>
+                            <option value="female">Kadın</option>
+                            <option value="male">Erkek</option>
+                            <option value="other">Belirtmek istemiyorum</option>
+                        </select>
+                    </div>
+                    <fieldset class="signup-full">
+                        <legend class="mb-1.5 text-sm font-medium text-slate-700">Doğum Tarihi</legend>
+                        <div class="grid grid-cols-3 gap-2">
+                            <select id="birth-day" name="birthDay" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+                                <option value="">Gün</option>
+                            </select>
+                            <select id="birth-month" name="birthMonth" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+                                <option value="">Ay</option>
+                            </select>
+                            <select id="birth-year" name="birthYear" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+                                <option value="">Yıl</option>
+                            </select>
+                        </div>
+                    </fieldset>
+                    <div class="signup-full">
+                        <label for="signup-password" class="mb-1.5 block text-sm font-medium text-slate-700">Şifre Oluştur</label>
+                        <div class="relative">
+                            <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="10" required
+                                class="w-full rounded-lg border border-slate-300 px-4 py-3 pr-12 transition placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                                placeholder="Şifre">
+                            <button id="toggle-signup-password" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800" aria-label="Şifreyi göster">
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <ul class="password-rules">
+                            <li>En az 10 karakterden oluşmalıdır.</li>
+                            <li>İçerisinde bir büyük harf bulunmalıdır.</li>
+                            <li>İçerisinde bir rakam bulunmalıdır.</li>
+                            <li>İçerisinde bir özel karakter bulunmalıdır.</li>
+                        </ul>
+                    </div>
                 </div>
 
                 <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] py-3 font-semibold text-white shadow-lg shadow-slate-900/20 transition-all hover:from-[#27364B] hover:to-[#1E40AF]">
@@ -98,25 +261,26 @@
                     <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
                 </button>
             </form>
-            <p id="account-feedback" class="mt-4 bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-sm text-transparent" role="status" aria-live="polite"></p>
+            </div>
+            <p id="account-feedback" class="mt-1 bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-sm text-transparent" role="status" aria-live="polite"></p>
 
-            <div class="my-6 flex items-center gap-3" aria-hidden="true">
-                <span class="h-px flex-1 bg-slate-200"></span>
-                <span class="bg-gradient-to-r from-white to-slate-50 px-1 text-xs font-medium text-slate-500">VEYA</span>
-                <span class="h-px flex-1 bg-slate-200"></span>
+            <div id="social-divider" class="my-6 flex items-center gap-3" aria-hidden="true">
+                <span class="h-px flex-1 bg-slate-300"></span>
+                <span class="px-1 text-xs font-medium text-slate-500">YA DA</span>
+                <span class="h-px flex-1 bg-slate-300"></span>
             </div>
 
-            <div class="space-y-3">
+            <div id="social-actions" class="space-y-3">
                 <button type="button" class="flex w-full items-center justify-center gap-3 rounded-full border-2 border-slate-300 bg-gradient-to-r from-white to-slate-100 px-4 py-3 text-sm font-medium text-slate-700 transition hover:from-slate-50 hover:to-slate-200">
                     <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
                     Telefon ile devam et
                 </button>
-                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <button type="button" class="flex items-center justify-center gap-3 rounded-full border border-slate-400 bg-gradient-to-r from-white to-slate-100 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:from-slate-50 hover:to-slate-200">
+                <div class="flex flex-col gap-3">
+                    <button type="button" class="flex w-full items-center justify-center gap-3 rounded-full border border-slate-400 bg-gradient-to-r from-white to-slate-100 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:from-slate-50 hover:to-slate-200">
                         <i class="fa-brands fa-google text-base text-[#4285F4]" aria-hidden="true"></i>
                         Google ile devam et
                     </button>
-                    <button type="button" class="flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-slate-900 to-black px-4 py-3 text-sm font-semibold text-white transition hover:from-slate-800 hover:to-slate-900">
+                    <button type="button" class="flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-slate-900 to-black px-4 py-3 text-sm font-semibold text-white transition hover:from-slate-800 hover:to-slate-900">
                         <i class="fa-brands fa-apple text-lg" aria-hidden="true"></i>
                         Apple ile devam et
                     </button>
@@ -128,17 +292,35 @@
             </p>
         </section>
     </main>
+    <footer class="bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] px-6 py-2 text-slate-300">
+        <div class="mx-auto flex max-w-7xl flex-col items-center gap-1 text-center">
+            <nav class="flex items-center justify-center gap-4 text-sm font-semibold text-white" aria-label="Alt gezinme">
+                <a href="index.html" class="text-white transition hover:text-white">Anasayfa</a>
+                <a href="events.html" class="text-white transition hover:text-white">Etkinlikler</a>
+                <a href="duyurular.html" class="text-white transition hover:text-white">Duyurular</a>
+                <a href="contact.html" class="text-white transition hover:text-white">İletişim</a>
+            </nav>
+            <p class="text-sm font-semibold text-white">&copy; 2026 Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
     <script>
         const loginTab = document.getElementById('show-login');
         const signupTab = document.getElementById('show-signup');
         const loginForm = document.getElementById('login-form');
         const signupForm = document.getElementById('signup-form');
         const accountFeedback = document.getElementById('account-feedback');
+        const forgotPassword = document.getElementById('forgot-password');
+        const socialDivider = document.getElementById('social-divider');
+        const socialActions = document.getElementById('social-actions');
 
         const showAccountForm = (mode) => {
             const isLogin = mode === 'login';
             loginForm.hidden = !isLogin;
             signupForm.hidden = isLogin;
+            const accountFormSlot = document.querySelector('.account-form-slot');
+            if (accountFormSlot) {
+                accountFormSlot.style.height = isLogin ? '300px' : '430px';
+            }
             loginTab.setAttribute('aria-pressed', String(isLogin));
             signupTab.setAttribute('aria-pressed', String(!isLogin));
             loginTab.className = isLogin
@@ -147,15 +329,69 @@
             signupTab.className = isLogin
                 ? 'rounded-full px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:text-slate-900'
                 : 'rounded-full bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] px-4 py-2.5 text-sm font-semibold text-white shadow-sm';
+            socialDivider.hidden = !isLogin;
+            socialActions.hidden = !isLogin;
             accountFeedback.textContent = '';
         };
 
-        loginTab.addEventListener('click', () => showAccountForm('login'));
-        signupTab.addEventListener('click', () => showAccountForm('signup'));
+        loginTab.addEventListener('click', () => {
+            showAccountForm('login');
+            document.getElementById('email').focus();
+        });
+        signupTab.addEventListener('click', () => {
+            showAccountForm('signup');
+            document.getElementById('signup-first-name').focus();
+        });
+        forgotPassword.addEventListener('click', () => {
+            accountFeedback.textContent = 'Şifre yenileme henüz etkin değil. Bilgileriniz kaydedilmedi.';
+        });
+
+        const birthDay = document.getElementById('birth-day');
+        const birthMonth = document.getElementById('birth-month');
+        const birthYear = document.getElementById('birth-year');
+        const signupPassword = document.getElementById('signup-password');
+        const toggleSignupPassword = document.getElementById('toggle-signup-password');
+
+        for (let day = 1; day <= 31; day += 1) {
+            birthDay.insertAdjacentHTML('beforeend', `<option value="${day}">${day}</option>`);
+        }
+
+        const turkishMonths = [
+            'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+            'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
+        ];
+        turkishMonths.forEach((month, index) => {
+            birthMonth.insertAdjacentHTML('beforeend', `<option value="${index + 1}">${month}</option>`);
+        });
+
+        const currentYear = new Date().getFullYear();
+        for (let year = currentYear - 10; year >= currentYear - 100; year -= 1) {
+            birthYear.insertAdjacentHTML('beforeend', `<option value="${year}">${year}</option>`);
+        }
+
+        toggleSignupPassword.addEventListener('click', () => {
+            const isPassword = signupPassword.type === 'password';
+            signupPassword.type = isPassword ? 'text' : 'password';
+            toggleSignupPassword.setAttribute('aria-label', isPassword ? 'Şifreyi gizle' : 'Şifreyi göster');
+            toggleSignupPassword.innerHTML = isPassword
+                ? '<i class="fa-regular fa-eye-slash" aria-hidden="true"></i>'
+                : '<i class="fa-regular fa-eye" aria-hidden="true"></i>';
+        });
 
         [loginForm, signupForm].forEach((form) => {
             form.addEventListener('submit', (event) => {
                 event.preventDefault();
+                if (form === signupForm) {
+                    const password = signupPassword.value;
+                    const isValidPassword = password.length >= 10
+                        && /[A-ZÇĞİÖŞÜ]/.test(password)
+                        && /\d/.test(password)
+                        && /[^A-Za-z0-9ÇĞİÖŞÜçğıöşü]/.test(password);
+                    if (!isValidPassword) {
+                        accountFeedback.textContent = 'Şifre lütfen belirtilen kurallara uygun oluşturulsun.';
+                        return;
+                    }
+                }
                 accountFeedback.textContent = 'Form doğrulandı ancak hesap sistemi henüz etkin değil. Bilgileriniz kaydedilmedi.';
             });
         });

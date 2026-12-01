@@ -14,7 +14,8 @@ namespace EgitimPortali.Core.Repositories
         Task AddAsync(Category category);
         Task KategoriEkleAsync(Category yeniKategori);
 
-     
+
         Task DeleteAsync(int id);
+        Task UpdateAsync(Category category);
     }
 }
