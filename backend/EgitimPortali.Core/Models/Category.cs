@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
@@ -13,9 +14,13 @@ namespace EgitimPortali.Core.Models
         public string Name { get; set; } = string.Empty;
 
         public bool IsActive { get; set; } = true;
+
         public bool IsDeleted { get; set; } = false;
+
         public DateTime? DeletedAt { get; set; }
 
         public ICollection<Event> Events { get; set; } = new List<Event>();
+
+        public ICollection<Announcement> Announcements { get; set; } = new List<Announcement>();
     }
 }

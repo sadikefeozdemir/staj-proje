@@ -24,7 +24,7 @@ Sistemin sürdürülebilirliğini, test edilebilirliğini ve genişletilebilirli
 3. **`EgitimPortali.Tests` (Test Katmanı):** Projenin güvenilirliğini sağlayan birim (Unit) test projelerini içerir. Controller ve Service katmanları, **Moq** kütüphanesi kullanılarak dış bağımlılıklardan izole bir şekilde test edilmiş ve %100 başarı oranına ulaşılmıştır.
 
 ## 3. Kurulum ve Çalıştırma Talimatları
-
+		
 Projeyi yerel geliştirme ortamınızda ayağa kaldırmak için aşağıdaki adımları sırasıyla izleyebilirsiniz:
 
 **1. Repoyu Klonlayın**

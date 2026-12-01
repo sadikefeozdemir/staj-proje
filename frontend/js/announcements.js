@@ -4,30 +4,55 @@ document.addEventListener("DOMContentLoaded", () => {
     const announcementGrid = document.getElementById("current-announcements");
     const resultCount = document.getElementById("announcement-result-count");
     const emptyState = document.getElementById("announcement-empty-state");
+    const apiStatus = document.getElementById("announcement-api-status");
+    const clearFiltersButton = document.getElementById("clear-announcement-filters");
 
-    let allAnnouncements = [];
-    let selectedCategory = "all";
+    const API_URL = "https://localhost:7217/api/announcements";
+
+    const formatCreatedAt = (value) => {
+        if (!value) return "Güncel duyuru";
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return value;
+        return new Intl.DateTimeFormat("tr-TR", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }).format(date);
+    };
+
+    const mapCategoryById = (categoryId) => {
+        if (categoryId === 5) return "Akademik";
+        if (categoryId === 6) return "Genel";
+        if (categoryId === 7) return "Etkinlik";
+        return null;
+    };
 
     const fetchAnnouncements = async () => {
-        if (announcementGrid) {
-            announcementGrid.innerHTML = '<p class="col-span-full text-center text-slate-500 py-10 font-semibold">Duyurular yükleniyor...</p>';
-        }
+        filterAndDisplay();
 
         try {
-            const response = await fetch("https://localhost:7217/api/announcements");
+            const response = await fetch(API_URL);
             if (!response.ok) throw new Error(`Sunucu hatası: ${response.status}`);
 
             const result = await response.json();
-            allAnnouncements = result.data || result; 
+            const announcements = Array.isArray(result) ? result : (result.data || result.items || []);
+            if (!Array.isArray(announcements)) throw new Error("Duyuru yanıtı geçersiz.");
 
-            renderCards(allAnnouncements);
+            renderCards(announcements);
             filterAndDisplay();
+            if (apiStatus) apiStatus.textContent = "";
         } catch (error) {
-            console.error("Duyurular yüklenemedi:", error);
-            if (announcementGrid) {
-                announcementGrid.innerHTML = '<p class="col-span-full text-center text-red-500 py-10 font-bold">Duyurular sunucudan alınamadı. Backend bağlantısını kontrol edin.</p>';
-            }
+            if (apiStatus) apiStatus.textContent = "Canlı duyurular yüklenemedi; mevcut duyurular gösteriliyor.";
+            console.error("Canlı duyurular alınamadı:", error);
         }
+    };
+
+    const inferCategory = (title, description) => {
+        const searchableText = `${title} ${description}`.toLocaleLowerCase("tr-TR");
+
+        if (/etkinlik|seminer|konferans|eğitim|workshop|atölye/.test(searchableText)) return "Etkinlik";
+        if (/akademik|proje|teslim|ödev|takvim/.test(searchableText)) return "Akademik";
+        return "Genel";
     };
 
     const renderCards = (announcements) => {
@@ -42,10 +67,14 @@ document.addEventListener("DOMContentLoaded", () => {
             const cardColors = ["announcement-card--blue", "announcement-card--violet", "announcement-card--green"];
             const colorClass = cardColors[index % cardColors.length];
 
-            const category = item.categoryName || item.category || "Genel";
-            const title = item.title || "Başlıksız Duyuru";
-            const description = item.content || item.description || "";
-            const footerText = item.footerText || item.date || "Güncel duyuru";
+            const title = item.title || item.Title || "Başlıksız Duyuru";
+            const description = item.content || item.Content || item.description || "";
+            const category = item.categoryName
+                || item.category?.name
+                || mapCategoryById(item.categoryId ?? item.CategoryId)
+                || inferCategory(title, description);
+            const rawDate = item.createdAt || item.CreatedAt || item.date;
+            const footerText = item.footerText || formatCreatedAt(rawDate);
 
             const cardHTML = `
                 <article class="announcement-card ${colorClass}" data-category="${category}">
@@ -76,13 +105,18 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!searchInput || !resultCount || !emptyState) return;
 
         const searchTerm = searchInput.value.trim().toLocaleLowerCase("tr-TR");
+        const selectedCategories = new Set(
+            Array.from(filterButtons)
+                .filter(button => button.checked)
+                .map(button => button.getAttribute("data-filter"))
+        );
         let visibleCount = 0;
 
         announcementCards.forEach(card => {
-            const cardCategory = (card.getAttribute("data-category") || "").trim().toLowerCase();
-            const filterCategory = selectedCategory.trim().toLowerCase();
-
-            const matchesCategory = filterCategory === "all" || cardCategory === filterCategory;
+            const cardCategory = (card.getAttribute("data-category") || "").trim().toLocaleLowerCase("tr-TR");
+            const matchesCategory = selectedCategories.size === 0
+                || Array.from(selectedCategories).some(category =>
+                    category.toLocaleLowerCase("tr-TR") === cardCategory);
             const matchesSearch = card.textContent.toLocaleLowerCase("tr-TR").includes(searchTerm);
 
             const shouldShow = matchesCategory && matchesSearch;
@@ -91,6 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         resultCount.textContent = `${visibleCount} duyuru gösteriliyor`;
+        resultCount.setAttribute("data-empty", visibleCount === 0 ? "true" : "false");
         emptyState.hidden = visibleCount > 0;
     };
 
@@ -100,17 +135,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (filterButtons.length > 0) {
         filterButtons.forEach(button => {
-            button.addEventListener("click", () => {
-                selectedCategory = button.getAttribute("data-filter") || "all";
+            button.addEventListener("change", filterAndDisplay);
+        });
+    }
 
-                filterButtons.forEach(filterButton => {
-                    const isSelected = filterButton === button;
-                    filterButton.classList.toggle("is-active", isSelected);
-                    filterButton.setAttribute("aria-pressed", String(isSelected));
-                });
-
-                filterAndDisplay();
-            });
+    if (clearFiltersButton) {
+        clearFiltersButton.addEventListener("click", () => {
+            if (searchInput) searchInput.value = "";
+            filterButtons.forEach(button => { button.checked = false; });
+            filterAndDisplay();
         });
     }
 

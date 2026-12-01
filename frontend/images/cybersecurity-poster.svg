@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" fill="none">
+  <defs>
+    <linearGradient id="poster-bg" x1="24" y1="20" x2="780" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#081426"/>
+      <stop offset=".58" stop-color="#0C2038"/>
+      <stop offset="1" stop-color="#102D4A"/>
+    </linearGradient>
+    <linearGradient id="shield-stroke" x1="505" y1="82" x2="697" y2="350" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8BE9FF"/>
+      <stop offset="1" stop-color="#3D8DFF"/>
+    </linearGradient>
+    <linearGradient id="lock-fill" x1="564" y1="190" x2="646" y2="273" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B9F4FF"/>
+      <stop offset="1" stop-color="#67B7FF"/>
+    </linearGradient>
+    <radialGradient id="shield-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 168 -170 0 600 215)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D80D8" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#1D80D8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" stroke="#9CCBFF" stroke-opacity=".07"/>
+    </pattern>
+    <filter id="soft-glow" x="420" y="34" width="360" height="360" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+  </defs>
+  <rect width="800" height="440" rx="22" fill="url(#poster-bg)"/>
+  <rect width="800" height="440" rx="22" fill="url(#grid)"/>
+  <path d="M0 346H800" stroke="#9CCBFF" stroke-opacity=".12"/>
+  <circle cx="602" cy="211" r="130" fill="#278DFF" fill-opacity=".26" filter="url(#soft-glow)"/>
+  <circle cx="602" cy="211" r="166" fill="url(#shield-glow)"/>
+
+  <path d="M448 88h38m-19-19v38M733 337h36m-18-18v36" stroke="#8BE9FF" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M433 126h34l18-18h22m196 173h34l18-18v-24" stroke="#73CFFF" stroke-opacity=".52" stroke-width="2" stroke-dasharray="4 7"/>
+  <circle cx="505" cy="108" r="4" fill="#91E9FF"/>
+  <circle cx="755" cy="239" r="4" fill="#91E9FF"/>
+
+  <text x="52" y="102" fill="#8BE9FF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3.2">DİJİTAL GÜVENLİK</text>
+  <text x="48" y="168" fill="#F4F8FF" font-family="Inter, Arial, sans-serif" font-size="47" font-weight="750" letter-spacing="1">SİBER</text>
+  <text x="48" y="222" fill="#F4F8FF" font-family="Inter, Arial, sans-serif" font-size="47" font-weight="750" letter-spacing="1">GÜVENLİK</text>
+  <path d="M52 247h76" stroke="#58C8FF" stroke-width="3" stroke-linecap="round"/>
+  <text x="52" y="280" fill="#B5C9E0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400">Dijital dünyada güvenli kalın.</text>
+
+  <rect x="50" y="324" width="294" height="36" rx="18" fill="#102943" stroke="#4F86B9" stroke-opacity=".65"/>
+  <circle cx="70" cy="342" r="4" fill="#63D7FF"/>
+  <text x="84" y="347" fill="#C5D8EC" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.6">FARKINDALIK  /  GÜVEN  /  TEKNOLOJİ</text>
+
+  <circle cx="600" cy="211" r="139" stroke="#64CFFF" stroke-opacity=".17"/>
+  <circle cx="600" cy="211" r="116" stroke="#64CFFF" stroke-opacity=".22" stroke-dasharray="3 9"/>
+  <path d="M600 65 703 103v91c0 73-43 128-103 164-60-36-103-91-103-164v-91l103-38Z" fill="#0B1E34" fill-opacity=".82" stroke="url(#shield-stroke)" stroke-width="4"/>
+  <path d="M600 91 680 120v74c0 57-31 102-80 134-49-32-80-77-80-134v-74l80-29Z" fill="#102A46" stroke="#8BE9FF" stroke-opacity=".4" stroke-width="2"/>
+  <path d="M572 196v-16a28 28 0 0 1 56 0v16" stroke="#8BE9FF" stroke-width="8" stroke-linecap="round"/>
+  <rect x="560" y="192" width="80" height="68" rx="13" fill="url(#lock-fill)"/>
+  <circle cx="600" cy="221" r="6" fill="#12395F"/>
+  <path d="M600 227v13" stroke="#12395F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M482 211h-26m288 0h-26M524 134l-18-18m188 18 18-18" stroke="#8BE9FF" stroke-opacity=".7" stroke-width="2"/>
+  <circle cx="451" cy="211" r="5" fill="#8BE9FF"/>
+  <circle cx="749" cy="211" r="5" fill="#8BE9FF"/>
+</svg>

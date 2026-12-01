@@ -6,6 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const category = document.getElementById("category");
     const message = document.getElementById("message");
 
+    const API_URL = "https://localhost:7217/api/contact";
+
     function showError(errorId, errorMessage) {
         const error = document.getElementById(errorId);
         if (error) {
@@ -82,8 +84,8 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const formData = {
-                fullName: nameVal,
-                email: emailVal,
+                senderName: nameVal,
+                senderEmail: emailVal,
                 subject: catVal,
                 message: msgVal
             };
@@ -94,7 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             try {
-                const response = await fetch("https://localhost:7217/api/contactmessages", {
+                const response = await fetch(API_URL, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
@@ -103,15 +105,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
 
                 if (response.ok) {
+                    const successResult = await response.json().catch(() => null);
                     if (statusMsg) {
-                        statusMsg.textContent = "Mesajınız başarıyla gönderildi!";
+                        statusMsg.textContent = successResult?.message || "Mesajınız başarıyla gönderildi!";
                         statusMsg.className = "mt-4 font-semibold text-green-700";
                     }
                     form.reset();
                 } else {
                     const errorResult = await response.json().catch(() => null);
+                    const validationMsg = errorResult?.errors
+                        ? Object.values(errorResult.errors).flat().join(" ")
+                        : null;
                     if (statusMsg) {
-                        statusMsg.textContent = errorResult?.message || "Mesaj gönderilemedi. Lütfen alanları kontrol edin.";
+                        statusMsg.textContent = validationMsg || errorResult?.message || errorResult?.title || "Mesaj gönderilemedi. Lütfen alanları kontrol edin.";
                         statusMsg.className = "mt-4 font-semibold text-red-700";
                     }
                 }
