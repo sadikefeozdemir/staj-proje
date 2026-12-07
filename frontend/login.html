@@ -65,10 +65,22 @@
 
         .password-rules {
             margin: 8px 0 0;
-            padding-left: 18px;
+            padding-left: 0;
+            list-style: none;
             color: #475569;
             font-size: 12px;
             line-height: 1.5;
+        }
+
+        .password-rules li::before {
+            content: "";
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            margin-right: 7px;
+            border-radius: 50%;
+            background: #64748B;
+            vertical-align: middle;
         }
 
         #social-divider,
@@ -91,6 +103,15 @@
             min-height: 40px;
             padding-top: 8px;
             padding-bottom: 8px;
+        }
+
+        #social-actions i {
+            display: inline-flex;
+            width: 18px;
+            height: 18px;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 18px;
         }
 
         @media (max-width: 640px) {
@@ -209,7 +230,7 @@
                     </div>
                     <div>
                         <label for="signup-phone" class="mb-1.5 block text-sm font-medium text-slate-700">Cep Telefonu</label>
-                        <input id="signup-phone" name="phone" type="tel" autocomplete="tel" required
+                        <input id="signup-phone" name="phone" type="tel" autocomplete="tel" inputmode="numeric" maxlength="11" minlength="11" pattern="[0-9]{11}" required
                             class="w-full rounded-lg border border-slate-300 px-4 py-3 transition placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                             placeholder="Cep Telefonu">
                     </div>
@@ -271,18 +292,18 @@
             </div>
 
             <div id="social-actions" class="space-y-3">
-                <button type="button" class="flex w-full items-center justify-center gap-3 rounded-full border-2 border-slate-300 bg-gradient-to-r from-white to-slate-100 px-4 py-3 text-sm font-medium text-slate-700 transition hover:from-slate-50 hover:to-slate-200">
+                <button type="button" class="flex w-full items-center justify-center gap-3 rounded-full border-2 border-slate-300 bg-gradient-to-r from-white to-slate-100 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:from-slate-50 hover:to-slate-200">
                     <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
                     Telefon ile devam et
                 </button>
-                <div class="flex flex-col gap-3">
-                    <button type="button" class="flex w-full items-center justify-center gap-3 rounded-full border border-slate-400 bg-gradient-to-r from-white to-slate-100 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:from-slate-50 hover:to-slate-200">
-                        <i class="fa-brands fa-google text-base text-[#4285F4]" aria-hidden="true"></i>
-                        Google ile devam et
+
+                     <button type="button" class="flex w-full items-center justify-center gap-3 rounded-full border-2 border-slate-300 bg-gradient-to-r from-white to-slate-100 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:from-slate-50 hover:to-slate-200">
+                       <i class="fa-brands fa-google text-sm text-[#4285F4]" aria-hidden="true"></i>
+                     Google ile devam et
                     </button>
-                    <button type="button" class="flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-slate-900 to-black px-4 py-3 text-sm font-semibold text-white transition hover:from-slate-800 hover:to-slate-900">
-                        <i class="fa-brands fa-apple text-lg" aria-hidden="true"></i>
-                        Apple ile devam et
+                     <button type="button" class="flex w-full items-center justify-center gap-3 rounded-full border-2 border-slate-300 bg-gradient-to-r from-white to-slate-100 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:from-slate-50 hover:to-slate-200">
+                        <i class="fa-brands fa-apple text-base" aria-hidden="true"></i>
+                     Apple ile devam et
                     </button>
                 </div>
             </div>
@@ -349,8 +370,13 @@
         const birthDay = document.getElementById('birth-day');
         const birthMonth = document.getElementById('birth-month');
         const birthYear = document.getElementById('birth-year');
+        const signupPhone = document.getElementById('signup-phone');
         const signupPassword = document.getElementById('signup-password');
         const toggleSignupPassword = document.getElementById('toggle-signup-password');
+
+        signupPhone.addEventListener('input', () => {
+            signupPhone.value = signupPhone.value.replace(/\D/g, '').slice(0, 11);
+        });
 
         for (let day = 1; day <= 31; day += 1) {
             birthDay.insertAdjacentHTML('beforeend', `<option value="${day}">${day}</option>`);
