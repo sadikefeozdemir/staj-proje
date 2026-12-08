@@ -35,8 +35,7 @@ namespace EgitimPortali.Core.Migrations
 
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasMaxLength(4000)
-                        .HasColumnType("varchar(4000)");
+                        .HasColumnType("longtext");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
@@ -108,23 +107,19 @@ namespace EgitimPortali.Core.Migrations
 
                     b.Property<string>("Message")
                         .IsRequired()
-                        .HasMaxLength(2000)
-                        .HasColumnType("varchar(2000)");
+                        .HasColumnType("longtext");
 
                     b.Property<string>("SenderEmail")
                         .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("varchar(150)");
+                        .HasColumnType("longtext");
 
                     b.Property<string>("SenderName")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
+                        .HasColumnType("longtext");
 
                     b.Property<string>("Subject")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
+                        .HasColumnType("longtext");
 
                     b.HasKey("Id");
 
@@ -214,7 +209,7 @@ namespace EgitimPortali.Core.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("OrganizerUnits");
+                    b.ToTable("OrganizerUnits", (string)null);
                 });
 
             modelBuilder.Entity("EgitimPortali.Core.Models.Announcement", b =>
@@ -233,13 +228,13 @@ namespace EgitimPortali.Core.Migrations
                     b.HasOne("EgitimPortali.Core.Models.Category", "Category")
                         .WithMany("Events")
                         .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("EgitimPortali.Core.Models.OrganizerUnit", "OrganizerUnit")
                         .WithMany("Events")
                         .HasForeignKey("OrganizerUnitId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Category");
