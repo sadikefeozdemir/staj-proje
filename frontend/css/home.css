@@ -531,6 +531,8 @@
 
 .featured-event-card {
     display: flex;
+    height: 100%;
+    min-height: 174px;
     flex-direction: column;
     padding: 20px;
     border: 1px solid #cbd5e1;
@@ -556,6 +558,8 @@
     margin: 8px 0 0;
     color: #0f172a;
     font-size: 18px;
+    line-height: 1.35;
+    min-height: 49px;
 }
 
 .featured-event-details {
@@ -566,8 +570,8 @@
 
 .featured-event-link {
     width: fit-content;
-    margin-top: 20px;
-    padding: 0;
+    margin-top: auto;
+    padding: 16px 0 0;
     border: 0;
     background: transparent;
     color: #1e3a8a;
@@ -582,6 +586,8 @@
 
 .announcement-card {
     display: flex;
+    height: 100%;
+    min-height: 214px;
     flex-direction: column;
     padding: 20px;
     border: 1px solid;
@@ -626,6 +632,7 @@
     color: #0f172a;
     font-size: 16px;
     line-height: 1.4;
+    min-height: 45px;
 }
 
 .announcement-card > p:not(.announcement-meta) {
