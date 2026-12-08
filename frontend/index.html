@@ -5,258 +5,161 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <title>Eğitim Ve Etkinlik Duyuru Portalı</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .motivation-card {
-            background-image: linear-gradient(135deg, rgb(239 246 255 / 84%), rgb(219 234 254 / 82%), rgb(191 221 255 / 78%)), url("images/engineering-career.svg");
-            background-position: center;
-            background-size: cover;
-        }
-
-        #upcoming-event-countdown,
-        #homepage-calendar,
-        .motivation-card {
-            width: 100%;
-            max-width: 100%;
-        }
-
-        #upcoming-event-countdown > img {
-            object-position: center;
-            object-fit: cover;
-        }
-
-        #upcoming-event-countdown > img[src$="javascript-course-banner.png"] {
-            object-position: center 62%;
-        }
-
-        @media (max-width: 640px) {
-            main.max-w-7xl {
-                width: 100%;
-                margin-inline: auto;
-                padding-inline: 16px;
-            }
-
-            #upcoming-event-countdown {
-                min-height: 280px;
-                width: calc(100% + 32px);
-                margin-left: -16px;
-            }
-
-            #upcoming-event-countdown > div:last-child {
-                max-width: 100%;
-            }
-
-            #homepage-calendar {
-                margin-inline: 0;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/home.css">
 </head>
-<body class="min-h-screen bg-gradient-to-br from-[#F8FAFC] via-slate-100 to-slate-200 font-sans text-slate-800">
-    <nav class="w-full bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] shadow-sm px-6 py-4">
-        <div class="mx-auto flex w-full flex-wrap items-center justify-between gap-3">
+<body class="home-page">
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+                <span class="brand-copy">
+                    <span class="brand-title">EĞİTİM VE ETKİNLİK DUYURU PORTALI</span>
+                    <span class="brand-subtitle">Etkinlik & Kulüpler</span>
+                </span>
+            </a>
 
-            <div class="flex min-w-0 items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] flex items-center justify-center font-bold text-white text-xl shadow-md shadow-blue-900/30">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
-                <div class="flex flex-col">
-                    <span class="font-bold text-lg tracking-wider text-white leading-none">EĞİTİM VE ETKİNLİK DUYURU PORTALI</span>
-                    <span class="text-[10px] text-slate-300 tracking-widest uppercase mt-1">Etkinlik & Kulüpler</span>
-                </div>
-            </div>
-
-            <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
-                <li>
-                    <a href="index.html" aria-current="page" class="font-bold text-white underline decoration-2 underline-offset-8">Anasayfa</a>
-                </li>
-                <li>
-                    <a href="events.html" class="text-slate-200 font-bold transition-colors hover:text-white">Etkinlikler</a>
-                </li>
-
-                <li>
-                    <a href="duyurular.html" class="text-slate-200 font-bold transition-colors hover:text-white hover:underline hover:decoration-2 hover:underline-offset-8">Duyurular</a>
-                </li>
-                <li>
-                    <a href="contact.html" class="text-slate-200 font-bold transition-colors hover:text-white">İletişim</a>
-                </li>
+            <ul class="desktop-nav">
+                <li><a href="index.html" aria-current="page">Anasayfa</a></li>
+                <li><a href="events.html">Etkinlikler</a></li>
+                <li><a href="duyurular.html">Duyurular</a></li>
+                <li><a href="contact.html">İletişim</a></li>
             </ul>
 
-            <div class="shrink-0">
-                <a href="login.html" class="whitespace-nowrap bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] hover:from-[#27364B] hover:to-[#1E40AF] text-white font-semibold text-sm px-4 py-2.5 sm:px-7 rounded-full transition-all duration-300 shadow-lg shadow-slate-900/30 flex items-center gap-2 group">
-                    <span>Giriş Yap</span>
-                    <i class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
-                </a>
-            </div>
+            <a class="login-button" href="login.html">
+                <span>Giriş Yap</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
 
-            <ul class="flex w-full items-center justify-center gap-x-4 gap-y-2 text-xs font-medium md:hidden" aria-label="Ana menü">
-                <li><a href="index.html" aria-current="page" class="font-bold text-white underline decoration-2 underline-offset-8">Anasayfa</a></li>
-                <li><a href="events.html" class="text-slate-200 font-bold transition-colors hover:text-white">Etkinlikler</a></li>
-                <li><a href="duyurular.html" class="text-slate-200 font-bold transition-colors hover:text-white">Duyurular</a></li>
-                <li><a href="contact.html" class="text-slate-200 font-bold transition-colors hover:text-white">İletişim</a></li>
+            <ul class="mobile-nav" aria-label="Ana menü">
+                <li><a href="index.html" aria-current="page">Anasayfa</a></li>
+                <li><a href="events.html">Etkinlikler</a></li>
+                <li><a href="duyurular.html">Duyurular</a></li>
+                <li><a href="contact.html">İletişim</a></li>
             </ul>
-
         </div>
     </nav>
-    <main class="max-w-7xl mx-auto p-6">
-        <div class="mb-4">
-            <section id="upcoming-event-countdown" class="relative min-h-[280px] overflow-hidden rounded-2xl border border-slate-300 bg-slate-900 text-white shadow-lg shadow-slate-900/15" aria-labelledby="countdown-title">
-                <img src="images/cybersecurity-workspace.png" alt="Siber Güvenlik etkinliği çalışma ortamı" class="absolute inset-0 h-full w-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/25"></div>
-                <div class="relative z-10 flex h-full max-w-[58%] flex-col justify-center p-5">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-blue-200">En Yakın Etkinlik</p>
-                    <h2 id="countdown-title" class="mt-1 text-lg font-bold text-white">Yükleniyor...</h2>
-                    <p id="countdown-date" class="mt-1 text-xs text-slate-200"></p>
-                    <div id="countdown-timer" class="mt-4 flex flex-wrap gap-1.5" role="timer" aria-label="Etkinliğe kalan süre">
-                        <div class="min-w-14 rounded-lg border border-white/25 bg-slate-950/45 px-2 py-1.5 text-center backdrop-blur-sm">
-                            <span id="countdown-days" class="block text-xl font-bold">0</span>
-                            <span class="text-[10px] text-slate-200">Gün</span>
-                        </div>
-                        <div class="min-w-14 rounded-lg border border-white/25 bg-slate-950/45 px-2 py-1.5 text-center backdrop-blur-sm">
-                            <span id="countdown-hours" class="block text-xl font-bold">00</span>
-                            <span class="text-[10px] text-slate-200">Saat</span>
-                        </div>
-                        <div class="min-w-14 rounded-lg border border-white/25 bg-slate-950/45 px-2 py-1.5 text-center backdrop-blur-sm">
-                            <span id="countdown-minutes" class="block text-xl font-bold">00</span>
-                            <span class="text-[10px] text-slate-200">Dakika</span>
-                        </div>
-                        <div class="min-w-14 rounded-lg border border-white/25 bg-slate-950/45 px-2 py-1.5 text-center backdrop-blur-sm">
-                            <span id="countdown-seconds" class="block text-xl font-bold">00</span>
-                            <span class="text-[10px] text-slate-200">Saniye</span>
-                        </div>
-                    </div>
-                    <p id="countdown-status" class="mt-3 text-xs font-semibold text-orange-300" aria-live="polite"></p>
-                </div>
-            </section>
 
-        </div>
-
-        <section class="mt-4 grid gap-4 lg:grid-cols-2" aria-label="Etkinlik takvimi ve motivasyon">
-            <div id="homepage-calendar" class="rounded-2xl border border-slate-300 bg-gradient-to-br from-[#EFF6FF] via-[#DBEAFE] to-[#C7DDFF] p-4 shadow-sm">
-                <div class="flex items-center justify-between gap-3">
-                    <h2 class="flex items-center gap-2 text-lg font-bold text-[#0F172A]">
-                        <i class="fa-regular fa-calendar-days text-slate-700" aria-hidden="true"></i>
-                        Etkinlik Takvimi
-                    </h2>
-                    <a href="events.html" class="shrink-0 text-sm font-semibold text-slate-800 transition hover:text-slate-950">
-                        Tüm Etkinlikler <span aria-hidden="true">→</span>
-                    </a>
+    <main class="home-main">
+        <section id="upcoming-event-countdown" class="countdown-card" aria-labelledby="countdown-title">
+            <img src="images/cybersecurity-workspace.webp" alt="Siber Güvenlik etkinliği çalışma ortamı" fetchpriority="high" class="countdown-image">
+            <div class="countdown-overlay"></div>
+            <div class="countdown-content">
+                <p class="eyebrow">En Yakın Etkinlik</p>
+                <h2 id="countdown-title">Yükleniyor...</h2>
+                <p id="countdown-date" class="countdown-date"></p>
+                <div id="countdown-timer" class="countdown-timer" role="timer" aria-label="Etkinliğe kalan süre">
+                    <div class="timer-unit"><span id="countdown-days">0</span><span>Gün</span></div>
+                    <div class="timer-unit"><span id="countdown-hours">00</span><span>Saat</span></div>
+                    <div class="timer-unit"><span id="countdown-minutes">00</span><span>Dakika</span></div>
+                    <div class="timer-unit"><span id="countdown-seconds">00</span><span>Saniye</span></div>
                 </div>
-                <div class="mt-2 flex items-center justify-between">
-                    <button id="calendar-previous" type="button" class="rounded-full p-1.5 text-slate-700 transition hover:bg-white/50 hover:text-slate-950" aria-label="Önceki ay">
+                <p id="countdown-status" class="countdown-status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="dashboard-grid" aria-label="Etkinlik takvimi ve motivasyon">
+            <div id="homepage-calendar" class="calendar-card">
+                <div class="section-heading calendar-heading">
+                    <h2><i class="fa-regular fa-calendar-days" aria-hidden="true"></i> Etkinlik Takvimi</h2>
+                    <a href="events.html">Tüm Etkinlikler <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="calendar-controls">
+                    <button id="calendar-previous" type="button" aria-label="Önceki ay">
                         <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
                     </button>
-                    <h3 id="calendar-month" class="text-sm font-bold text-[#0F172A]" aria-live="polite"></h3>
-                    <button id="calendar-next" type="button" class="rounded-full p-1.5 text-slate-700 transition hover:bg-white/50 hover:text-slate-950" aria-label="Sonraki ay">
+                    <h3 id="calendar-month" aria-live="polite"></h3>
+                    <button id="calendar-next" type="button" aria-label="Sonraki ay">
                         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div class="mt-2 grid grid-cols-7 text-center text-[11px] font-semibold text-slate-700" aria-hidden="true">
+                <div class="calendar-weekdays" aria-hidden="true">
                     <span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span>
                 </div>
-                <div id="calendar-days" class="mt-1 grid grid-cols-7 gap-y-0 text-center" role="group" aria-label="Ayın günleri"></div>
-                <div class="mt-2 min-h-8 border-t border-slate-400/50 pt-2">
-                    <div id="calendar-selection" class="text-xs text-slate-800" aria-live="polite"></div>
+                <div id="calendar-days" class="calendar-days" role="group" aria-label="Ayın günleri"></div>
+                <div class="calendar-selection">
+                    <div id="calendar-selection" aria-live="polite"></div>
                 </div>
             </div>
 
-            <section class="motivation-card flex min-h-56 flex-col items-start justify-center overflow-hidden rounded-2xl border border-slate-300 p-5 text-slate-900 shadow-lg" aria-labelledby="motivation-title">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-700">Birlikte öğren, birlikte geliş</p>
-                <h2 id="motivation-title" class="mt-3 max-w-md text-xl font-bold leading-snug text-[#0F172A] drop-shadow sm:text-2xl">Her büyük başarı, bugün atılan küçük bir adımla başlar.</h2>
-                <p class="mt-2 text-xs text-slate-700">Öğrenmeye devam et, sıradaki etkinlikte yerini al.</p>
-                <button id="new-motivation" type="button" class="mt-4 inline-flex items-center gap-2 rounded-full border border-slate-600/50 bg-white/40 px-3.5 py-1.5 text-xs font-semibold text-slate-900 backdrop-blur-sm transition hover:bg-white/60">
-                    Yeni motivasyon <span aria-hidden="true">→</span>
-                </button>
+            <section class="motivation-card" aria-labelledby="motivation-title">
+                <p class="eyebrow">Birlikte öğren, birlikte geliş</p>
+                <h2 id="motivation-title">Her büyük başarı, bugün atılan küçük bir adımla başlar.</h2>
+                <p>Öğrenmeye devam et, sıradaki etkinlikte yerini al.</p>
+                <button id="new-motivation" type="button">Yeni motivasyon <span aria-hidden="true">→</span></button>
             </section>
         </section>
 
-        <section class="mt-6" aria-labelledby="featured-events-title">
-            <div class="mb-4 flex items-center justify-between gap-3">
+        <section class="content-section" aria-labelledby="featured-events-title">
+            <div class="section-heading content-heading">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-blue-800">Takvimine ekle</p>
-                    <h2 id="featured-events-title" class="mt-1 text-xl font-bold text-slate-900">Öne Çıkan Etkinlikler</h2>
+                    <p class="eyebrow">Takvimine ekle</p>
+                    <h2 id="featured-events-title">Öne Çıkan Etkinlikler</h2>
                 </div>
-                <a href="events.html" class="shrink-0 text-sm font-semibold text-blue-900 transition hover:text-blue-700">
-                    Tüm etkinlikler <span aria-hidden="true">→</span>
-                </a>
+                <a href="events.html">Tüm etkinlikler <span aria-hidden="true">→</span></a>
             </div>
-            <ul id="featured-event-list" class="grid gap-4 md:grid-cols-3" aria-live="polite"></ul>
+            <div id="featured-event-list" class="featured-event-list" aria-live="polite"></div>
         </section>
 
-        <section class="mt-6" aria-labelledby="recent-announcements-title">
-            <div class="mb-4 flex items-center justify-between gap-3">
+        <section class="content-section" aria-labelledby="recent-announcements-title">
+            <div class="section-heading content-heading">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-blue-800">Portaldan haberler</p>
-                    <h2 id="recent-announcements-title" class="mt-1 text-xl font-bold text-slate-900">Son Duyurular</h2>
+                    <p class="eyebrow">Portaldan haberler</p>
+                    <h2 id="recent-announcements-title">Son Duyurular</h2>
                 </div>
-                <a href="duyurular.html" class="shrink-0 text-sm font-semibold text-blue-900 transition hover:text-blue-700">
-                    Tüm duyurular <span aria-hidden="true">→</span>
-                </a>
+                <a href="duyurular.html">Tüm duyurular <span aria-hidden="true">→</span></a>
             </div>
-            <div class="grid gap-4 md:grid-cols-3">
-                <article class="flex flex-col rounded-2xl border border-blue-200 bg-gradient-to-br from-white via-[#DBEAFE] to-[#C7DDFF] p-5 shadow-sm">
-                    <div class="flex items-center gap-2 text-sm font-semibold text-blue-900">
-                        <i class="fa-solid fa-people-group" aria-hidden="true"></i>
-                        <span>Genel · Duyuru</span>
-                    </div>
-                    <h3 class="mt-4 text-base font-bold leading-snug text-slate-900">Yeni Dönem Kulüp ve Etkinlik Başvuruları Başladı!</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Öğrencilerimizin katılabileceği yeni dönem sosyal ve akademik kulüp başvuru tarihleri açıklandı.</p>
-                    <p class="mt-auto border-t border-blue-200 pt-3 text-xs font-semibold text-blue-900">Son başvuru: Cuma</p>
+            <div class="announcement-grid">
+                <article class="announcement-card announcement-blue">
+                    <div class="announcement-category"><i class="fa-solid fa-people-group" aria-hidden="true"></i><span>Genel · Duyuru</span></div>
+                    <h3>Yeni Dönem Kulüp ve Etkinlik Başvuruları Başladı!</h3>
+                    <p>Öğrencilerimizin katılabileceği yeni dönem sosyal ve akademik kulüp başvuru tarihleri açıklandı.</p>
+                    <p class="announcement-meta">Son başvuru: Cuma</p>
                 </article>
-                <article class="flex flex-col rounded-2xl border border-violet-200 bg-gradient-to-br from-white via-violet-50 to-slate-50 p-5 shadow-sm">
-                    <div class="flex items-center gap-2 text-sm font-semibold text-violet-900">
-                        <i class="fa-solid fa-code" aria-hidden="true"></i>
-                        <span>Akademik · Proje</span>
-                    </div>
-                    <h3 class="mt-4 text-base font-bold leading-snug text-slate-900">Yazılım Atölyesi Proje Teslim Tarihi Hakkında</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Web portalları için son kaynak kod teslim tarihi güncellendi. Detaylar için Git rehberine göz atın.</p>
-                    <p class="mt-auto border-t border-violet-200 pt-3 text-xs font-semibold text-violet-900">Proje bilgilendirmesi</p>
+                <article class="announcement-card announcement-violet">
+                    <div class="announcement-category"><i class="fa-solid fa-code" aria-hidden="true"></i><span>Akademik · Proje</span></div>
+                    <h3>Yazılım Atölyesi Proje Teslim Tarihi Hakkında</h3>
+                    <p>Web portalları için son kaynak kod teslim tarihi güncellendi. Detaylar için Git rehberine göz atın.</p>
+                    <p class="announcement-meta">Proje bilgilendirmesi</p>
                 </article>
-                <article class="flex flex-col rounded-2xl border border-emerald-200 bg-gradient-to-br from-white via-emerald-50 to-teal-100 p-5 shadow-sm">
-                    <div class="flex items-center gap-2 text-sm font-semibold text-emerald-900">
-                        <i class="fa-solid fa-code" aria-hidden="true"></i>
-                        <span>Etkinlik · Seminer</span>
-                    </div>
-                    <h3 class="mt-4 text-base font-bold leading-snug text-slate-900">Sektör Buluşmaları: Frontend Dünyasında Kariyer Sohbeti</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Sektörden deneyimli yazılımcıların katılacağı kariyer sohbetimize tüm öğrencilerimiz davetlidir.</p>
-                    <p class="mt-auto border-t border-emerald-200 pt-3 text-xs font-semibold text-emerald-900">Kariyer sohbeti</p>
+                <article class="announcement-card announcement-green">
+                    <div class="announcement-category"><i class="fa-solid fa-code" aria-hidden="true"></i><span>Etkinlik · Seminer</span></div>
+                    <h3>Sektör Buluşmaları: Frontend Dünyasında Kariyer Sohbeti</h3>
+                    <p>Sektörden deneyimli yazılımcıların katılacağı kariyer sohbetimize tüm öğrencilerimiz davetlidir.</p>
+                    <p class="announcement-meta">Kariyer sohbeti</p>
                 </article>
             </div>
         </section>
-
     </main>
 
-    <div id="event-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
-        <div class="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
-            <button id="close-modal-btn" type="button" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700" aria-label="Pencereyi kapat">
-                <i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i>
+    <div id="event-detail-modal" class="event-detail-modal hidden">
+        <div class="modal-dialog">
+            <button id="close-modal-btn" class="modal-close" type="button" aria-label="Pencereyi kapat">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
             <div id="modal-content">
-                <span id="modal-category" class="text-xs font-bold uppercase tracking-wider text-blue-600">Kategori</span>
-                <h2 id="modal-title" class="mt-2 text-2xl font-bold text-slate-900">Etkinlik Başlığı</h2>
-                <div class="mt-4 space-y-2 text-sm text-slate-700">
-                    <p><i class="fa-regular fa-calendar-days mr-2" aria-hidden="true"></i><span id="modal-date">Tarih</span></p>
-                    <p><i class="fa-solid fa-location-dot mr-2" aria-hidden="true"></i><span id="modal-location">Konum</span></p>
+                <span id="modal-category" class="modal-category">Kategori</span>
+                <h2 id="modal-title">Etkinlik Başlığı</h2>
+                <div class="modal-details">
+                    <p><i class="fa-regular fa-calendar-days" aria-hidden="true"></i><span id="modal-date">Tarih</span></p>
+                    <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span id="modal-location">Konum</span></p>
                 </div>
-                <div class="mt-6 border-t border-slate-200 pt-4">
-                    <h3 class="mb-2 text-sm font-semibold text-slate-900">Açıklama</h3>
-                    <p id="modal-description" class="text-sm leading-relaxed text-slate-600">Açıklama metni burada yer alacak.</p>
+                <div class="modal-description">
+                    <h3>Açıklama</h3>
+                    <p id="modal-description">Açıklama metni burada yer alacak.</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <footer class="mt-8 bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] px-6 py-2 text-slate-300">
-        <div class="mx-auto flex max-w-7xl flex-col items-center gap-1 text-center">
-            <nav class="flex items-center justify-center gap-4 text-sm font-semibold text-white" aria-label="Alt gezinme">
-                <a href="index.html" class="text-white transition hover:text-white">Anasayfa</a>
-                <a href="events.html" class="text-white transition hover:text-white">Etkinlikler</a>
-                <a href="duyurular.html" class="text-white transition hover:text-white">Duyurular</a>
-                <a href="contact.html" class="text-white transition hover:text-white">İletişim</a>
-            </nav>
-            <p class="text-sm font-semibold text-white">&copy; 2026 Tüm hakları saklıdır.</p>
-        </div>
+    <footer class="site-footer">
+        <nav aria-label="Alt gezinme">
+            <a href="index.html">Anasayfa</a>
+            <a href="events.html">Etkinlikler</a>
+            <a href="duyurular.html">Duyurular</a>
+            <a href="contact.html">İletişim</a>
+        </nav>
+        <p>&copy; 2026 Tüm hakları saklıdır.</p>
     </footer>
 
     <script src="js/countdown.js"></script>

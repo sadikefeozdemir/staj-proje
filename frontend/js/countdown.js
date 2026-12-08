@@ -3,10 +3,10 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!countdown) return;
 
   const events = [
-    { slug: "siber-guvenlik", title: "Siber Güvenlik", image: "cybersecurity-workspace.png", category: "Seminer", startsAt: "2026-11-28T14:00", capacity: 125, location: "Konferans Salonu C", description: "Siber güvenliğin temel kavramlarını ve dijital dünyada güvenli kalmanın yollarını keşfedin." },
+    { slug: "siber-guvenlik", title: "Siber Güvenlik", image: "cybersecurity-workspace.webp", category: "Seminer", startsAt: "2026-11-28T14:00", capacity: 125, location: "Konferans Salonu C", description: "Siber güvenliğin temel kavramlarını ve dijital dünyada güvenli kalmanın yollarını keşfedin." },
     { slug: "yazilima-giris", title: "Yazılıma Giriş", image: "software-seminar.svg", category: "Eğitim", startsAt: "2026-12-05T10:00", capacity: 120, location: "Amfi 1", description: "Yazılım geliştirmeye yeni başlayanlar için temel kavramlar ve ilk uygulama adımları." },
-    { slug: "javascript-ile-web-gelistirme", title: "JavaScript ile Web Geliştirme", image: "javascript-course-banner.png", category: "Eğitim", startsAt: "2026-12-15T13:30", capacity: 300, location: "Laboratuvar C", description: "JavaScript kullanarak etkileşimli web sayfaları oluşturmanın temellerini öğrenin." },
-    { slug: "mobil-uygulama-gelistirme", title: "Mobil Uygulama Geliştirme", image: "mobile-app-event.png", category: "Eğitim", startsAt: "2026-12-23T11:00", capacity: 100, location: "Konferans Salonu B", description: "Mobil uygulama geliştirme süreçlerini ve güncel araçları tanıtan uygulamalı eğitim." },
+    { slug: "javascript-ile-web-gelistirme", title: "JavaScript ile Web Geliştirme", image: "javascript-course-banner.webp", category: "Eğitim", startsAt: "2026-12-15T13:30", capacity: 300, location: "Laboratuvar C", description: "JavaScript kullanarak etkileşimli web sayfaları oluşturmanın temellerini öğrenin." },
+    { slug: "mobil-uygulama-gelistirme", title: "Mobil Uygulama Geliştirme", image: "mobile-app-event.webp", category: "Eğitim", startsAt: "2026-12-23T11:00", capacity: 100, location: "Konferans Salonu B", description: "Mobil uygulama geliştirme süreçlerini ve güncel araçları tanıtan uygulamalı eğitim." },
     { slug: "git-github-egitimi", title: "Git & GitHub Eğitimi", image: "git-github.svg", category: "Atölye", startsAt: "2027-01-09T14:00", capacity: 60, location: "Laboratuvar A", description: "Git ile sürüm kontrolü ve GitHub üzerinde ekip çalışmasının temel adımları." },
     { slug: "muhendislik-ve-yazilim-kariyer", title: "Mühendislik ve Yazılım Kariyer", image: "engineering-career.svg", category: "Söyleşi", startsAt: "2027-01-16T10:00", capacity: 150, location: "Konferans Salonu A", description: "Mühendislik ve yazılım alanındaki kariyer yolları üzerine deneyim paylaşımı." },
     { slug: "yapay-zeka", title: "Yapay Zeka", image: "ai-conference.svg", category: "Konferans", startsAt: "2027-01-23T13:00", capacity: 300, location: "Salon 1", description: "Yapay zeka alanındaki güncel gelişmeleri ve uygulama örneklerini ele alan konferans." }
@@ -78,29 +78,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (upcomingEvents.length === 0) {
       const emptyState = document.createElement("p");
-      emptyState.className = "text-sm text-slate-600";
+      emptyState.className = "featured-event-empty";
       emptyState.textContent = "Şu anda öne çıkan yaklaşan etkinlik bulunmuyor.";
       featuredEventList.append(emptyState);
     } else {
       upcomingEvents.forEach(event => {
         const card = document.createElement("article");
-        card.className = "flex flex-col rounded-2xl border border-slate-300 bg-gradient-to-br from-white via-[#EAF2FF] to-[#D6E7FF] p-5 shadow-sm";
+        card.className = "featured-event-card";
 
         const date = document.createElement("p");
-        date.className = "text-xs font-semibold uppercase tracking-wide text-blue-800";
+        date.className = "featured-event-date";
         date.textContent = `${formatDate.format(event.eventDate)} · ${formatTime.format(event.eventDate)}`;
 
         const eventTitle = document.createElement("h3");
-        eventTitle.className = "mt-2 text-lg font-bold text-slate-900";
+        eventTitle.className = "featured-event-title";
         eventTitle.textContent = event.title;
 
         const details = document.createElement("p");
-        details.className = "mt-3 text-sm text-slate-600";
+        details.className = "featured-event-details";
         details.textContent = `${event.location} · Kontenjan: ${event.capacity} kişi`;
 
         const link = document.createElement("button");
         link.type = "button";
-        link.className = "mt-5 inline-flex w-fit items-center gap-2 text-sm font-semibold text-blue-900 transition hover:text-blue-700";
+        link.className = "featured-event-link";
         link.textContent = "Etkinlik detayları";
         link.addEventListener("click", () => openEventDetails(event));
 
@@ -213,10 +213,10 @@ document.addEventListener("DOMContentLoaded", () => {
           `${formatDate.format(date)}${dayEvents.length ? `, ${dayEvents.length} etkinlik` : ""}`
         );
         dayButton.className = inDisplayedMonth
-          ? "mx-auto flex h-7 w-7 flex-col items-center justify-center rounded-full text-xs text-slate-700 transition hover:bg-blue-50 hover:text-blue-800 aria-pressed:bg-gradient-to-r aria-pressed:from-[#2563EB] aria-pressed:to-[#1D4ED8] aria-pressed:font-bold aria-pressed:text-white"
-          : "mx-auto flex h-7 w-7 items-center justify-center rounded-full text-xs text-slate-500";
+          ? "calendar-day"
+          : "calendar-day calendar-day-outside";
         if (key === todayKey && key !== dateKey(selectedDate)) {
-          dayButton.classList.add("ring-1", "ring-blue-300");
+          dayButton.classList.add("is-today");
         }
 
         const dayLabel = document.createElement("span");
@@ -224,9 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
         dayButton.append(dayLabel);
         if (dayEvents.length > 0) {
           const eventDot = document.createElement("span");
-          eventDot.className = key === dateKey(selectedDate)
-            ? "mt-0.5 h-1 w-1 rounded-full bg-white"
-            : "mt-0.5 h-1 w-1 rounded-full bg-cyan-500";
+          eventDot.className = "calendar-event-dot";
           eventDot.setAttribute("aria-hidden", "true");
           dayButton.append(eventDot);
         }
@@ -246,17 +244,17 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         calendarSelection.replaceChildren();
         const eventList = document.createElement("div");
-        eventList.className = "space-y-2";
+        eventList.className = "calendar-event-list";
         selectedEvents.forEach(event => {
           const eventItem = document.createElement("div");
-          eventItem.className = "flex flex-wrap items-center justify-between gap-2";
+          eventItem.className = "calendar-event-item";
 
           const eventLabel = document.createElement("span");
           eventLabel.textContent = `${formatTime.format(event.eventDate)} · ${event.title}`;
 
           const detailsButton = document.createElement("button");
           detailsButton.type = "button";
-          detailsButton.className = "font-semibold text-blue-900 underline underline-offset-2 transition hover:text-blue-700";
+          detailsButton.className = "calendar-event-details";
           detailsButton.textContent = "Etkinlik detayları";
           detailsButton.addEventListener("click", () => openEventDetails(event));
 
