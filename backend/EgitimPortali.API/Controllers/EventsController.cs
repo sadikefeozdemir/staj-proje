@@ -42,6 +42,19 @@ namespace EgitimPortali.API.Controllers
             return Ok(etkinlik);
         }
 
+        [HttpGet("{slug}")]
+        public async Task<IActionResult> GetBySlug(string slug)
+        {
+            var etkinlik = await _eventService.SlugIleGetirAsync(slug);
+
+            if (etkinlik == null)
+            {
+                return NotFound(new { message = "Etkinlik bulunamadı." });
+            }
+            return Ok(etkinlik);
+        }
+
+
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] EventCreateDto dto)
         {

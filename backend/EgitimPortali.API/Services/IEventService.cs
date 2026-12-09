@@ -20,6 +20,8 @@ namespace EgitimPortali.API.Services
 
         Task<Event?> IdIleGetirAsync(int id);
 
+        Task<EventDetailDto?> SlugIleGetirAsync(string slug);
+
         Task<EventDetailDto> EtkinlikEkleAsync(EventCreateDto dto);
 
         Task<bool> EtkinlikGuncelleAsync(int id, EventUpdateDto dto);
