@@ -385,7 +385,7 @@ document.addEventListener("DOMContentLoaded", () => {
             eventGrid.insertAdjacentHTML("beforeend", cardHTML);
             const card = eventGrid.lastElementChild;
             if (card) {
-                card.dataset.slug = item.slug || item.id || "";
+                card.dataset.slug = item.id || item.slug || "";
                 card.dataset.eventDate = item.startDate || item.eventDate || item.date || "";
                 card.dataset.eventDescription = item.description || item.details || "";
             }
