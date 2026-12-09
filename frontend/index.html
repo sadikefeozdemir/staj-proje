@@ -21,10 +21,10 @@
             max-width: 100%;
         }
 
-        #upcoming-event-countdown > img {
-            object-position: center;
-            object-fit: cover;
-        }
+            #upcoming-event-countdown > img {
+                object-position: center;
+                object-fit: cover;
+            }
 
         @media (max-width: 640px) {
             main.max-w-7xl {
@@ -39,9 +39,9 @@
                 margin-left: -16px;
             }
 
-            #upcoming-event-countdown > div:last-child {
-                max-width: 100%;
-            }
+                #upcoming-event-countdown > div:last-child {
+                    max-width: 100%;
+                }
 
             #homepage-calendar {
                 margin-inline: 0;
@@ -70,7 +70,6 @@
                 <li>
                     <a href="events.html" class="text-slate-200 font-bold transition-colors hover:text-white">Etkinlikler</a>
                 </li>
-
                 <li>
                     <a href="duyurular.html" class="text-slate-200 font-bold transition-colors hover:text-white hover:underline hover:decoration-2 hover:underline-offset-8">Duyurular</a>
                 </li>
@@ -125,7 +124,6 @@
                     <p id="countdown-status" class="mt-3 text-xs font-semibold text-orange-300" aria-live="polite"></p>
                 </div>
             </section>
-
         </div>
 
         <section class="mt-4 grid gap-4 lg:grid-cols-2" aria-label="Etkinlik takvimi ve motivasyon">
@@ -190,33 +188,33 @@
                     Tüm duyurular <span aria-hidden="true">→</span>
                 </a>
             </div>
-            <div class="grid gap-4 md:grid-cols-3">
+            <div id="recent-announcement-list" class="grid gap-4 md:grid-cols-3">
                 <article class="flex flex-col rounded-2xl border border-blue-200 bg-gradient-to-br from-white via-[#DBEAFE] to-[#C7DDFF] p-5 shadow-sm">
                     <div class="flex items-center gap-2 text-sm font-semibold text-blue-900">
-                        <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                        <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
                         <span>Genel · Duyuru</span>
                     </div>
-                    <h3 class="mt-4 text-base font-bold leading-snug text-slate-900">Yeni Dönem Kulüp ve Etkinlik Başvuruları Başladı!</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Öğrencilerimizin katılabileceği yeni dönem sosyal ve akademik kulüp başvuru tarihleri açıklandı.</p>
-                    <p class="mt-auto border-t border-blue-200 pt-3 text-xs font-semibold text-blue-900">Son başvuru: Cuma</p>
+                    <h3 class="mt-4 text-base font-bold leading-snug text-slate-900">Bakanlık Eğitim Portalı Bilgi Güvenliği ve Sistem Güncelleme Duyurusu</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Bakanlığımız Bilgi İşlem Genel Müdürlüğü tarafından yürütülen altyapı iyileştirme ve bilgi güvenliği standartları güncelleme çalışmaları tamamlanmıştır.</p>
+                    <a href="duyurular.html" class="mt-auto border-t border-blue-200 pt-3 text-xs font-semibold text-blue-900 hover:underline">Duyuru detayları →</a>
                 </article>
                 <article class="flex flex-col rounded-2xl border border-violet-200 bg-gradient-to-br from-white via-violet-50 to-slate-50 p-5 shadow-sm">
                     <div class="flex items-center gap-2 text-sm font-semibold text-violet-900">
-                        <i class="fa-solid fa-code" aria-hidden="true"></i>
-                        <span>Akademik · Proje</span>
+                        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                        <span>Akademik · Duyuru</span>
                     </div>
-                    <h3 class="mt-4 text-base font-bold leading-snug text-slate-900">Yazılım Atölyesi Proje Teslim Tarihi Hakkında</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Web portalları için son kaynak kod teslim tarihi güncellendi. Detaylar için Git rehberine göz atın.</p>
-                    <p class="mt-auto border-t border-violet-200 pt-3 text-xs font-semibold text-violet-900">Proje bilgilendirmesi</p>
+                    <h3 class="mt-4 text-base font-bold leading-snug text-slate-900">2026-2027 Eğitim-Öğretim Yılı Akademik Araştırma ve Proje Destek Çağrısı</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Bakanlığımız Eğitim Politikaları Daire Başkanlığı koordinesinde yürütülecek bilimsel araştırma ve geliştirme projelerine ilişkin başvuru esasları yayımlanmıştır.</p>
+                    <a href="duyurular.html" class="mt-auto border-t border-violet-200 pt-3 text-xs font-semibold text-violet-900 hover:underline">Duyuru detayları →</a>
                 </article>
                 <article class="flex flex-col rounded-2xl border border-emerald-200 bg-gradient-to-br from-white via-emerald-50 to-teal-100 p-5 shadow-sm">
                     <div class="flex items-center gap-2 text-sm font-semibold text-emerald-900">
-                        <i class="fa-solid fa-code" aria-hidden="true"></i>
-                        <span>Etkinlik · Seminer</span>
+                        <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                        <span>Etkinlik · Duyuru</span>
                     </div>
-                    <h3 class="mt-4 text-base font-bold leading-snug text-slate-900">Sektör Buluşmaları: Frontend Dünyasında Kariyer Sohbeti</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Sektörden deneyimli yazılımcıların katılacağı kariyer sohbetimize tüm öğrencilerimiz davetlidir.</p>
-                    <p class="mt-auto border-t border-emerald-200 pt-3 text-xs font-semibold text-emerald-900">Kariyer sohbeti</p>
+                    <h3 class="mt-4 text-base font-bold leading-snug text-slate-900">Kamu Personeli Hizmet İçi Eğitim ve Mesleki Gelişim Seminerleri Başvurusu</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Bakanlığımız merkez ve taşra teşkilatı personelinin mesleki yetkinliklerinin artırılması amacıyla düzenlenecek seminer programı başvuruları başlamıştır.</p>
+                    <a href="duyurular.html" class="mt-auto border-t border-emerald-200 pt-3 text-xs font-semibold text-emerald-900 hover:underline">Duyuru detayları →</a>
                 </article>
             </div>
         </section>
@@ -257,5 +255,67 @@
 
     <script src="js/countdown.js"></script>
     <script src="js/events.js"></script>
+    <script>
+                // @ts-nocheck
+                document.addEventListener("DOMContentLoaded", async () => {
+                    const container = document.getElementById("recent-announcement-list");
+                    if (!container) return;
+
+                    const cardThemes = [
+                        {
+                            article: "border-blue-200 bg-gradient-to-br from-white via-[#DBEAFE] to-[#C7DDFF]",
+                            header: "text-blue-900",
+                            border: "border-blue-200",
+                            icon: "fa-bullhorn"
+                        },
+                        {
+                            article: "border-violet-200 bg-gradient-to-br from-white via-violet-50 to-slate-50",
+                            header: "text-violet-900",
+                            border: "border-violet-200",
+                            icon: "fa-graduation-cap"
+                        },
+                        {
+                            article: "border-emerald-200 bg-gradient-to-br from-white via-emerald-50 to-teal-100",
+                            header: "text-emerald-900",
+                            border: "border-emerald-200",
+                            icon: "fa-calendar-check"
+                        }
+                    ];
+
+                    try {
+                        const baseUrl = window["API_BASE_URL"] || "http://localhost:5000/api";
+                        const response = await fetch(`${baseUrl}/announcements`);
+                        if (!response.ok) return;
+
+                        const result = await response.json();
+                        const list = (Array.isArray(result) ? result : (result.data || []))
+                            .filter((a) => a.isActive !== false)
+                            .slice(0, 3);
+
+                        if (list.length === 0) return;
+
+                        container.innerHTML = list.map((item, idx) => {
+                            const theme = cardThemes[idx % cardThemes.length];
+                            const category = item.categoryName || item.category?.name || "Genel";
+                            const summary = item.content && item.content.length > 135
+                                ? item.content.substring(0, 135) + "..."
+                                : (item.content || "");
+
+                            return `
+                                <article class="flex flex-col rounded-2xl border ${theme.article} p-5 shadow-sm">
+                                    <div class="flex items-center gap-2 text-sm font-semibold ${theme.header}">
+                                        <i class="fa-solid ${theme.icon}" aria-hidden="true"></i>
+                                        <span>${category} · Duyuru</span>
+                                    </div>
+                                    <h3 class="mt-4 text-base font-bold leading-snug text-slate-900">${item.title}</h3>
+                                    <p class="mt-2 text-sm leading-relaxed text-slate-600">${summary}</p>
+                                    <a href="duyurular.html" class="mt-auto border-t ${theme.border} pt-3 text-xs font-semibold ${theme.header} hover:underline">Duyuru detayları →</a>
+                                </article>
+                            `;
+                        }).join("");
+                    } catch (err) {
+                    }
+                });
+    </script>
 </body>
 </html>
