@@ -27,32 +27,71 @@ document.addEventListener("DOMContentLoaded", () => {
         return null;
     };
 
-    const fetchAnnouncements = async () => {
-        filterAndDisplay();
-
-        try {
-            const response = await fetch(API_URL);
-            if (!response.ok) throw new Error(`Sunucu hatası: ${response.status}`);
-
-            const result = await response.json();
-            const announcements = Array.isArray(result) ? result : (result.data || result.items || []);
-            if (!Array.isArray(announcements)) throw new Error("Duyuru yanıtı geçersiz.");
-
-            renderCards(announcements);
-            filterAndDisplay();
-            if (apiStatus) apiStatus.textContent = "";
-        } catch (error) {
-            if (apiStatus) apiStatus.textContent = "Canlı duyurular yüklenemedi; mevcut duyurular gösteriliyor.";
-            console.error("Canlı duyurular alınamadı:", error);
-        }
-    };
-
     const inferCategory = (title, description) => {
         const searchableText = `${title} ${description}`.toLocaleLowerCase("tr-TR");
-
         if (/etkinlik|seminer|konferans|eğitim|workshop|atölye/.test(searchableText)) return "Etkinlik";
         if (/akademik|proje|teslim|ödev|takvim/.test(searchableText)) return "Akademik";
         return "Genel";
+    };
+
+    const fetchAnnouncements = async () => {
+        if (apiStatus) {
+            apiStatus.textContent = "Duyurular yükleniyor...";
+            apiStatus.style.color = "#2563eb";
+        }
+        if (announcementGrid) announcementGrid.style.opacity = "0.5";
+
+        try {
+            const params = new URLSearchParams();
+
+            const searchTerm = searchInput ? searchInput.value.trim() : "";
+            if (searchTerm) {
+                params.append("search", searchTerm);
+            }
+
+            const selectedCategories = Array.from(filterButtons)
+                .filter(button => button.checked)
+                .map(button => button.getAttribute("data-filter"));
+
+            if (selectedCategories.length > 0) {
+                params.append("category", selectedCategories[0]);
+            }
+
+            const queryString = params.toString();
+            const requestUrl = queryString ? `${API_URL}?${queryString}` : API_URL;
+
+            const response = await fetch(requestUrl);
+            if (!response.ok) throw new Error(`Sunucu hatası: ${response.status}`);
+
+            const result = await response.json();
+            let announcements = Array.isArray(result) ? result : (result.data || result.items || []);
+            if (!Array.isArray(announcements)) throw new Error("Duyuru yanıtı geçersiz.");
+
+            if (selectedCategories.length > 1) {
+                announcements = announcements.filter(item => {
+                    const cat = item.categoryName
+                        || item.category?.name
+                        || mapCategoryById(item.categoryId ?? item.CategoryId)
+                        || inferCategory(item.title || "", item.content || "");
+                    return selectedCategories.some(sel => sel.toLocaleLowerCase("tr-TR") === cat.toLocaleLowerCase("tr-TR"));
+                });
+            }
+
+            renderCards(announcements);
+            updateUIState(announcements.length);
+
+            if (apiStatus) apiStatus.textContent = "";
+        } catch (error) {
+            if (announcementGrid) announcementGrid.innerHTML = "";
+            updateUIState(0);
+            if (apiStatus) {
+                apiStatus.textContent = "Hata: Duyurular sunucudan alınamadı. Lütfen bağlantınızı kontrol edin.";
+                apiStatus.style.color = "#dc2626";
+            }
+            console.error("Canlı duyurular alınamadı:", error);
+        } finally {
+            if (announcementGrid) announcementGrid.style.opacity = "1";
+        }
     };
 
     const renderCards = (announcements) => {
@@ -100,42 +139,27 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     };
 
-    const filterAndDisplay = () => {
-        const announcementCards = document.querySelectorAll(".announcement-card");
-        if (!searchInput || !resultCount || !emptyState) return;
-
-        const searchTerm = searchInput.value.trim().toLocaleLowerCase("tr-TR");
-        const selectedCategories = new Set(
-            Array.from(filterButtons)
-                .filter(button => button.checked)
-                .map(button => button.getAttribute("data-filter"))
-        );
-        let visibleCount = 0;
-
-        announcementCards.forEach(card => {
-            const cardCategory = (card.getAttribute("data-category") || "").trim().toLocaleLowerCase("tr-TR");
-            const matchesCategory = selectedCategories.size === 0
-                || Array.from(selectedCategories).some(category =>
-                    category.toLocaleLowerCase("tr-TR") === cardCategory);
-            const matchesSearch = card.textContent.toLocaleLowerCase("tr-TR").includes(searchTerm);
-
-            const shouldShow = matchesCategory && matchesSearch;
-            card.hidden = !shouldShow;
-            if (shouldShow) visibleCount += 1;
-        });
-
-        resultCount.textContent = `${visibleCount} duyuru gösteriliyor`;
-        resultCount.setAttribute("data-empty", visibleCount === 0 ? "true" : "false");
-        emptyState.hidden = visibleCount > 0;
+    const updateUIState = (count) => {
+        if (resultCount) {
+            resultCount.textContent = `${count} duyuru gösteriliyor`;
+            resultCount.setAttribute("data-empty", count === 0 ? "true" : "false");
+        }
+        if (emptyState) {
+            emptyState.hidden = count > 0;
+        }
     };
 
+    let searchTimeout;
     if (searchInput) {
-        searchInput.addEventListener("input", filterAndDisplay);
+        searchInput.addEventListener("input", () => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(fetchAnnouncements, 300);
+        });
     }
 
     if (filterButtons.length > 0) {
         filterButtons.forEach(button => {
-            button.addEventListener("change", filterAndDisplay);
+            button.addEventListener("change", fetchAnnouncements);
         });
     }
 
@@ -143,7 +167,7 @@ document.addEventListener("DOMContentLoaded", () => {
         clearFiltersButton.addEventListener("click", () => {
             if (searchInput) searchInput.value = "";
             filterButtons.forEach(button => { button.checked = false; });
-            filterAndDisplay();
+            fetchAnnouncements();
         });
     }
 

@@ -13,10 +13,52 @@ document.addEventListener("DOMContentLoaded", () => {
     const resultCount = document.getElementById("event-results");
     const apiStatus = document.getElementById("event-api-status");
 
-    const API_BASE_URL = "https://localhost:7217/api/events";
+    let paginationContainer = document.getElementById("event-pagination");
+    if (!paginationContainer && eventGrid) {
+        paginationContainer = document.createElement("div");
+        paginationContainer.id = "event-pagination";
+        paginationContainer.className = "mt-8 flex flex-wrap items-center justify-center gap-2";
+        eventGrid.insertAdjacentElement("afterend", paginationContainer);
+    }
 
+    const API_BASE_URL = "https://localhost:7217/api/events";
+    const CATEGORIES_API_URL = "https://localhost:7217/api/categories";
+
+    let currentPage = 1;
+    const pageSize = 10;
     let selectedDateRange = null;
     const selectedLocations = new Set();
+    let categoryMap = {};
+
+    const loadCategoryIds = async () => {
+        try {
+            const res = await fetch(CATEGORIES_API_URL);
+            if (!res.ok) return;
+            const data = await res.json();
+            const list = Array.isArray(data) ? data : (data.data || data.items || []);
+            list.forEach(c => {
+                const name = (c.name || c.title || "").trim().toLocaleLowerCase("tr-TR");
+                const id = c.id ?? c.categoryId;
+                if (name && id != null) categoryMap[name] = id;
+            });
+        } catch (_) { }
+    };
+
+    const resolveCategoryId = (type) => {
+        const typeNames = {
+            education: ["eğitim", "education"],
+            seminar: ["seminer", "seminar"],
+            conference: ["konferans", "conference"]
+        };
+        const candidates = typeNames[type] || [type];
+        for (const key of candidates) {
+            if (categoryMap[key] != null) return categoryMap[key];
+        }
+        for (const [name, id] of Object.entries(categoryMap)) {
+            if (candidates.some(c => name.includes(c))) return id;
+        }
+        return null;
+    };
 
     const getCardLocation = card => {
         const title = card.querySelector("h3");
@@ -74,7 +116,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const setDateRange = (start, end) => {
         selectedDateRange = { start, end };
-        filterAndDisplay();
+        currentPage = 1;
+        fetchEvents();
     };
 
     const turkishMonths = [
@@ -173,7 +216,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (manualDateInput) manualDateInput.value = "";
                 selectedDateRange = null;
                 datePresetButtons.forEach(button => button.setAttribute("aria-pressed", "false"));
-                filterAndDisplay();
+                currentPage = 1;
+                fetchEvents();
                 renderCustomCalendar();
             }
             if (action?.dataset.calendarAction === "today") {
@@ -306,22 +350,130 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    const renderPagination = (totalCount, totalPages) => {
+        if (!paginationContainer) return;
+        paginationContainer.innerHTML = "";
+
+        const calculatedPages = totalPages || Math.ceil((totalCount || 0) / pageSize);
+        if (calculatedPages <= 1) return;
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.textContent = "Önceki";
+        prevBtn.disabled = currentPage <= 1;
+        prevBtn.className = "rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-blue-50 hover:text-blue-800 disabled:cursor-not-allowed disabled:opacity-40";
+        prevBtn.addEventListener("click", () => {
+            if (currentPage > 1) {
+                currentPage -= 1;
+                fetchEvents();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        });
+        paginationContainer.appendChild(prevBtn);
+
+        for (let i = 1; i <= calculatedPages; i++) {
+            const pageBtn = document.createElement("button");
+            pageBtn.type = "button";
+            pageBtn.textContent = i;
+            pageBtn.className = i === currentPage
+                ? "rounded-xl bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] px-3.5 py-2 text-xs font-bold text-white shadow-md"
+                : "rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-blue-50 hover:text-blue-800";
+            pageBtn.addEventListener("click", () => {
+                if (currentPage !== i) {
+                    currentPage = i;
+                    fetchEvents();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+            });
+            paginationContainer.appendChild(pageBtn);
+        }
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.textContent = "Sonraki";
+        nextBtn.disabled = currentPage >= calculatedPages;
+        nextBtn.className = "rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-blue-50 hover:text-blue-800 disabled:cursor-not-allowed disabled:opacity-40";
+        nextBtn.addEventListener("click", () => {
+            if (currentPage < calculatedPages) {
+                currentPage += 1;
+                fetchEvents();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        });
+        paginationContainer.appendChild(nextBtn);
+    };
+
     const fetchEvents = async () => {
         if (!eventGrid) return;
 
+        if (apiStatus) {
+            apiStatus.textContent = "Etkinlikler yükleniyor...";
+            apiStatus.style.color = "#2563eb";
+        }
+        eventGrid.style.opacity = "0.5";
+
         try {
-            const response = await fetch(API_BASE_URL);
+            const params = new URLSearchParams();
+            params.append("page", currentPage);
+            params.append("pageSize", pageSize);
+
+            const searchTerm = searchInput ? searchInput.value.trim() : "";
+            if (searchTerm) {
+                params.append("search", searchTerm);
+            }
+
+            const selectedTypes = Array.from(typeFilters)
+                .filter(filter => filter.checked)
+                .map(filter => filter.dataset.type);
+
+            if (selectedTypes.length > 0) {
+                const categoryId = resolveCategoryId(selectedTypes[0]);
+                if (categoryId != null) {
+                    params.append("categoryId", categoryId);
+                }
+            }
+
+            if (selectedDateRange) {
+                params.append("fromDate", selectedDateRange.start.toISOString());
+                params.append("toDate", selectedDateRange.end.toISOString());
+            }
+
+            const response = await fetch(`${API_BASE_URL}?${params.toString()}`);
             if (!response.ok) throw new Error(`Sunucu hatası: ${response.status}`);
 
             const result = await response.json();
             const allEvents = Array.isArray(result) ? result : (result.data || result.items || []);
+            const totalCount = result.totalCount ?? result.totalRecords ?? result.total ?? allEvents.length;
+            const totalPages = result.totalPages ?? Math.ceil(totalCount / pageSize);
 
             if (!Array.isArray(allEvents)) throw new Error("Etkinlik yanıtı geçersiz.");
+
+            allEvents.forEach(item => {
+                const name = (item.categoryName || item.category?.name || "").trim().toLocaleLowerCase("tr-TR");
+                const id = item.categoryId ?? item.CategoryId;
+                if (name && id != null && categoryMap[name] == null) {
+                    categoryMap[name] = id;
+                }
+            });
+
             renderDynamicCards(allEvents);
+            renderPagination(totalCount, totalPages);
             if (apiStatus) apiStatus.textContent = "";
         } catch (error) {
-            if (apiStatus) apiStatus.textContent = "Canlı etkinlikler yüklenemedi; mevcut etkinlik listesi gösteriliyor.";
+            eventGrid.innerHTML = `
+                <div class="col-span-full bg-red-50 border border-red-200 text-red-700 rounded-2xl p-6 text-center text-sm font-medium">
+                    Etkinlikler sunucudan alınırken bir hata oluştu. Lütfen bağlantınızı kontrol edin.
+                </div>
+            `;
+            if (paginationContainer) paginationContainer.innerHTML = "";
+            if (resultCount) resultCount.textContent = "0 etkinlik gösteriliyor";
+            if (apiStatus) {
+                apiStatus.textContent = "Sunucu bağlantı hatası.";
+                apiStatus.style.color = "#dc2626";
+            }
             console.error("Canlı etkinlikler alınamadı:", error);
+        } finally {
+            eventGrid.style.opacity = "1";
         }
     };
 
@@ -398,7 +550,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const filterAndDisplay = () => {
         if (!eventGrid) return;
 
-        const searchTerm = searchInput ? searchInput.value.trim().toLocaleLowerCase("tr-TR") : "";
+        const existingEmpty = document.getElementById("event-empty-state");
+        if (existingEmpty) existingEmpty.remove();
+
         const selectedTypes = new Set(
             Array.from(typeFilters)
                 .filter(filter => filter.checked)
@@ -411,17 +565,25 @@ document.addEventListener("DOMContentLoaded", () => {
             const cardDate = card.dataset.eventDate ? new Date(card.dataset.eventDate) : null;
             const cardLocation = getCardLocation(card);
             const matchesType = selectedTypes.size === 0 || selectedTypes.has(eventType);
-            const matchesSearch = card.textContent.toLocaleLowerCase("tr-TR").includes(searchTerm);
             const matchesDate = !selectedDateRange
                 || (cardDate && !Number.isNaN(cardDate.getTime())
                     && cardDate >= selectedDateRange.start
                     && cardDate <= selectedDateRange.end);
             const matchesLocation = selectedLocations.size === 0 || selectedLocations.has(cardLocation);
-            const shouldShow = matchesType && matchesSearch && matchesDate && matchesLocation;
+            const shouldShow = matchesType && matchesDate && matchesLocation;
 
             card.style.display = shouldShow ? "flex" : "none";
             if (shouldShow) visibleCount += 1;
         });
+
+        if (visibleCount === 0) {
+            eventGrid.insertAdjacentHTML("beforeend", `
+                <div id="event-empty-state" class="col-span-full bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
+                    <p class="text-slate-700 font-semibold text-base mb-1">Etkinlik bulunamadı</p>
+                    <p class="text-slate-500 text-xs">Seçtiğiniz kategori veya arama kriterlerine uygun etkinlik mevcut değil.</p>
+                </div>
+            `);
+        }
 
         if (resultCount) {
             resultCount.textContent = `${visibleCount} etkinlik gösteriliyor`;
@@ -429,8 +591,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
+    let searchTimeout;
     if (searchInput) {
-        searchInput.addEventListener("input", filterAndDisplay);
+        searchInput.addEventListener("input", () => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                currentPage = 1;
+                fetchEvents();
+            }, 300);
+        });
     }
 
     if (manualDateInput) {
@@ -468,7 +637,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    typeFilters.forEach(filter => filter.addEventListener("change", filterAndDisplay));
+    typeFilters.forEach(filter => filter.addEventListener("change", () => {
+        currentPage = 1;
+        fetchEvents();
+    }));
+
     datePresetButtons.forEach(button => {
         button.addEventListener("click", () => setDatePreset(button.dataset.preset));
     });
@@ -477,7 +650,8 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!dateInput.value) {
                 selectedDateRange = null;
                 datePresetButtons.forEach(button => button.setAttribute("aria-pressed", "false"));
-                filterAndDisplay();
+                currentPage = 1;
+                fetchEvents();
                 return;
             }
 
@@ -499,12 +673,10 @@ document.addEventListener("DOMContentLoaded", () => {
             datePresetButtons.forEach(button => button.setAttribute("aria-pressed", "false"));
             selectedDateRange = null;
             selectedLocations.clear();
-            renderLocationOptions();
-            filterAndDisplay();
+            currentPage = 1;
+            fetchEvents();
         });
     }
 
-    renderLocationOptions();
-    filterAndDisplay();
-    fetchEvents();
+    loadCategoryIds().then(fetchEvents);
 });
