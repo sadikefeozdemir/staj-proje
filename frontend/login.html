@@ -7,6 +7,7 @@
     <title>Giriş Yap - Eğitim ve Etkinlik Portalı</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/navigation.css">
     <style>
         .login-page {
             position: relative;
@@ -130,34 +131,32 @@
     </style>
 </head>
 <body class="min-h-screen bg-gradient-to-br from-[#F8FAFC] via-slate-100 to-slate-200 text-slate-800">
-    <nav class="w-full bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] shadow-sm px-6 py-4">
-        <div class="mx-auto flex w-full flex-wrap items-center justify-between gap-3">
-            <div class="flex min-w-0 items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] flex items-center justify-center font-bold text-white text-xl shadow-md shadow-blue-900/30">
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">
                     <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-                </div>
-                <div class="flex flex-col">
-                    <span class="font-bold text-lg tracking-wider text-white leading-none">EĞİTİM VE ETKİNLİK DUYURU PORTALI</span>
-                    <span class="text-[10px] text-slate-300 tracking-widest uppercase mt-1">Etkinlik & Kulüpler</span>
-                </div>
-            </div>
-            <ul class="hidden md:flex items-center gap-8 text-sm font-medium" aria-label="Ana menü">
-                <li><a href="index.html" class="text-white font-bold transition-colors hover:text-white">Anasayfa</a></li>
-                <li><a href="events.html" class="text-slate-200 font-bold transition-colors hover:text-white">Etkinlikler</a></li>
-                <li><a href="duyurular.html" class="text-slate-200 font-bold transition-colors hover:text-white">Duyurular</a></li>
-                <li><a href="contact.html" class="text-slate-200 font-bold transition-colors hover:text-white">İletişim</a></li>
+                </span>
+                <span class="brand-copy">
+                    <span class="brand-title">EĞİTİM VE ETKİNLİK DUYURU PORTALI</span>
+                    <span class="brand-subtitle">Etkinlik &amp; Kulüpler</span>
+                </span>
+            </a>
+            <ul class="desktop-nav" aria-label="Ana menü">
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="events.html">Etkinlikler</a></li>
+                <li><a href="duyurular.html">Duyurular</a></li>
+                <li><a href="contact.html">İletişim</a></li>
             </ul>
-            <div class="shrink-0">
-                <a href="login.html" aria-current="page" class="whitespace-nowrap bg-gradient-to-r from-[#1E293B] to-[#1E3A8A] hover:from-[#27364B] hover:to-[#1E40AF] text-white font-semibold text-sm px-4 py-2.5 sm:px-7 rounded-full transition-all duration-300 shadow-lg shadow-slate-900/30 flex items-center gap-2 group">
-                    <span>Giriş Yap</span>
-                    <i class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
-                </a>
-            </div>
-            <ul class="flex w-full items-center justify-center gap-x-4 gap-y-2 text-xs font-medium md:hidden" aria-label="Ana menü">
-                <li><a href="index.html" class="text-white font-bold transition-colors hover:text-white">Anasayfa</a></li>
-                <li><a href="events.html" class="text-slate-200 font-bold transition-colors hover:text-white">Etkinlikler</a></li>
-                <li><a href="duyurular.html" class="text-slate-200 font-bold transition-colors hover:text-white">Duyurular</a></li>
-                <li><a href="contact.html" class="text-slate-200 font-bold transition-colors hover:text-white">İletişim</a></li>
+            <a class="login-button" href="login.html" aria-current="page">
+                <span>Giriş Yap</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <ul class="mobile-nav" aria-label="Ana menü">
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="events.html">Etkinlikler</a></li>
+                <li><a href="duyurular.html">Duyurular</a></li>
+                <li><a href="contact.html">İletişim</a></li>
             </ul>
         </div>
     </nav>

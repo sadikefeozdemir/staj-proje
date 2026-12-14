@@ -1,0 +1,239 @@
+.site-nav {
+    padding: 16px 24px;
+    background: linear-gradient(90deg, #10213f, #1e3a8a);
+    box-shadow: 0 2px 8px rgb(15 23 42 / 16%);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    line-height: normal;
+}
+
+.nav-inner {
+    display: flex;
+    width: 100%;
+    max-width: 1280px;
+    min-height: 40px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.site-nav .brand {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.brand-mark {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    box-shadow: 0 4px 10px rgb(15 23 42 / 30%);
+    font-size: 20px;
+}
+
+.brand-copy {
+    display: flex;
+    height: 37px;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+    margin: 0;
+}
+
+.brand-title {
+    display: block;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    white-space: nowrap;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1;
+}
+
+.brand-subtitle {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    margin-top: 4px;
+    color: #cbd5e1;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.desktop-nav,
+.mobile-nav {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.desktop-nav {
+    align-items: center;
+    gap: 32px;
+}
+
+.desktop-nav a,
+.mobile-nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+    transition: color 160ms ease;
+}
+
+.desktop-nav a:hover,
+.mobile-nav a:hover {
+    color: #fff;
+}
+
+.desktop-nav a[aria-current="page"],
+.mobile-nav a[aria-current="page"] {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 7px;
+}
+
+.login-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1e293b, #1e3a8a);
+    box-shadow: 0 8px 18px rgb(15 23 42 / 30%);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 180ms ease;
+}
+
+.login-button:hover {
+    background: linear-gradient(90deg, #27364b, #1e40af);
+    color: #fff;
+}
+
+.login-button i {
+    font-size: 12px;
+    transition: transform 180ms ease;
+}
+
+.login-button:hover i {
+    transform: translateX(4px);
+}
+
+.mobile-nav {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .desktop-nav {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 1100px) and (min-width: 901px) {
+    .brand-title {
+        font-size: 14px;
+    }
+
+    .desktop-nav {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 900px) {
+    .site-nav {
+        padding: 14px 16px;
+    }
+
+    .nav-inner {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .site-nav .brand {
+        flex: 1 1 auto;
+    }
+
+    .brand-title {
+        font-size: 14px;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .login-button {
+        padding: 9px 14px;
+    }
+
+    .mobile-nav {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 520px) {
+    .brand-title {
+        max-width: 220px;
+        font-size: clamp(8px, 2.5vw, 11px);
+        letter-spacing: 0.02em;
+        overflow: hidden;
+        text-overflow: clip;
+    }
+
+    .brand-copy {
+        height: 36px;
+    }
+
+    .brand-subtitle {
+        margin-top: 4px;
+        font-size: 9px;
+        letter-spacing: 0.1em;
+    }
+
+    .brand-mark {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .login-button {
+        width: 36px;
+        height: 36px;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .login-button span {
+        display: none;
+    }
+
+    .mobile-nav {
+        gap: 10px;
+        font-size: 11px;
+    }
+}

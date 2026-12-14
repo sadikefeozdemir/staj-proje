@@ -7,6 +7,7 @@
     <title>Eğitim Ve Etkinlik Duyuru Portalı</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/navigation.css">
 </head>
 <body class="home-page">
     <nav class="site-nav">
@@ -59,6 +60,13 @@
         </section>
 
         <section class="dashboard-grid" aria-label="Etkinlik takvimi ve motivasyon">
+            <section class="motivation-card" aria-labelledby="motivation-title">
+                <p class="eyebrow">Birlikte öğren, birlikte geliş</p>
+                <h2 id="motivation-title">Her büyük başarı, bugün atılan küçük bir adımla başlar.</h2>
+                <p>Öğrenmeye devam et, sıradaki etkinlikte yerini al.</p>
+                <button id="new-motivation" type="button">Yeni motivasyon <span aria-hidden="true">→</span></button>
+            </section>
+
             <div id="homepage-calendar" class="calendar-card">
                 <div class="section-heading calendar-heading">
                     <h2><i class="fa-regular fa-calendar-days" aria-hidden="true"></i> Etkinlik Takvimi</h2>
@@ -81,13 +89,6 @@
                     <div id="calendar-selection" aria-live="polite"></div>
                 </div>
             </div>
-
-            <section class="motivation-card" aria-labelledby="motivation-title">
-                <p class="eyebrow">Birlikte öğren, birlikte geliş</p>
-                <h2 id="motivation-title">Her büyük başarı, bugün atılan küçük bir adımla başlar.</h2>
-                <p>Öğrenmeye devam et, sıradaki etkinlikte yerini al.</p>
-                <button id="new-motivation" type="button">Yeni motivasyon <span aria-hidden="true">→</span></button>
-            </section>
         </section>
 
         <section class="content-section" aria-labelledby="featured-events-title">

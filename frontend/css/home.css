@@ -20,131 +20,6 @@
     font: inherit;
 }
 
-.site-nav {
-    padding: 16px 24px;
-    background: linear-gradient(90deg, #0f172a, #1e3a8a);
-    box-shadow: 0 2px 8px rgb(15 23 42 / 16%);
-    color: #fff;
-}
-
-.nav-inner {
-    display: flex;
-    width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.brand {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    gap: 12px;
-}
-
-.brand-mark {
-    display: grid;
-    width: 40px;
-    height: 40px;
-    flex: 0 0 auto;
-    place-items: center;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
-    box-shadow: 0 4px 10px rgb(15 23 42 / 30%);
-    font-size: 20px;
-}
-
-.brand-copy {
-    display: flex;
-    flex-direction: column;
-}
-
-.brand-title {
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    line-height: 1.15;
-}
-
-.brand-subtitle {
-    margin-top: 4px;
-    color: #cbd5e1;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.desktop-nav,
-.mobile-nav {
-    display: flex;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.desktop-nav {
-    align-items: center;
-    gap: 32px;
-}
-
-.desktop-nav a,
-.mobile-nav a {
-    color: #e2e8f0;
-    transition: color 160ms ease;
-}
-
-.desktop-nav a:hover,
-.mobile-nav a:hover {
-    color: #fff;
-}
-
-.desktop-nav a[aria-current="page"],
-.mobile-nav a[aria-current="page"] {
-    color: #fff;
-    font-weight: 700;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 7px;
-}
-
-.login-button {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 24px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #1e293b, #1e3a8a);
-    box-shadow: 0 8px 18px rgb(15 23 42 / 30%);
-    color: #fff;
-    font-size: 14px;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: background 180ms ease;
-}
-
-.login-button:hover {
-    background: linear-gradient(90deg, #27364b, #1e40af);
-}
-
-.login-button i {
-    font-size: 12px;
-    transition: transform 180ms ease;
-}
-
-.login-button:hover i {
-    transform: translateX(4px);
-}
-
-.mobile-nav {
-    display: none;
-}
-
 .home-main {
     width: min(100% - 48px, 1280px);
     margin: 0 auto;
@@ -265,8 +140,9 @@
 .dashboard-grid {
     display: grid;
     margin-top: 16px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: 1fr minmax(330px, 380px);
+    align-items: stretch;
+    gap: 24px;
 }
 
 .calendar-card,
@@ -278,6 +154,11 @@
 }
 
 .calendar-card {
+    max-width: none;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     padding: 16px;
     background: linear-gradient(135deg, #eff6ff, #dbeafe, #c7ddff);
     box-shadow: 0 2px 8px rgb(15 23 42 / 8%);
@@ -350,14 +231,22 @@
 .calendar-weekdays,
 .calendar-days {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(34px, 42px));
+    column-gap: 4px;
+    row-gap: 6px;
+    justify-content: center;
+    text-align: center;
+}
+
+.calendar-weekdays span {
+    padding: 2px 0;
     text-align: center;
 }
 
 .calendar-weekdays {
     margin-top: 8px;
     color: #334155;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -367,8 +256,8 @@
 
 .calendar-days button {
     display: flex;
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     margin: 0 auto;
     flex-direction: column;
     align-items: center;
@@ -378,7 +267,8 @@
     background: transparent;
     color: #334155;
     cursor: pointer;
-    font-size: 12px;
+    font-size: 13px;
+    font-weight: 700;
     transition: background 160ms ease, color 160ms ease;
 }
 
@@ -525,7 +415,7 @@
     margin: 0;
     padding: 0;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: 12px;
     list-style: none;
 }
 
@@ -559,11 +449,11 @@
     color: #0f172a;
     font-size: 18px;
     line-height: 1.35;
-    min-height: 49px;
+    min-height: 1.35em;
 }
 
 .featured-event-details {
-    margin: 12px 0 0;
+    margin: 8px 0 0;
     color: #475569;
     font-size: 14px;
 }
@@ -780,8 +670,8 @@
 }
 
 @media (max-width: 900px) {
-    .desktop-nav {
-        gap: 18px;
+    .dashboard-grid {
+        grid-template-columns: 1fr;
     }
 
     .featured-event-list,
@@ -791,39 +681,6 @@
 }
 
 @media (max-width: 700px) {
-    .site-nav {
-        padding: 16px;
-    }
-
-    .desktop-nav {
-        display: none;
-    }
-
-    .nav-inner {
-        gap: 12px;
-    }
-
-    .brand {
-        flex: 1 1 auto;
-    }
-
-    .brand-title {
-        font-size: 14px;
-    }
-
-    .login-button {
-        padding: 9px 14px;
-    }
-
-    .mobile-nav {
-        display: flex;
-        width: 100%;
-        align-items: center;
-        justify-content: center;
-        gap: 16px;
-        font-size: 12px;
-    }
-
     .home-main {
         width: 100%;
         padding: 16px;
@@ -848,27 +705,11 @@
     }
 
     .calendar-card {
-        margin: 0;
+        margin: 0 auto;
     }
 }
 
 @media (max-width: 520px) {
-    .brand-title {
-        max-width: 240px;
-        font-size: 12px;
-    }
-
-    .brand-mark {
-        width: 36px;
-        height: 36px;
-        font-size: 18px;
-    }
-
-    .mobile-nav {
-        gap: 10px;
-        font-size: 11px;
-    }
-
     .section-heading {
         align-items: flex-start;
     }
@@ -894,4 +735,5 @@
     .motivation-card h2 {
         font-size: 21px;
     }
+
 }

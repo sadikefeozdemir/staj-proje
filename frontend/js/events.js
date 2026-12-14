@@ -1,3 +1,72 @@
+function generateMockEvents(count = 300) {
+    const topics = [
+        { title: "JavaScript ile Web Geliştirme", category: "web" },
+        { title: "Mobil Uygulama Geliştirme", category: "mobil" },
+        { title: "Git & GitHub Eğitimi", category: "git" },
+        { title: "React Temelleri Atölyesi", category: "web" },
+        { title: "Node.js API Tasarımı", category: "web" },
+        { title: "Veritabanı & SQL Pratiği", category: "atolye" },
+        { title: "Tailwind CSS Atölyesi", category: "atolye" },
+        { title: "Yapay Zeka Konferansı", category: "duyuru" },
+        { title: "Siber Güvenlik Semineri", category: "duyuru" },
+        { title: "Mühendislik Kariyer Sohbeti", category: "duyuru" }
+    ];
+    const themes = [
+        "Uygulama Çalışması",
+        "İleri Uygulamalar",
+        "Proje Atölyesi",
+        "Sektör Örnekleri",
+        "Kodlama Çalıştayı",
+        "Canlı Demo",
+        "Problem Çözme",
+        "Performans Teknikleri",
+        "Test ve Hata Ayıklama",
+        "Ekip Projesi",
+        "Mikro Uygulamalar",
+        "Kapsamlı Proje",
+        "Yeni Nesil Yaklaşımlar",
+        "Kariyer Perspektifi",
+        "Araçlar ve İş Akışı",
+        "Yapay Zeka Destekli Çalışma",
+        "Gerçek Dünya Senaryoları",
+        "Kullanıcı Deneyimi",
+        "Güvenlik Odaklı",
+        "Hızlı Başlangıç",
+        "Derinlemesine Çalışma",
+        "Kısa Eğitim",
+        "Soru-Cevap Oturumu",
+        "Uzman Konuşması",
+        "Kapanış Projesi",
+        "Takım Çalışması",
+        "İleri Teknikler",
+        "Temel Kavramlar",
+        "Bütünleşik Uygulama",
+        "Vaka Analizi"
+    ];
+    const startDate = new Date("2026-12-01T10:00:00");
+    const events = [];
+
+    for (let i = 1; i <= count; i++) {
+        const topicIndex = (i - 1) % topics.length;
+        const themeIndex = Math.floor((i - 1) / topics.length) % themes.length;
+        const topic = topics[topicIndex];
+        const date = new Date(startDate);
+        date.setDate(startDate.getDate() + Math.floor((i - 1) / 3));
+        const hour = 10 + ((i % 6) * 2);
+        date.setHours(hour, 0, 0, 0);
+
+        events.push({
+            id: i,
+            title: `${topic.title}: ${themes[themeIndex]} #${i}`,
+            category: topic.category,
+            date: date.toISOString(),
+            description: `Etkinlik #${i} için otomatik oluşturulmuş örnek açıklama.`
+        });
+    }
+
+    return events;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const searchInput = document.getElementById("event-search");
     const typeFilters = document.querySelectorAll(".category-filter");
@@ -12,9 +81,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const eventGrid = document.getElementById("event-cards");
     const resultCount = document.getElementById("event-results");
     const apiStatus = document.getElementById("event-api-status");
+    const eventPagination = document.getElementById("event-pagination");
 
     let selectedDateRange = null;
     const selectedLocations = new Set();
+    const pageSize = 100;
+    let currentPage = 1;
 
     const getCardLocation = card => {
         const title = card.querySelector("h3");
@@ -58,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
             checkbox.addEventListener("change", () => {
                 if (checkbox.checked) selectedLocations.add(location);
                 else selectedLocations.delete(location);
-                filterAndDisplay();
+                filterAndDisplay(true);
             });
 
             const name = document.createElement("span");
@@ -72,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const setDateRange = (start, end) => {
         selectedDateRange = { start, end };
-        filterAndDisplay();
+        filterAndDisplay(true);
     };
 
     const turkishMonths = [
@@ -171,7 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (manualDateInput) manualDateInput.value = "";
                 selectedDateRange = null;
                 datePresetButtons.forEach(button => button.setAttribute("aria-pressed", "false"));
-                filterAndDisplay();
+                filterAndDisplay(true);
                 renderCustomCalendar();
             }
             if (action?.dataset.calendarAction === "today") {
@@ -305,22 +377,28 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const fetchEvents = async () => {
-        if (!eventGrid || window.location.protocol === "file:") return;
+        if (!eventGrid) return;
 
-        try {
-            const response = await fetch("https://localhost:7217/api/events");
-            if (!response.ok) throw new Error(`Sunucu hatası: ${response.status}`);
+        let existingEvents = [];
 
-            const result = await response.json();
-            const allEvents = result.data || result;
+        if (window.location.protocol !== "file:") {
+            try {
+                const response = await fetch("https://localhost:7217/api/events");
+                if (!response.ok) throw new Error(`Sunucu hatası: ${response.status}`);
 
-            if (!Array.isArray(allEvents)) throw new Error("Etkinlik yanıtı geçersiz.");
-            if (allEvents.length > 0) renderDynamicCards(allEvents);
-            if (apiStatus) apiStatus.textContent = "";
-        } catch (error) {
-            if (apiStatus) apiStatus.textContent = "Canlı etkinlikler yüklenemedi; mevcut etkinlik listesi gösteriliyor.";
-            console.warn("Canlı etkinlikler alınamadı:", error);
+                const result = await response.json();
+                existingEvents = result.data || result;
+
+                if (!Array.isArray(existingEvents)) throw new Error("Etkinlik yanıtı geçersiz.");
+                if (apiStatus) apiStatus.textContent = "";
+            } catch (error) {
+                if (apiStatus) apiStatus.textContent = "Canlı etkinlikler yüklenemedi; örnek etkinlikler gösteriliyor.";
+                console.warn("Canlı etkinlikler alınamadı:", error);
+            }
         }
+
+        const allEvents = [...(typeof existingEvents !== "undefined" ? existingEvents : []), ...generateMockEvents(300)];
+        if (allEvents.length > 0) renderDynamicCards(allEvents);
     };
 
     const inferEventType = (category, title) => {
@@ -335,19 +413,34 @@ document.addEventListener("DOMContentLoaded", () => {
         return "";
     };
 
+    const getEventImageClass = (category, title) => {
+        const searchableText = `${category} ${title}`.toLocaleLowerCase("tr-TR");
+        const titleText = title.toLocaleLowerCase("tr-TR");
+
+        if (/git|github/.test(searchableText)) return "event-image--git";
+        if (/mobil|mobile|android|ios/.test(searchableText)) return "event-image--mobile";
+        if (/sql|veritaban/.test(titleText)) return "event-image--software";
+        if (/javascript|react|node|api|web|frontend|yazılım/.test(searchableText)) return "event-image--javascript";
+        if (/tailwind|atölye|atolye|workshop/.test(searchableText)) return "event-image--tailwind";
+        if (/siber|güvenlik|cyber/.test(searchableText)) return "event-image--cybersecurity";
+        if (/yapay zeka|artificial intelligence|\bai\b|konferans|conference/.test(searchableText)) return "event-image--ai";
+        if (/mühendislik|kariyer|engineering/.test(searchableText)) return "event-image--engineering";
+
+        return "event-image--software";
+    };
+
     const renderDynamicCards = (events) => {
         if (!eventGrid) return;
         eventGrid.innerHTML = "";
 
-        events.forEach((item, index) => {
+        events.forEach(item => {
             const title = item.title || item.name || "Başlıksız Etkinlik";
             const category = item.categoryName || item.category || "Genel";
             const location = item.location || "Kampüs";
             const quota = item.quota || item.capacity || "100";
             const eventType = inferEventType(category, title);
 
-            const imageClasses = ["event-image--software", "event-image--javascript", "event-image--mobile", "event-image--git", "event-image--tailwind", "event-image--ai", "event-image--cybersecurity", "event-image--engineering"];
-            const imgClass = imageClasses[index % imageClasses.length];
+            const imgClass = getEventImageClass(category, title);
 
             const cardHTML = `
                 <div class="event-card bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between p-4" data-category="${category.trim().toLocaleLowerCase("tr-TR")}" data-title="${title.trim().toLocaleLowerCase("tr-TR")}" data-type="${eventType}">
@@ -381,11 +474,40 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         renderLocationOptions();
-        filterAndDisplay();
+        filterAndDisplay(true);
     };
 
-    const filterAndDisplay = () => {
+    const updatePagination = totalPages => {
+        if (!eventPagination) return;
+
+        eventPagination.replaceChildren();
+        eventPagination.hidden = false;
+        const safeTotalPages = Math.max(totalPages, 1);
+
+        const createPageButton = (label, page, isCurrent = false, disabled = false) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = label;
+            button.dataset.page = String(page);
+            button.disabled = disabled;
+            button.className = "rounded-full border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50";
+            if (isCurrent) {
+                button.className = "rounded-full border border-blue-700 bg-blue-700 px-3 py-2 text-sm font-semibold text-white";
+                button.setAttribute("aria-current", "page");
+            }
+            eventPagination.append(button);
+        };
+
+        createPageButton("Önceki", currentPage - 1, false, currentPage === 1);
+        for (let page = 1; page <= safeTotalPages; page += 1) {
+            createPageButton(String(page), page, page === currentPage);
+        }
+        createPageButton("Sonraki", currentPage + 1, false, currentPage === safeTotalPages);
+    };
+
+    const filterAndDisplay = (resetPage = false) => {
         if (!eventGrid) return;
+        if (resetPage) currentPage = 1;
 
         const searchTerm = searchInput ? searchInput.value.trim().toLocaleLowerCase("tr-TR") : "";
         const selectedTypes = new Set(
@@ -393,7 +515,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 .filter(filter => filter.checked)
                 .map(filter => filter.dataset.type)
         );
-        let visibleCount = 0;
+        const matchingCards = [];
 
         eventGrid.querySelectorAll(".event-card").forEach(card => {
             const eventType = card.getAttribute("data-type") || "";
@@ -408,18 +530,39 @@ document.addEventListener("DOMContentLoaded", () => {
             const matchesLocation = selectedLocations.size === 0 || selectedLocations.has(cardLocation);
             const shouldShow = matchesType && matchesSearch && matchesDate && matchesLocation;
 
-            card.style.display = shouldShow ? "flex" : "none";
-            if (shouldShow) visibleCount += 1;
+            card.style.display = "none";
+            if (shouldShow) matchingCards.push(card);
         });
 
+        const totalPages = Math.ceil(matchingCards.length / pageSize);
+        currentPage = Math.min(Math.max(currentPage, 1), totalPages || 1);
+        const startIndex = (currentPage - 1) * pageSize;
+        matchingCards.slice(startIndex, startIndex + pageSize).forEach(card => {
+            card.style.display = "flex";
+        });
+
+        const visibleCount = matchingCards.length;
         if (resultCount) {
             resultCount.textContent = `${visibleCount} etkinlik gösteriliyor`;
             resultCount.setAttribute("data-empty", visibleCount === 0 ? "true" : "false");
         }
+        updatePagination(totalPages);
     };
 
+    if (eventPagination) {
+        eventPagination.addEventListener("click", event => {
+            const button = event.target instanceof Element ? event.target.closest("button[data-page]") : null;
+            if (!button || button.disabled) return;
+
+            const requestedPage = Number(button.dataset.page);
+            if (!Number.isInteger(requestedPage) || requestedPage < 1) return;
+            currentPage = requestedPage;
+            filterAndDisplay();
+        });
+    }
+
     if (searchInput) {
-        searchInput.addEventListener("input", filterAndDisplay);
+        searchInput.addEventListener("input", () => filterAndDisplay(true));
     }
 
     if (manualDateInput) {
@@ -457,7 +600,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    typeFilters.forEach(filter => filter.addEventListener("change", filterAndDisplay));
+    typeFilters.forEach(filter => filter.addEventListener("change", () => filterAndDisplay(true)));
     datePresetButtons.forEach(button => {
         button.addEventListener("click", () => setDatePreset(button.dataset.preset));
     });
@@ -466,7 +609,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!dateInput.value) {
                 selectedDateRange = null;
                 datePresetButtons.forEach(button => button.setAttribute("aria-pressed", "false"));
-                filterAndDisplay();
+                filterAndDisplay(true);
                 return;
             }
 
@@ -489,11 +632,11 @@ document.addEventListener("DOMContentLoaded", () => {
             selectedDateRange = null;
             selectedLocations.clear();
             renderLocationOptions();
-            filterAndDisplay();
+            filterAndDisplay(true);
         });
     }
 
     renderLocationOptions();
-    filterAndDisplay();
+    filterAndDisplay(true);
     fetchEvents();
 });
