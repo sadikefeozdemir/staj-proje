@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let selectedDateRange = null;
     const selectedLocations = new Set();
-    const pageSize = 100;
+    const pageSize = 10;
     let currentPage = 1;
 
     const getCardLocation = card => {
@@ -397,7 +397,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        const allEvents = [...(typeof existingEvents !== "undefined" ? existingEvents : []), ...generateMockEvents(300)];
+        const allEvents = [...(typeof existingEvents !== "undefined" ? existingEvents : []), ...generateMockEvents(30)];
         if (allEvents.length > 0) renderDynamicCards(allEvents);
     };
 
