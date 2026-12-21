@@ -55,9 +55,9 @@
                         <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
                     </summary>
                     <div id="announcement-filters" class="announcement-filters" aria-label="Duyuru türleri">
-                        <label><input class="filter-button" type="checkbox" data-filter="Etkinlik"><span>Etkinlik</span></label>
-                        <label><input class="filter-button" type="checkbox" data-filter="Genel"><span>Genel</span></label>
-                        <label><input class="filter-button" type="checkbox" data-filter="Akademik"><span>Akademik</span></label>
+                        <label class="filter-etkinlik"><input class="filter-button" type="checkbox" data-filter="Etkinlik"><span>Etkinlik</span></label>
+                        <label class="filter-genel"><input class="filter-button" type="checkbox" data-filter="Genel"><span>Genel</span></label>
+                        <label class="filter-akademik"><input class="filter-button" type="checkbox" data-filter="Akademik"><span>Akademik</span></label>
                     </div>
                 </details>
 
@@ -67,140 +67,9 @@
             </aside>
 
             <section id="current-announcements" class="announcement-grid" aria-label="Güncel duyurular">
-            <article class="announcement-card announcement-card--blue" data-category="Genel">
-                <div class="card-top-line" aria-hidden="true"></div>
-                <div class="card-meta">
-                    <span class="card-icon" aria-hidden="true">
-                        <i class="fa-solid fa-people-group"></i>
-                    </span>
-                    <div class="tags">
-                        <span class="tag">Genel</span>
-                        <span class="tag tag--neutral">Duyuru</span>
-                    </div>
-                </div>
-                <h2>Yeni Dönem Kulüp ve Etkinlik Başvuruları Başladı!</h2>
-                <p>Öğrencilerimizin katılabileceği yeni dönem sosyal ve akademik kulüp başvuru tarihleri açıklandı.</p>
-                <div class="card-footer">
-                    <i class="fa-regular fa-clock" aria-hidden="true"></i>
-                    Son başvuru: Cuma
-                </div>
-            </article>
-
-            <article class="announcement-card announcement-card--violet" data-category="Akademik">
-                <div class="card-top-line" aria-hidden="true"></div>
-                <div class="card-meta">
-                    <span class="card-icon" aria-hidden="true">
-                        <i class="fa-solid fa-code"></i>
-                    </span>
-                    <div class="tags">
-                        <span class="tag">Akademik</span>
-                        <span class="tag tag--neutral">Proje</span>
-                    </div>
-                </div>
-                <h2>Yazılım Atölyesi Proje Teslim Tarihi Hakkında</h2>
-                <p>Stajyer ve katılımcıların geliştirdiği web portalları için son kaynak kod teslim tarihi güncellenmiştir. Detaylar için Git rehberine göz atın.</p>
-                <div class="card-footer">
-                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-                    Proje bilgilendirmesi
-                </div>
-            </article>
-
-            <article class="announcement-card announcement-card--green" data-category="Etkinlik">
-                <div class="card-top-line" aria-hidden="true"></div>
-                <div class="card-meta">
-                    <span class="card-icon" aria-hidden="true">
-                        <i class="fa-solid fa-code"></i>
-                    </span>
-                    <div class="tags">
-                        <span class="tag">Etkinlik</span>
-                        <span class="tag tag--neutral">Seminer</span>
-                    </div>
-                </div>
-                <h2>Sektör Buluşmaları: Frontend Dünyasında Kariyer Sohbeti</h2>
-                <p>Sektörden deneyimli yazılımcıların katılacağı kariyer sohbetimize tüm öğrencilerimiz davetlidir.</p>
-                <div class="card-footer">
-                    <i class="fa-solid fa-users" aria-hidden="true"></i>
-                    Kariyer sohbeti
-                </div>
-            </article>
-
-            <article class="announcement-card announcement-card--blue" data-category="Etkinlik">
-                <div class="card-top-line" aria-hidden="true"></div>
-                <div class="card-meta">
-                    <span class="card-icon" aria-hidden="true">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </span>
-                    <div class="tags">
-                        <span class="tag">Etkinlik</span>
-                        <span class="tag tag--neutral">Seminer</span>
-                    </div>
-                </div>
-                <h2>Siber Güvenlik Semineri 28 Kasım'da</h2>
-                <p>Siber güvenliğe giriş semineri 28 Kasım saat 14.00'te Konferans Salonu C'de gerçekleştirilecek.</p>
-                <div class="card-footer">
-                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-                    28 Kasım · 14.00
-                </div>
-            </article>
-
-            <article class="announcement-card announcement-card--violet" data-category="Etkinlik">
-                <div class="card-top-line" aria-hidden="true"></div>
-                <div class="card-meta">
-                    <span class="card-icon" aria-hidden="true">
-                        <i class="fa-brands fa-js"></i>
-                    </span>
-                    <div class="tags">
-                        <span class="tag">Etkinlik</span>
-                        <span class="tag tag--neutral">Eğitim</span>
-                    </div>
-                </div>
-                <h2>JavaScript ile Web Geliştirme Eğitimi</h2>
-                <p>Web geliştirme eğitiminde JavaScript temellerini öğrenin. Etkinlik 15 Aralık saat 13.30'da Laboratuvar C'de başlayacak.</p>
-                <div class="card-footer">
-                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-                    15 Aralık · 13.30
-                </div>
-            </article>
-
-            <article class="announcement-card announcement-card--green" data-category="Etkinlik">
-                <div class="card-top-line" aria-hidden="true"></div>
-                <div class="card-meta">
-                    <span class="card-icon" aria-hidden="true">
-                        <i class="fa-solid fa-mobile-screen-button"></i>
-                    </span>
-                    <div class="tags">
-                        <span class="tag">Etkinlik</span>
-                        <span class="tag tag--neutral">Eğitim</span>
-                    </div>
-                </div>
-                <h2>Mobil Uygulama Geliştirme Eğitimi</h2>
-                <p>Mobil uygulama geliştirme eğitiminde yeni teknolojileri keşfedin. 23 Aralık saat 11.00'de Konferans Salonu B'de buluşalım.</p>
-                <div class="card-footer">
-                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-                    23 Aralık · 11.00
-                </div>
-            </article>
-
-            <article class="announcement-card announcement-card--blue" data-category="Etkinlik">
-                <div class="card-top-line" aria-hidden="true"></div>
-                <div class="card-meta">
-                    <span class="card-icon" aria-hidden="true">
-                        <i class="fa-solid fa-brain"></i>
-                    </span>
-                    <div class="tags">
-                        <span class="tag">Etkinlik</span>
-                        <span class="tag tag--neutral">Konferans</span>
-                    </div>
-                </div>
-                <h2>Yapay Zeka Konferansı İçin Kayıtlar Açık</h2>
-                <p>Yapay Zeka konferansı 23 Ocak saat 13.00'te Salon 1'de yapılacak. Etkinlik kontenjanı 300 kişiyle sınırlıdır.</p>
-                <div class="card-footer">
-                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-                    23 Ocak · 13.00
-                </div>
-            </article>
             </section>
         </div>
+        <nav id="announcement-pagination" class="announcement-pagination" aria-label="Duyuru sayfalama"></nav>
         <p id="announcement-empty-state" class="announcement-empty-state" hidden>Aramanla eşleşen bir duyuru bulunamadı. Farklı bir kelime veya kategori deneyebilirsin.</p>
     </main>
     <footer class="site-footer">
